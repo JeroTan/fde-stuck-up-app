@@ -12,7 +12,8 @@ import { rowActions, type RowHandlers } from "./ResultsTable";
 function InitialsStack({ group }: { group: ManagerGroup }) {
   const rows = [...group.actionNeeded, ...group.stuck, ...group.onTrack];
   const visible = rows.length > 8 ? rows.slice(0, 7) : rows;
-  const circle = "grid size-8 shrink-0 place-items-center rounded-full border-2 text-label font-semibold text-ink ring-2 ring-canvas not-first:-ml-[10px] not-first:pl-2 whitespace-nowrap";
+  // 40px circles overlapping 12px; the left padding centers each initial in the part left uncovered.
+  const circle = "grid size-10 shrink-0 place-items-center rounded-full border-2 text-label font-semibold text-ink ring-2 ring-canvas not-first:-ml-3 not-first:pl-3 whitespace-nowrap";
 
   return (
     <span aria-hidden="true" className="isolate my-3 flex">
@@ -116,7 +117,7 @@ export function ManagerCards({
                   <InitialsStack group={g} />
                   <span className="text-label text-ink-muted">
                     {worst ? `Most overdue: ${worst.candidateName}, ${plural(worst.daysOverdue!, "day", "days")}` : "Everyone is on track"}
-                    {g.actionNeeded.length > 0 && <> · <span className="whitespace-nowrap">{g.actionNeeded.length} need action</span></>}
+                    {g.actionNeeded.length > 0 && <> <span className="whitespace-nowrap">· {g.actionNeeded.length} need action</span></>}
                   </span>
                 </SheetTrigger>
               </div>
