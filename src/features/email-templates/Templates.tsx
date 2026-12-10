@@ -114,7 +114,7 @@ export default function Templates({ initialTemplates }: { initialTemplates: Sett
   }
   const field = "block mt-1 w-full min-h-11 rounded-control border border-edge bg-canvas px-3 py-2";
   return (
-    <div className="grid items-start gap-6 min-[900px]:grid-cols-[10rem_minmax(0,1fr)]">
+    <div className="grid items-start gap-6 min-[900px]:grid-cols-[12rem_minmax(0,1fr)]">
       <nav aria-label="Templates" className="flex flex-wrap gap-1 min-[900px]:flex-col">
         {(Object.keys(names) as TemplateKey[]).map((k) => (
           <div key={k} className="contents">
@@ -124,7 +124,7 @@ export default function Templates({ initialTemplates }: { initialTemplates: Sett
             <Button
               disabled={busy}
               variant="quiet"
-              className="justify-start aria-[current=true]:bg-surface aria-[current=true]:text-accent"
+              className="justify-start text-left min-[900px]:w-full aria-[current=true]:bg-surface aria-[current=true]:text-accent"
               aria-current={key === k}
               onClick={() => {
                 setKey(k);

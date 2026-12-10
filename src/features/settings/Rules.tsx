@@ -11,6 +11,9 @@ const fold = (s: string) => s.trim().toLowerCase();
 type EditableRule = StuckRule & { id: number };
 const editable = (settings: Settings) => settings.stuckRules.map((r, id) => ({ ...r, id }));
 
+// table-fixed splits space evenly; Next action holds the longest text, so it gets the rest.
+const COL_WIDTH = ["w-[20%]", "w-24", "w-[18%]", "", "w-24"];
+
 export function Rules({
   settings,
   rows,
@@ -78,7 +81,7 @@ export function Rules({
                   key={col}
                   scope="col"
                   id={`rule-col-${i}`}
-                  className={"p-2 text-label font-medium " + (i === 4 ? "w-20" : "")}
+                  className={"p-2 text-label font-medium " + COL_WIDTH[i]}
                 >
                   {col}
                 </th>
