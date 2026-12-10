@@ -1,9 +1,12 @@
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { useEffect, useRef, useState } from "react";
 import type { EmailDraft, EmailRequest, EmailTemplate, Settings, TemplateKey } from "@/packages/core/types";
 import { api } from "@/lib/api";
 import { useSettingsData } from "@/lib/useSettingsData";
 import { Button } from "@/components/ui/button";
-import { Dialog } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
 const names: Record<TemplateKey, string> = {
   manager_summary: "Manager summary",
@@ -118,7 +121,6 @@ export default function Templates({ initialTemplates }: { initialTemplates: Sett
       setBusy(false);
     }
   }
-  const field = "block mt-1 w-full min-h-11 rounded-control border border-edge bg-canvas px-3 py-2";
   return (
     <div className="grid items-start gap-6 min-[900px]:grid-cols-[12rem_minmax(0,1fr)]">
       <nav aria-label="Templates" className="flex flex-wrap gap-1 min-[900px]:flex-col">
@@ -130,7 +132,7 @@ export default function Templates({ initialTemplates }: { initialTemplates: Sett
             <Button
               disabled={busy}
               variant="quiet"
-              className="justify-start text-left min-[900px]:w-full aria-[current=true]:bg-surface aria-[current=true]:text-accent"
+              className="justify-start text-left min-[900px]:w-full aria-[current=true]:bg-surface aria-[current=true]:text-brand"
               aria-current={key === k}
               onClick={() => {
                 setKey(k);
@@ -147,11 +149,11 @@ export default function Templates({ initialTemplates }: { initialTemplates: Sett
       <section className="min-w-0 space-y-4">
         <h2 className="text-section font-semibold">{names[key]}</h2>
         <fieldset disabled={busy} className="space-y-4">
-          <label className="block">
+          <Label className="block">
             Subject
-            <input
+            <Input
               ref={subject}
-              className={field}
+              className="mt-1 block"
               value={template.subject}
               onFocus={() => (active.current = "subject")}
               onChange={(e) => {
@@ -159,14 +161,14 @@ export default function Templates({ initialTemplates }: { initialTemplates: Sett
                 setStatus("");
               }}
             />
-          </label>
+          </Label>
           <div>
-            <label htmlFor="template-body">Body</label>
-            <textarea
+            <Label htmlFor="template-body">Body</Label>
+            <Textarea
               id="template-body"
               ref={body}
               rows={9}
-              className={field}
+              className="mt-1 block"
               value={template.body}
               onFocus={() => (active.current = "body")}
               onChange={(e) => {
@@ -210,17 +212,19 @@ export default function Templates({ initialTemplates }: { initialTemplates: Sett
       <Dialog
         open={reset}
         onOpenChange={setReset}
-        title="Reset this template?"
-        description="Your changes will be replaced with the original wording."
       >
-        <div className="flex flex-wrap gap-2">
-          <Button disabled={busy} variant="primary" onClick={() => save(initialTemplates[key])}>
-            Reset template
-          </Button>
-          <Button disabled={busy} onClick={() => setReset(false)}>
-            Keep my changes
-          </Button>
-        </div>
+        <DialogContent>
+          <DialogTitle className="mb-4 pr-12 text-section font-semibold">Reset this template?</DialogTitle>
+          <DialogDescription className="mb-4 text-body text-ink-muted">Your changes will be replaced with the original wording.</DialogDescription>
+          <div className="flex flex-wrap gap-2">
+            <Button disabled={busy} variant="primary" onClick={() => save(initialTemplates[key])}>
+              Reset template
+            </Button>
+            <Button disabled={busy} onClick={() => setReset(false)}>
+              Keep my changes
+            </Button>
+          </div>
+        </DialogContent>
       </Dialog>
     </div>
   );

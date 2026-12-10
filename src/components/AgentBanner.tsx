@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { api, tabIsWriting } from "@/lib/api";
 
@@ -68,19 +69,19 @@ export default function AgentBanner() {
             {notice === "added" && (
               <a
                 href="/results?upload=latest"
-                className="inline-flex min-h-11 items-center text-accent underline"
+                className="inline-flex min-h-11 items-center text-brand underline"
               >
                 View it
               </a>
             )}
           </p>
-          <button
+          <Button variant="quiet" size="icon"
             aria-label="Dismiss"
             className="min-h-11 min-w-11 hover:bg-sidebar"
             onClick={() => setNotice(null)}
           >
             ✕
-          </button>
+          </Button>
         </div>
       )}
     </div>

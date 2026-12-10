@@ -1,4 +1,4 @@
-import { Dialog } from "radix-ui";
+import { Sheet, SheetTrigger, SheetContent, SheetTitle, SheetDescription, SheetClose } from "@/components/ui/sheet";
 import { XIcon as X } from "@phosphor-icons/react";
 import { useState } from "react";
 import type { ManagerGroup, ResultsView, StuckResult } from "@/packages/core/types";
@@ -6,7 +6,7 @@ import { formatDate, plural } from "@/lib/format";
 import { severityColor, severityTint } from "@/lib/severity";
 import { Button } from "@/components/ui/button";
 import { FlagLabel } from "@/components/Severity";
-import { RowMenuButton, RowContextMenu } from "@/components/ui/menu";
+import { RowMenuButton, RowContextMenu } from "@/components/RowMenu";
 import { rowActions, type RowHandlers } from "./ResultsTable";
 
 function Ring({ group }: { group: ManagerGroup }) {
@@ -111,57 +111,54 @@ export function ManagerCards({
             </ul>
           );
           return (
-            <Dialog.Root
+            <Sheet
               key={g.manager}
               open={manager === g.manager}
               onOpenChange={(open) => setManager(open ? g.manager : null)}
             >
-              <Dialog.Trigger
+              <SheetTrigger
                 aria-label={g.manager + ", " + counts + ". Open list."}
                 className="min-w-0 rounded-card border border-line bg-canvas p-5 text-left hover:shadow-menu"
               >
                 <span className="block break-words text-section font-semibold">{g.manager}</span>
                 <span className="text-ink-muted">{counts}</span>
                 <Ring group={g} />
-              </Dialog.Trigger>
-              <Dialog.Portal>
-                <Dialog.Overlay className="fixed inset-0 z-40 bg-ink/30" />
-                <Dialog.Content className="manager-sheet fixed inset-y-0 right-0 z-50 w-full overflow-auto bg-canvas p-5 shadow-float min-[900px]:w-[480px]">
-                  <p className="sr-only" role="status">
-                    {announce}
-                  </p>
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <Dialog.Title className="text-page font-semibold">{g.manager}</Dialog.Title>
-                      <Dialog.Description className="text-ink-muted">
-                        {g.stuck.length} stuck · {g.actionNeeded.length} need action · as of{" "}
-                        {formatDate(view.upload.asOfDate)}
-                      </Dialog.Description>
-                    </div>
-                    <Dialog.Close asChild>
-                      <Button size="icon" variant="quiet" aria-label="Close list">
-                        <X aria-hidden="true" />
-                      </Button>
-                    </Dialog.Close>
+              </SheetTrigger>
+              <SheetContent showCloseButton={false} className="manager-sheet block w-full overflow-auto border-0 p-5 shadow-float sm:max-w-none min-[900px]:w-[480px]">
+                <p className="sr-only" role="status">
+                  {announce}
+                </p>
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <SheetTitle className="text-page font-semibold">{g.manager}</SheetTitle>
+                    <SheetDescription className="text-body text-ink-muted">
+                      {g.stuck.length} stuck · {g.actionNeeded.length} need action · as of{" "}
+                      {formatDate(view.upload.asOfDate)}
+                    </SheetDescription>
                   </div>
-                  <Button className="my-5" variant="primary" onClick={() => onDraftSummary(g)}>
-                    Draft summary
-                  </Button>
-                  <section>
-                    <h3 className="text-section font-semibold">Need action</h3>
-                    {g.actionNeeded.length ? rows(g.actionNeeded) : <p>None</p>}
-                  </section>
-                  <section className="my-6">
-                    <h3 className="text-section font-semibold">Stuck, most overdue first</h3>
-                    {g.stuck.length ? rows(g.stuck) : <p>None</p>}
-                  </section>
-                  <details>
-                    <summary className="min-h-11 py-2 font-semibold">On track ({g.onTrack.length})</summary>
-                    {rows(g.onTrack)}
-                  </details>
-                </Dialog.Content>
-              </Dialog.Portal>
-            </Dialog.Root>
+                  <SheetClose asChild>
+                    <Button size="icon" variant="quiet" aria-label="Close list">
+                      <X aria-hidden="true" />
+                    </Button>
+                  </SheetClose>
+                </div>
+                <Button className="my-5" variant="primary" onClick={() => onDraftSummary(g)}>
+                  Draft summary
+                </Button>
+                <section>
+                  <h3 className="text-section font-semibold">Need action</h3>
+                  {g.actionNeeded.length ? rows(g.actionNeeded) : <p>None</p>}
+                </section>
+                <section className="my-6">
+                  <h3 className="text-section font-semibold">Stuck, most overdue first</h3>
+                  {g.stuck.length ? rows(g.stuck) : <p>None</p>}
+                </section>
+                <details>
+                  <summary className="min-h-11 py-2 font-semibold">On track ({g.onTrack.length})</summary>
+                  {rows(g.onTrack)}
+                </details>
+              </SheetContent>
+            </Sheet>
           );
         })}
     </div>

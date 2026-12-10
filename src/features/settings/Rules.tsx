@@ -1,7 +1,11 @@
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
+import { Table, TableHeader, TableHead, TableRow, TableCell, TableBody, TableCaption } from "@/components/ui/table";
 import { Fragment, useState } from "react";
 import type { DefaultRule, Settings, StuckResult, StuckRule } from "@/packages/core/types";
 import { Button } from "@/components/ui/button";
-import { Dialog } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { ThresholdNotch } from "@/components/Severity";
 import { plural } from "@/lib/format";
 
@@ -72,23 +76,23 @@ export function Rules({
         }}
         className="space-y-4"
       >
-        <table className="w-full table-fixed text-left max-[1099px]:block">
-          <caption className="sr-only">Stuck rules</caption>
-          <thead className="bg-surface max-[1099px]:sr-only">
-            <tr>
+        <Table className="w-full table-fixed text-left max-[1099px]:block">
+          <TableCaption className="sr-only">Stuck rules</TableCaption>
+          <TableHeader className="bg-surface max-[1099px]:sr-only">
+            <TableRow>
               {columns.map((col, i) => (
-                <th
+                <TableHead
                   key={col}
                   scope="col"
                   id={`rule-col-${i}`}
                   className={"p-2 text-label font-medium " + COL_WIDTH[i]}
                 >
                   {col}
-                </th>
+                </TableHead>
               ))}
-            </tr>
-          </thead>
-          <tbody className="max-[1099px]:block">
+            </TableRow>
+          </TableHeader>
+          <TableBody className="max-[1099px]:block">
             {all.map((r) => {
               const isDefault = r.id === -1;
               const matches = rows.filter(
@@ -103,59 +107,59 @@ export function Rules({
               );
               return (
                 <Fragment key={r.id}>
-                  <tr className="align-top max-[1099px]:grid max-[1099px]:gap-2 max-[1099px]:pt-4 min-[600px]:max-[1099px]:grid-cols-2">
-                    <td className="p-1">
+                  <TableRow className="align-top max-[1099px]:grid max-[1099px]:gap-2 max-[1099px]:pt-4 min-[600px]:max-[1099px]:grid-cols-2">
+                    <TableCell className="p-1">
                       {label(0)}
                       {isDefault ? (
                         <span className="block py-2">{r.status}</span>
                       ) : (
-                        <input
+                        <Input
                           aria-labelledby="rule-col-0"
-                          className="field min-[1100px]:border-transparent min-[1100px]:hover:border-edge min-[1100px]:focus:border-edge"
+                          className="min-[1100px]:border-transparent min-[1100px]:hover:border-edge min-[1100px]:focus:border-edge"
                           value={r.status}
                           onChange={(e) => update(r.id, { status: e.target.value })}
                         />
                       )}
-                    </td>
-                    <td className="p-1">
+                    </TableCell>
+                    <TableCell className="p-1">
                       {label(1)}
-                      <input
+                      <Input
                         aria-labelledby="rule-col-1"
-                        className="field min-[1100px]:border-transparent min-[1100px]:hover:border-edge min-[1100px]:focus:border-edge"
+                        className="min-[1100px]:border-transparent min-[1100px]:hover:border-edge min-[1100px]:focus:border-edge"
                         type="number"
                         min={1}
                         max={365}
                         value={r.thresholdDays || ""}
                         onChange={(e) => update(r.id, { thresholdDays: Number(e.target.value) })}
                       />
-                    </td>
-                    <td className="p-1">
+                    </TableCell>
+                    <TableCell className="p-1">
                       {label(2)}
                       {isDefault ? (
                         <span className="block py-2">Idle</span>
                       ) : (
-                        <select
+                        <NativeSelect
                           aria-labelledby="rule-col-2"
-                          className="field min-[1100px]:border-transparent min-[1100px]:hover:border-edge min-[1100px]:focus:border-edge"
+                          className="min-[1100px]:border-transparent min-[1100px]:hover:border-edge min-[1100px]:focus:border-edge"
                           value={r.reason}
                           onChange={(e) => update(r.id, { reason: e.target.value as StuckRule["reason"] })}
                         >
                           {reasons.map((reason) => (
-                            <option key={reason}>{reason}</option>
+                            <NativeSelectOption key={reason}>{reason}</NativeSelectOption>
                           ))}
-                        </select>
+                        </NativeSelect>
                       )}
-                    </td>
-                    <td className="p-1">
+                    </TableCell>
+                    <TableCell className="p-1">
                       {label(3)}
-                      <input
+                      <Input
                         aria-labelledby="rule-col-3"
-                        className="field min-[1100px]:border-transparent min-[1100px]:hover:border-edge min-[1100px]:focus:border-edge"
+                        className="min-[1100px]:border-transparent min-[1100px]:hover:border-edge min-[1100px]:focus:border-edge"
                         value={r.nextAction}
                         onChange={(e) => update(r.id, { nextAction: e.target.value })}
                       />
-                    </td>
-                    <td>
+                    </TableCell>
+                    <TableCell>
                       {!isDefault && (
                         <Button
                           variant="quiet"
@@ -165,10 +169,10 @@ export function Rules({
                           Remove
                         </Button>
                       )}
-                    </td>
-                  </tr>
-                  <tr className="border-b border-line max-[1099px]:block">
-                    <td colSpan={5} className="px-2 pb-3 max-[1099px]:block">
+                    </TableCell>
+                  </TableRow>
+                  <TableRow className="border-b border-line max-[1099px]:block">
+                    <TableCell colSpan={5} className="px-2 pb-3 max-[1099px]:block">
                       <div className="flex flex-wrap gap-x-3 gap-y-1 text-label text-ink-muted">
                         {matches.length ? (
                           Array.from(new Set(matches.map((a) => a.daysStuck!)))
@@ -197,13 +201,13 @@ export function Rules({
                           <span>No dated applications in this status.</span>
                         )}
                       </div>
-                    </td>
-                  </tr>
+                    </TableCell>
+                  </TableRow>
                 </Fragment>
               );
             })}
-          </tbody>
-        </table>
+          </TableBody>
+        </Table>
         <Button
           onClick={() =>
             setRules([
@@ -222,10 +226,10 @@ export function Rules({
         </Button>
         <div>
           {editNever ? (
-            <label>
+            <Label>
               Never stuck (separate statuses with commas)
-              <input autoFocus className="field mt-1" value={never} onChange={(e) => setNever(e.target.value)} />
-            </label>
+              <Input autoFocus className="mt-1" value={never} onChange={(e) => setNever(e.target.value)} />
+            </Label>
           ) : (
             <p>
               Never stuck: {never}{" "}
@@ -246,28 +250,30 @@ export function Rules({
       <Dialog
         open={confirm}
         onOpenChange={setConfirm}
-        title="Reset stuck rules?"
-        description="Your changes will be replaced with the original rules."
       >
-        <div className="flex flex-wrap gap-2">
-          <Button
-            variant="primary"
-            onClick={async () => {
-              setConfirm(false);
-              const s = await reset();
-              if (s) {
-                setRules(editable(s));
-                setFallback(s.defaultRule);
-                setNever(s.neverStuck.join(", "));
-                setEditNever(false);
-                setProblem("");
-              }
-            }}
-          >
-            Reset rules
-          </Button>
-          <Button onClick={() => setConfirm(false)}>Keep my changes</Button>
-        </div>
+        <DialogContent>
+          <DialogTitle className="mb-4 pr-12 text-section font-semibold">Reset stuck rules?</DialogTitle>
+          <DialogDescription className="mb-4 text-body text-ink-muted">Your changes will be replaced with the original rules.</DialogDescription>
+          <div className="flex flex-wrap gap-2">
+            <Button
+              variant="primary"
+              onClick={async () => {
+                setConfirm(false);
+                const s = await reset();
+                if (s) {
+                  setRules(editable(s));
+                  setFallback(s.defaultRule);
+                  setNever(s.neverStuck.join(", "));
+                  setEditNever(false);
+                  setProblem("");
+                }
+              }}
+            >
+              Reset rules
+            </Button>
+            <Button onClick={() => setConfirm(false)}>Keep my changes</Button>
+          </div>
+        </DialogContent>
       </Dialog>
     </div>
   );

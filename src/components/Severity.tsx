@@ -1,4 +1,5 @@
-import { WarningCircle } from "@phosphor-icons/react";
+import { Badge } from "@/components/ui/badge";
+import { WarningCircleIcon as WarningCircle } from "@phosphor-icons/react";
 import type { Flag } from "@/packages/core/types";
 import { severityColor } from "@/lib/severity";
 import { plural } from "@/lib/format";
@@ -57,10 +58,10 @@ export function OverdueValue({
 export function FlagLabel({ flag, raw }: { flag: Flag; raw?: string }) {
   const text = flag === "Unreadable date" && raw ? `Unreadable date: "${raw}"` : flag;
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-control bg-sev-2-tint px-2 py-0.5 text-label font-medium text-ink">
+    <Badge variant="flag">
       <WarningCircle aria-hidden="true" weight="bold" className="size-4 text-sev-2" />
       {text}
-    </span>
+    </Badge>
   );
 }
 
