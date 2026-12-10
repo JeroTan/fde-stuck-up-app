@@ -8,9 +8,10 @@
     "node": ">=24.15.0"
   },
   "scripts": {
-    "predev": "node scripts/check-port.mjs",
+    "predev": "node scripts/prepare.mjs && node scripts/check-port.mjs",
     "dev": "astro dev",
     "build": "astro build",
+    "prestart": "node scripts/prepare.mjs && node scripts/check-port.mjs",
     "start": "astro build && node scripts/start.mjs",
     "typecheck": "astro check",
     "test": "vitest run",
