@@ -1,7 +1,7 @@
 import net from "node:net";
+import { PORT } from "./server-file.mjs";
 
 const HOST = "127.0.0.1";
-const PORT = 4321;
 
 const probe = net.createServer();
 probe.once("error", (err) => {

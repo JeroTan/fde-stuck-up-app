@@ -13,6 +13,7 @@
     "build": "astro build",
     "prestart": "node scripts/prepare.mjs && node scripts/check-port.mjs",
     "start": "astro build && node scripts/start.mjs",
+    "stop": "node scripts/stop.mjs",
     "typecheck": "astro check",
     "test": "vitest run",
     "test:watch": "vitest",
