@@ -18,48 +18,38 @@ import { ManagerCards } from "./ManagerCards";
 import { ApplicationDetails } from "./ApplicationDetails";
 import { BubblesView } from "./BubblesView";
 
-type Load =
-  { kind: "loading" } | { kind: "ready"; mode: string; view: ResultsView } | { kind: "problem"; message: string };
+import { filterResults } from "../filterResults";
+import { useResultsAddress, updateAddress, clearFilters } from "../resultsAddress";
+import { ResultsToolbar, filterChips } from "./ResultsToolbar";
 
-function readUploadParam() {
-  return new URLSearchParams(window.location.search).get("upload");
-}
+type Load =
+  { kind: "loading" } | { kind: "ready"; selected: string; includeOnTrack: boolean; view: ResultsView } | { kind: "problem"; message: string };
 
 export default function ResultsPage() {
   const [uploads, setUploads] = useState<UploadSummary[] | null>(null);
-  const [selected, setSelected] = useState<string | null>(null);
+  const { mode, upload, state } = useResultsAddress();
+  const selected = uploads?.find(u => u.id === upload)?.id ?? uploads?.[0]?.id;
+  const table = mode === "Table";
+  const showOnTime = state.onTime ?? !table;
+  const includeOnTrack = !table || showOnTime;
   const [load, setLoad] = useState<Load>({ kind: "loading" });
   const [draft, setDraft] = useState<DraftTarget | null>(null);
   const [details, setDetails] = useState<StuckResult | null>(null);
   const [announce, setAnnounce] = useState("");
 
-  const [mode, setMode] = useState("Table");
   const [focusManager, setFocusManager] = useState<string | null>(null);
-  const [onTrackGroup, setOnTrackGroup] = useState<ManagerGroup | null>(null);
   const [listAttempt, retryList] = useState(0);
   const [revision, refresh] = useState(0);
   const currentUpload = uploads?.find((u) => u.id === selected);
-  const manager = typeof window === "undefined" ? "" : new URLSearchParams(location.search).get("manager") ?? "";
   function changeView(value: string) {
-    const url = new URL(window.location.href);
-    if (value !== "Table") url.searchParams.set("view", value.toLowerCase());
-    else url.searchParams.delete("view");
-    window.history.replaceState(null, "", url);
-    setOnTrackGroup(null);
-    setMode(value);
+    updateAddress({ view: value === "Table" ? undefined : value.toLowerCase() });
   }
 
   useEffect(() => {
-    const view = new URLSearchParams(location.search).get("view");
-    setMode(view === "cards" ? "Cards" : view === "bubbles" ? "Bubbles" : "Table");
     setLoad({ kind: "loading" });
     api
       .listUploads()
-      .then((list) => {
-        setUploads(list);
-        const wanted = readUploadParam();
-        setSelected((previous) => list.find((u) => u.id === (previous ?? wanted))?.id ?? list[0]?.id ?? null);
-      })
+      .then(setUploads)
       .catch(() =>
         setLoad({
           kind: "problem",
@@ -73,21 +63,18 @@ export default function ResultsPage() {
     let live = true;
     setLoad({ kind: "loading" });
     api
-      .getResults(selected, {
-        includeOnTrack: mode !== "Table",
-        manager: mode === "Bubbles" ? undefined : manager || undefined,
-      })
+      .getResults(selected, { includeOnTrack })
       .then((view) => {
-        if (live) setLoad({ kind: "ready", mode, view });
+        if (live) setLoad({ kind: "ready", selected, includeOnTrack, view });
       })
       .catch(() => live && setLoad({ kind: "problem", message: "We couldn't load these results. Try again." }));
     return () => {
       live = false;
     };
-  }, [selected, mode, revision, manager]);
+  }, [selected, includeOnTrack, revision]);
 
   useEffect(() => {
-    if (mode !== "Table" || load.kind !== "ready" || load.mode !== mode || !focusManager) return;
+    if (mode !== "Table" || load.kind !== "ready" || !focusManager) return;
     const el = document.getElementById(groupAnchor(focusManager));
     if (el) {
       el.focus();
@@ -95,12 +82,16 @@ export default function ResultsPage() {
     }
   }, [focusManager, mode, load]);
 
-  const managerOrder = useMemo(() => {
-    if (load.kind !== "ready") return [];
-    const groups =
-      mode === "Cards" ? load.view.groups.toSorted((a, b) => b.stuck.length - a.stuck.length) : load.view.groups;
-    return groups.map((g) => g.manager);
-  }, [load, mode]);
+  const view = load.kind === "ready" && load.selected === selected && load.includeOnTrack === includeOnTrack ? load.view : null;
+  const result = useMemo(() => filterResults(view?.groups ?? [], {
+    ...state, onTime: showOnTime, grouped: !table || state.grouped,
+    sort: table ? state.sort : undefined, direction: table ? state.direction : undefined,
+  }), [view, state, table, showOnTime]);
+  const chips = filterChips(state, table);
+  const filtered = chips.length > 0;
+  const noMatches = !!view && filtered && !result.count;
+  const managerOrder = (mode === "Cards" ? result.groups.toSorted((a, b) => b.stuck.length - a.stuck.length) : result.groups)
+    .map(g => g.manager);
 
   const handlers: RowHandlers = {
     openDetails: setDetails,
@@ -115,11 +106,7 @@ export default function ResultsPage() {
       if (await copyText(detailsText(r))) setAnnounce(`Copied ${r.candidateName}'s details`);
     },
     showInList: (r: StuckResult) => {
-      if (mode !== "Table") {
-        changeView("Table");
-        const group = load.kind === "ready" && load.view.groups.find((g) => g.manager === r.manager);
-        if (group && !group.stuck.length && !group.actionNeeded.length) setOnTrackGroup(group);
-      }
+      updateAddress({ view: undefined, grouped: undefined, ...(!r.reason && !r.flags.length ? { onTime: true } : {}) });
       setFocusManager(r.manager);
     },
   };
@@ -147,7 +134,7 @@ export default function ResultsPage() {
   return (
     <div className="space-y-6">
       <p className="sr-only" role="status" aria-live="polite">
-        {announce}
+        {announce} {view && `${result.count} ${result.count === 1 ? "application" : "applications"}`}
       </p>
       <div className="flex flex-wrap items-end justify-between gap-4">
         {uploads && uploads.length > 0 ? (
@@ -158,13 +145,7 @@ export default function ResultsPage() {
             <NativeSelect
               id="upload-picker"
               value={selected ?? ""}
-              onChange={(e) => {
-                setOnTrackGroup(null);
-                setSelected(e.target.value);
-                const url = new URL(window.location.href);
-                url.searchParams.set("upload", e.target.value);
-                window.history.replaceState(null, "", url);
-              }}
+              onChange={e => updateAddress({ upload: e.target.value })}
               className="max-w-full"
             >
               {uploads.map((u) => (
@@ -178,7 +159,6 @@ export default function ResultsPage() {
         {currentUpload && <AsOfDate key={currentUpload.id} upload={currentUpload} onChanged={(updated) => {
           setUploads((list) => list?.map((u) => u.id === updated.id ? updated : u) ?? null);
           setAnnounce(`As of ${formatDate(updated.asOfDate)}.`);
-          setOnTrackGroup(null);
           refresh((n) => n + 1);
         }} />}
         <SeverityLegend />
@@ -186,35 +166,31 @@ export default function ResultsPage() {
 
       <Tabs value={mode} onValueChange={changeView}>
         <TabList labels={["Table", "Cards", "Bubbles"]} name="Results view" />
+        {selected && <ResultsToolbar groups={view?.groups ?? []} state={state} table={table} chips={chips} noMatches={noMatches} />}
         <TabsContent key={mode} value={mode} className="pt-5">
-          {load.kind === "loading" || (load.kind === "ready" && load.mode !== mode) ? (
-            <p className="text-ink-muted">Working out who is stuck…</p>
-          ) : load.kind === "problem" ? (
+          {load.kind === "problem" ? (
             <p className="flex flex-wrap items-center gap-3">
               {load.message}
               <Button onClick={() => selected ? refresh((n) => n + 1) : retryList((n) => n + 1)}>Try again</Button>
             </p>
+          ) : !view ? (
+            <p className="text-ink-muted">Working out who is stuck…</p>
+          ) : noMatches ? (
+            <div className="flex flex-wrap items-center gap-3">
+              <p>Nothing matches your search or filters.</p>
+              <Button onClick={clearFilters}>Clear all</Button>
+            </div>
           ) : mode === "Bubbles" ? (
-            <BubblesView groups={load.view.groups} handlers={handlers} />
-          ) : manager && !load.view.groups.length && !onTrackGroup ? (
-            <p className="flex flex-wrap items-center gap-3">
-              No stuck candidates match this filter.
-              <Button onClick={() => {
-                const url = new URL(location.href);
-                url.searchParams.delete("manager");
-                window.history.replaceState(null, "", url);
-                refresh((n) => n + 1);
-              }}>Show all</Button>
-            </p>
-          ) : load.view.groups.length === 0 && !onTrackGroup ? (
+            <BubblesView groups={result.groups} handlers={handlers} />
+          ) : !result.count ? (
             <p>
-              Nobody is stuck as of {formatDate(load.view.upload.asOfDate)}. Every active application is within its time
+              Nobody is stuck as of {formatDate(view.upload.asOfDate)}. Every active application is within its time
               limit.
             </p>
           ) : mode === "Cards" ? (
-            <ManagerCards announce={announce} view={load.view} handlers={handlers} onDraftSummary={draftSummary} />
+            <ManagerCards announce={announce} view={{ ...view, groups: result.groups }} handlers={handlers} onDraftSummary={draftSummary} />
           ) : (
-            <ResultsTable groups={onTrackGroup ? [...load.view.groups, onTrackGroup] : load.view.groups} onDraftSummary={draftSummary} handlers={handlers} />
+            <ResultsTable groups={result.groups} state={state} filtered={filtered} onDraftSummary={draftSummary} handlers={handlers} />
           )}
         </TabsContent>
       </Tabs>

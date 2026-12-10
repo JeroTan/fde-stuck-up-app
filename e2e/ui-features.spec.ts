@@ -81,12 +81,12 @@ test("preview renders the edited manager subject before saving", async ({ page }
   await expect(page.getByText("Not saved yet")).toHaveCount(0);
 });
 
-test("Show all clears an unmatched manager in Table and Cards", async ({ page }) => {
+test("Clear all clears an unmatched manager in Table and Cards", async ({ page }) => {
   await uploadSample(page);
   for (const view of ["table", "cards"]) {
     await openApp(page, `/results?manager=Nobody&view=${view}`);
-    await expect(page.getByText("No stuck candidates match this filter.")).toBeVisible();
-    await page.getByRole("button", { name: "Show all" }).click();
+    await expect(page.getByText("Nothing matches your search or filters.")).toBeVisible();
+    await page.getByRole("button", { name: "Clear all" }).click();
     await expect(page).not.toHaveURL(/manager=/);
     await expect(page.getByText("Dana Wu", { exact: true }).first()).toBeVisible();
   }
