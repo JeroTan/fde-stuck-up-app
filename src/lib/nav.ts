@@ -4,4 +4,6 @@ export type NavItem = { label: string; href: string };
 export const NAV_ITEMS: NavItem[] = [
   { label: "Upload", href: "/" },
   { label: "Results", href: "/results" },
+  { label: "Email templates", href: "/templates" },
+  { label: "Settings", href: "/settings" },
 ];

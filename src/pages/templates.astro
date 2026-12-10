@@ -1,0 +1,9 @@
+---
+import AppShell from "@/layouts/AppShell.astro";
+import Templates from "@/features/email-templates/Templates";
+import { defaults } from "@/packages/core";
+---
+<AppShell title="Email templates">
+  <h1 class="mb-6 text-page font-semibold">Email templates</h1>
+  <Templates initialTemplates={defaults.templates} client:load />
+</AppShell>

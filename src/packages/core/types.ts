@@ -39,6 +39,12 @@ export interface DefaultRule {
   nextAction: string;
 }
 
+export interface UploadJob {
+  jobTitle: string;
+  managersInRows: string[];
+  hasRowsWithoutManager: boolean;
+}
+
 export interface ManagerJobs {
   manager: string;
   jobs: string[];

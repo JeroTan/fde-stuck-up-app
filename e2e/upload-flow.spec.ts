@@ -1,15 +1,5 @@
-import { expect, test, type Page } from "@playwright/test";
-import { fileURLToPath } from "node:url";
-
-const SAMPLE = fileURLToPath(
-  new URL("../docs/reference/Forward Deployed AI Engineer - Practical Exercise Sample Export - Untitled.csv", import.meta.url),
-);
-
-// Astro drops the ssr attribute once an island hydrates; input set before that is lost.
-async function openApp(page: Page, path: string) {
-  await page.goto(path);
-  await page.locator("astro-island:not([ssr])").first().waitFor({ state: "attached" });
-}
+import { expect, test } from "@playwright/test";
+import { openApp, uploadSample } from "./helpers";
 
 test("home page opens on Upload inside the app shell", async ({ page }) => {
   await openApp(page, "/");
@@ -20,17 +10,7 @@ test("home page opens on Upload inside the app shell", async ({ page }) => {
 });
 
 test("office manager uploads the export and copies Dana Wu's summary", async ({ page }) => {
-  await openApp(page, "/");
-  await page.getByLabel(/Choose file/).setInputFiles(SAMPLE);
-
-  await expect(page.getByText("47 rows read")).toBeVisible();
-  await expect(page.getByText("1 duplicate row removed")).toBeVisible();
-
-  await page.getByRole("button", { name: "Change date" }).click();
-  await page.getByLabel("As-of date").fill("2026-11-30");
-  await page.getByRole("button", { name: "Save date" }).click();
-  await expect(page.getByText("30 Nov 2026", { exact: true })).toBeVisible();
-
+  await uploadSample(page);
   await page.getByRole("link", { name: "See stuck candidates" }).click();
   await expect(page).toHaveURL(/\/results\?upload=/);
 
