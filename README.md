@@ -9,11 +9,12 @@ Runs only on your computer. Works on Windows, macOS and Linux.
 You need Node.js 24.15 or newer (`.nvmrc` pins it).
 
 ```sh
-npm install
-npm start          # builds, then serves http://127.0.0.1:4321
+npm start          # installs on first run, builds, then serves http://127.0.0.1:4321
 ```
 
-For development: `npm run dev`. The app always uses port 4321. If something else holds that port, it stops and tells you.
+That is the only command you need after cloning. The first run installs dependencies; later runs skip that step. If your Node.js is too old, it says so and stops.
+
+For development: `npm run dev` (it also installs on first run). The app always uses port 4321. If something else holds that port, it stops and tells you.
 
 Your data is stored in `data/` on this computer and is never committed.
 
