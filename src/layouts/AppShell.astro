@@ -1,0 +1,78 @@
+---
+import "@/styles/global.css";
+import { NAV_ITEMS } from "@/lib/nav";
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+const current = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isCurrent = (href: string) => (href === "/" ? current === "/" : current.startsWith(href));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · Stuck Candidates</title>
+  </head>
+  <body class="min-h-dvh bg-canvas text-ink">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-control focus:bg-canvas focus:px-4 focus:py-2"
+      >Skip to main content</a
+    >
+    <div class="min-[900px]:grid min-[900px]:grid-cols-[232px_1fr]">
+      <header class="border-b border-line bg-sidebar min-[900px]:min-h-dvh min-[900px]:border-b-0 min-[900px]:border-r">
+        <div class="flex items-center justify-between px-4 py-3 min-[900px]:block min-[900px]:px-5 min-[900px]:py-6">
+          <p class="text-section font-semibold">Stuck Candidates</p>
+          <details class="group min-[900px]:hidden">
+            <summary
+              class="flex min-h-11 items-center rounded-control px-3 font-medium hover:bg-canvas active:translate-y-px list-none [&::-webkit-details-marker]:hidden"
+              >Menu</summary
+            >
+            <nav aria-label="Main mobile" class="absolute inset-x-0 top-14 z-40 border-b border-line bg-sidebar px-4 pb-3 shadow-menu">
+              <ul>
+                {
+                  NAV_ITEMS.map((item) => (
+                    <li>
+                      <a
+                        href={item.href}
+                        aria-current={isCurrent(item.href) ? "page" : undefined}
+                        class="flex min-h-11 items-center rounded-control px-3 hover:bg-canvas aria-[current=page]:font-semibold"
+                      >
+                        {item.label}
+                      </a>
+                    </li>
+                  ))
+                }
+              </ul>
+            </nav>
+          </details>
+        </div>
+        <nav aria-label="Main" class="hidden px-3 min-[900px]:block">
+          <ul class="space-y-1">
+            {
+              NAV_ITEMS.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={isCurrent(item.href) ? "page" : undefined}
+                    class="relative flex min-h-11 items-center rounded-control px-3 text-ink-muted hover:bg-canvas hover:text-ink active:translate-y-px aria-[current=page]:font-semibold aria-[current=page]:text-ink aria-[current=page]:before:absolute aria-[current=page]:before:left-0 aria-[current=page]:before:top-2 aria-[current=page]:before:bottom-2 aria-[current=page]:before:w-[3px] aria-[current=page]:before:rounded-full aria-[current=page]:before:bg-accent"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </header>
+      <main id="main" class="mx-auto w-full max-w-[1200px] px-4 py-6 min-[900px]:px-8 min-[900px]:py-8">
+        <slot />
+      </main>
+    </div>
+  </body>
+</html>
