@@ -6,4 +6,5 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Results", href: "/results" },
   { label: "Email templates", href: "/templates" },
   { label: "Settings", href: "/settings" },
+  { label: "MCP", href: "/connect" },
 ];

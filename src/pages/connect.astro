@@ -1,0 +1,10 @@
+---
+import AppShell from "@/layouts/AppShell.astro";
+import ConnectPage from "@/features/mcp/ConnectPage";
+import { createAgentConnect } from "@/packages/agent-connect";
+---
+<AppShell title="Connect your AI agent">
+  <h1 class="text-[1.25rem] leading-7 font-semibold min-[900px]:text-page">Connect your AI agent</h1>
+  <p class="mt-2 max-w-prose text-ink-muted">Let your agent upload exports, check who is stuck and draft emails for you. Your data stays on this computer.</p>
+  <ConnectPage client:load agents={createAgentConnect().list()} />
+</AppShell>

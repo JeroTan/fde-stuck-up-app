@@ -44,17 +44,34 @@ const json = (method: string, data: unknown): RequestInit => ({
   body: JSON.stringify(data),
 });
 
+let writesInFlight = 0;
+export const tabIsWriting = () => writesInFlight > 0;
+
+async function write<T>(url: string, init: RequestInit) {
+  writesInFlight++;
+  try {
+    const result = await request<T>(url, init);
+    if (!(result && typeof result === "object" && "status" in result && result.status === "needs_input")) {
+      const change = await api.lastChanged().catch(() => null);
+      if (change) window.dispatchEvent(new CustomEvent("app-write", { detail: change.lastChangedAt }));
+    }
+    return result;
+  } finally {
+    writesInFlight--;
+  }
+}
+
 export const api = {
   collectUpload(file: File, answers?: CollectAnswers) {
     const form = new FormData();
     form.append("file", file);
     if (answers) form.append("answers", JSON.stringify(answers));
-    return request<CollectResult>("/api/uploads", { method: "POST", body: form });
+    return write<CollectResult>("/api/uploads", { method: "POST", body: form });
   },
   listUploads: () => request<UploadSummary[]>("/api/uploads"),
-  deleteUpload: (id: string) => request<void>(`/api/uploads/${encodeURIComponent(id)}`, { method: "DELETE" }),
+  deleteUpload: (id: string) => write<void>(`/api/uploads/${encodeURIComponent(id)}`, { method: "DELETE" }),
   setAsOfDate: (id: string, asOfDate: string) =>
-    request<UploadSummary>(`/api/uploads/${encodeURIComponent(id)}`, json("PATCH", { asOfDate })),
+    write<UploadSummary>(`/api/uploads/${encodeURIComponent(id)}`, json("PATCH", { asOfDate })),
   getResults(id: string, filter: ResultsFilter = {}) {
     const q = new URLSearchParams();
     if (filter.manager) q.set("manager", filter.manager);
@@ -67,7 +84,7 @@ export const api = {
   composeEmails: (id: string, req: EmailRequest) =>
     request<EmailDraft[]>(`/api/uploads/${encodeURIComponent(id)}/emails`, json("POST", req)),
   getSettings: () => request<Settings>("/api/settings"),
-  saveSettings: (patch: Partial<Settings>) => request<Settings>("/api/settings", json("PATCH", patch)),
-  resetSettings: (section: SettingsSection) => request<Settings>("/api/settings/reset", json("POST", { section })),
+  saveSettings: (patch: Partial<Settings>) => write<Settings>("/api/settings", json("PATCH", patch)),
+  resetSettings: (section: SettingsSection) => write<Settings>("/api/settings/reset", json("POST", { section })),
   lastChanged: () => request<{ lastChangedAt: string }>("/api/last-changed"),
 };
