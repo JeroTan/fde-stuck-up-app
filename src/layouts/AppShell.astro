@@ -1,6 +1,7 @@
 ---
 import "@/styles/global.css";
 import Logo from "@/components/Logo.astro";
+import SmartUploadOffer from "@/components/smart-upload/Offer";
 import AgentBanner from "@/components/AgentBanner";
 import { NAV_GROUPS, NAV_ITEMS, type NavIcon } from "@/lib/nav";
 import { EnvelopeSimple, GearSix, HourglassMedium, PlugsConnected, SidebarSimple, UploadSimple } from "@phosphor-icons/react/ssr";
@@ -116,6 +117,7 @@ const isCurrent = (href: string) => (href === "/" ? current === "/" : current.st
         </nav>
       </header>
       <main id="main" class="mx-auto w-full min-w-0 max-w-[1200px] px-4 py-6 min-[900px]:px-8 min-[900px]:py-8">
+        <SmartUploadOffer client:load />
         <AgentBanner client:load />
         <slot />
       </main>

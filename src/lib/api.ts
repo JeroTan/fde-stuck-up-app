@@ -1,3 +1,4 @@
+import type { SmartUploadPreferences, SmartUploadStatus } from "@/packages/smart-upload/types";
 import type {
   CollectAnswers,
   CollectResult,
@@ -63,6 +64,11 @@ async function write<T>(url: string, init: RequestInit) {
 }
 
 export const api = {
+  smartUploadStatus: () => request<SmartUploadStatus>("/api/smart-upload"),
+  installSmartUpload: () => write<SmartUploadStatus>("/api/smart-upload", { method: "POST" }),
+  cancelSmartUpload: () => write<SmartUploadStatus>("/api/smart-upload/cancel", { method: "POST" }),
+  uninstallSmartUpload: () => write<SmartUploadStatus>("/api/smart-upload", { method: "DELETE" }),
+  setSmartUpload: (patch: Partial<SmartUploadPreferences>) => write<SmartUploadStatus>("/api/smart-upload", json("PATCH", patch)),
   collectUpload(file: File, answers?: CollectAnswers) {
     const form = new FormData();
     form.append("file", file);
