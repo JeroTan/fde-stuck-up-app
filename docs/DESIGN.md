@@ -148,5 +148,5 @@ Set where the content breaks, not by device:
 
 ## Open items for the owner
 
-- **Logo:** none was requested, so the shell uses the text wordmark "Stuck Candidates" (R-23). Tell us if you want a mark designed.
+- **Logo:** approved as a later task. A GPT worker generates a logo image from this document's direction: white and ink, a deep blue accent, the threshold notch as the motif. We then convert the chosen image to a clean SVG vector for sharp rendering at every size. Until then, the shell uses the text wordmark "Stuck Candidates" (R-23).
 - **Dark mode:** left out because of the corporate white direction. Say so if you want a toggle. Tokens are ready for it.
