@@ -1,0 +1,33 @@
+# Stuck Candidates
+
+Upload the weekly applicant export and see, for each hiring manager, which applications are stuck, why, for how many days, and what to do next. Each manager gets a prefilled email draft.
+
+Runs only on your computer. Works on Windows, macOS and Linux.
+
+## Run it
+
+You need Node.js 24.15 or newer (`.nvmrc` pins it).
+
+```sh
+npm install
+npm start          # builds, then serves http://127.0.0.1:4321
+```
+
+For development: `npm run dev`. The app always uses port 4321. If something else holds that port, it stops and tells you.
+
+Your data is stored in `data/` on this computer and is never committed.
+
+## Checks
+
+```sh
+npm run check      # types, import boundaries, tests
+npm run test:e2e   # browser flow (Playwright; first run: npx playwright install chromium)
+```
+
+## Docs
+
+- `docs/SPEC.md`: what the app does, flows, rules, test seams
+- `GLOSSARY.md`: the words we use
+- `docs/DESIGN.md`: tokens and components
+- `docs/EXPERIENCE.md`: copy and layout for every screen
+- `docs/adr/`: decisions worth remembering

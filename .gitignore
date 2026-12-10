@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+data/
+test-results/
+playwright-report/
+blob-report/
+.env
+.env.*
+.DS_Store
+*.log
