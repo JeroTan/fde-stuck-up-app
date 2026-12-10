@@ -8,13 +8,15 @@ Runs only on your computer. Works on Windows, macOS and Linux.
 
 You need Node.js 24.15 or newer (`.nvmrc` pins it).
 
-| Your computer | Run |
-|---|---|
-| macOS or Linux | `./start.sh` |
-| Windows | double-click `start.cmd` (or run it in a terminal) |
-| Any, if you prefer npm | `npm start` |
+| Your computer | Start | Stop |
+|---|---|---|
+| macOS or Linux | `./start.sh` | `./stop.sh` |
+| Windows | double-click `start.cmd` (or run it in a terminal) | double-click `stop.cmd` |
+| Any, if you prefer npm | `npm start` | `npm stop` |
 
-Each one installs on first run, builds, then serves http://127.0.0.1:4321. It's the only command you need after cloning.
+Each start command installs on first run, builds, then serves http://127.0.0.1:4321. It's the only command you need after cloning.
+
+To stop, press Ctrl+C in the terminal where the app is running, or run the stop command from any other terminal. The stop command only asks the copy you started to shut down, and it leaves other programs on port 4321 alone. A copy started with `npm run dev`, or before the stop command existed, can't be asked; the stop command tells you so, and `./stop.sh --force` (or `npm stop -- --force`) ends it once it has confirmed the copy is Stuck Candidates.
 
 If Node.js is missing or older than 24.15, `start.sh` explains what's needed. When Homebrew is installed it offers to install or upgrade Node.js for you and asks first; answer `y` to let it, or anything else to install Node.js yourself. The first run installs dependencies; later runs skip that step. If your Node.js is too old, it says so and stops.
 
