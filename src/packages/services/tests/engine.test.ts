@@ -522,3 +522,22 @@ test("uploads distinguish unreadable files from files without application rows",
     });
   }
 });
+
+test("composing a preview renders its override without changing saved templates", async () => {
+  const upload = await collect();
+  const group = services.getStuckResults(upload.id).groups[0];
+  const requests = [
+    { kind: "manager_summary" as const, manager: group.manager },
+    { kind: "candidate" as const, applicationId: group.stuck[0].applicationId },
+  ];
+  for (const request of requests) {
+    const saved = services.composeEmails(upload.id, request);
+    const placeholder = request.kind === "candidate" ? "{candidate_name}" : "{manager_name}";
+    const name = request.kind === "candidate" ? group.stuck[0].candidateName : group.manager;
+    const template = { subject: "Preview " + placeholder, body: "Hello " + placeholder };
+    expect(services.composeEmails(upload.id, { ...request, template })[0]).toMatchObject({
+      subject: "Preview " + name, body: "Hello " + name,
+    });
+    expect(services.composeEmails(upload.id, request)).toEqual(saved);
+  }
+});

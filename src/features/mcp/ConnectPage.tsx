@@ -45,6 +45,7 @@ function SetupSnippet({ info }: { info: AgentInfo }) {
 
 export default function ConnectPage({ agents }: { agents: AgentInfo[] }) {
   const [items, setItems] = useState(agents);
+  const [fresh, setFresh] = useState<string[]>([]);
   const [agent, setAgent] = useState("claude");
   const [folder, setFolder] = useState("");
   const [preview, setPreview] = useState<Change | null>(null);
@@ -80,6 +81,7 @@ export default function ConnectPage({ agents }: { agents: AgentInfo[] }) {
               : "Already connected to this project.",
           );
       } else {
+        setFresh((names) => opts.remove || !result.changed ? names.filter((a) => a !== name) : [...names, name]);
         setItems((list) =>
           list.map((a) =>
             a.agent === name ? { ...a, connected: !opts.remove } : a,
@@ -117,7 +119,7 @@ export default function ConnectPage({ agents }: { agents: AgentInfo[] }) {
               <h3 className="font-semibold">{a.label}</h3>
               <p className="text-ink-muted" aria-live="polite">
                 {a.connected
-                  ? `Connected. Restart ${a.label} to use it.`
+                  ? fresh.includes(a.agent) ? `Connected. Restart ${a.label} to use it.` : "Connected"
                   : "Found on this computer"}
               </p>
             </div>
@@ -203,6 +205,7 @@ export default function ConnectPage({ agents }: { agents: AgentInfo[] }) {
               <pre className="whitespace-pre-wrap break-all bg-surface p-3 text-label">
                 {preview.preview}
               </pre>
+              {agent === "codex" && <p className="text-label text-ink-muted">Codex reads this file only in projects you've marked as trusted in Codex.</p>}
               <Button
                 className="min-h-11"
                 disabled={busy}

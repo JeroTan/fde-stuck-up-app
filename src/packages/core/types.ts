@@ -162,9 +162,10 @@ export interface ResultsView {
   groups: ManagerGroup[];
 }
 
-export type EmailRequest =
+export type EmailRequest = { template?: EmailTemplate } & (
   | { kind: "manager_summary"; manager?: string }
-  | { kind: "candidate"; applicationId: string };
+  | { kind: "candidate"; applicationId: string }
+);
 
 export interface EmailDraft {
   kind: "manager_summary" | "candidate";

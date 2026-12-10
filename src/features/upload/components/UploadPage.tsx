@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useRef, useState, type DragEvent } from "react";
 import { UploadSimple } from "@phosphor-icons/react";
 import type { ColumnMapping, DateFormat, Question, UploadSummary } from "@/packages/core/types";
+import { AsOfDate } from "@/components/AsOfDate";
 import { ColumnMappingForm } from "@/components/ColumnMappingForm";
 import { api, ApiProblem } from "@/lib/api";
 import { formatDate, plural } from "@/lib/format";
@@ -54,7 +55,10 @@ export default function UploadPage() {
       try {
         const result = await api.collectUpload(file, answers);
         if (result.status === "needs_input") {
-          setPhase({ kind: "question", file, questions: result.questions, answers: answers ?? {} });
+          const mapping = result.questions.some((question) => question.kind === "column_mapping")
+            ? (await api.getSettings()).columnMapping
+            : undefined;
+          setPhase({ kind: "question", file, questions: result.questions, answers: { columnMapping: mapping, ...answers } });
         } else {
           setPhase({ kind: "saved", upload: result.upload });
           void loadHistory();
@@ -154,7 +158,7 @@ function QuestionStep({
   const mapping = phase.questions.find((q) => q.kind === "column_mapping");
   const date = phase.questions.find((q) => q.kind === "date_format");
   if (mapping && mapping.kind === "column_mapping") {
-    return <ColumnMappingForm headers={mapping.headers} missing={mapping.missing} onSave={(m) => onAnswer({ ...phase.answers, columnMapping: m })} onCancel={onCancel} />;
+    return <ColumnMappingForm initial={phase.answers.columnMapping} headers={mapping.headers} missing={mapping.missing} onSave={(m) => onAnswer({ ...phase.answers, columnMapping: m })} onCancel={onCancel} />;
   }
   if (date && date.kind === "date_format") {
     return <DateFormatQuestion example={date.example} onPick={(f) => onAnswer({ ...phase.answers, dateFormat: f })} onCancel={onCancel} />;
@@ -197,9 +201,6 @@ function UploadSummaryPanel({
   onChanged: (u: UploadSummary) => void;
   onAnother: () => void;
 }) {
-  const [editing, setEditing] = useState(false);
-  const [value, setValue] = useState(upload.asOfDate);
-  const [problem, setProblem] = useState<string | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => headingRef.current?.focus(), []);
   return (
@@ -215,54 +216,7 @@ function UploadSummaryPanel({
           {upload.actionNeeded} need action{upload.actionNeeded > 0 ? " (missing or unreadable dates)" : ""}
         </li>
       </ul>
-      <div className="space-y-2">
-        {editing ? (
-          <form
-            className="flex flex-wrap items-end gap-3"
-            onSubmit={async (e) => {
-              e.preventDefault();
-              try {
-                onChanged(await api.setAsOfDate(upload.id, value));
-                setEditing(false);
-                setProblem(null);
-              } catch (err) {
-                setProblem(err instanceof ApiProblem ? err.message : "We couldn't save that date. Try again.");
-              }
-            }}
-          >
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="as-of" className="text-label font-medium">
-                As-of date
-              </label>
-              <input
-                id="as-of"
-                type="date"
-                required
-                value={value}
-                onChange={(e) => setValue(e.target.value)}
-                className="min-h-11 rounded-control border border-edge px-3"
-              />
-            </div>
-            <Button type="submit" variant="secondary">
-              Save date
-            </Button>
-            <Button variant="quiet" onClick={() => setEditing(false)}>
-              Cancel
-            </Button>
-          </form>
-        ) : (
-          <p className="flex flex-wrap items-center gap-3">
-            <span>
-              As of <span className="font-semibold">{formatDate(upload.asOfDate)}</span>
-            </span>
-            <Button variant="quiet" onClick={() => setEditing(true)}>
-              Change date
-            </Button>
-          </p>
-        )}
-        <p className="text-label text-ink-muted">Days stuck are counted up to this date.</p>
-        {problem ? <p className="text-label text-sev-3">{problem}</p> : null}
-      </div>
+      <AsOfDate upload={upload} onChanged={onChanged} showHelp />
       <div className="flex flex-wrap gap-3">
         <a href={`/results?upload=${encodeURIComponent(upload.id)}`} className={buttonVariants({ variant: "primary" })}>
           See stuck candidates

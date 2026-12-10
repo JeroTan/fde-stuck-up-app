@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { ManagerGroup, ResultsView, StuckResult, UploadSummary } from "@/packages/core/types";
-import { api, ApiProblem } from "@/lib/api";
+import { AsOfDate } from "@/components/AsOfDate";
+import { api } from "@/lib/api";
 import { copyText } from "@/lib/clipboard";
 import { formatDate } from "@/lib/format";
 import { buttonVariants, Button } from "@/components/ui/button";
@@ -31,7 +32,10 @@ export default function ResultsPage() {
   const [mode, setMode] = useState("Table");
   const [focusManager, setFocusManager] = useState<string | null>(null);
   const [onTrackGroup, setOnTrackGroup] = useState<ManagerGroup | null>(null);
-  const [retry, setRetry] = useState(0);
+  const [listAttempt, retryList] = useState(0);
+  const [revision, refresh] = useState(0);
+  const currentUpload = uploads?.find((u) => u.id === selected);
+  const manager = typeof window === "undefined" ? "" : new URLSearchParams(location.search).get("manager") ?? "";
   function changeView(value: string) {
     const url = new URL(window.location.href);
     if (value !== "Table") url.searchParams.set("view", value.toLowerCase());
@@ -44,6 +48,7 @@ export default function ResultsPage() {
   useEffect(() => {
     const view = new URLSearchParams(location.search).get("view");
     setMode(view === "cards" ? "Cards" : view === "bubbles" ? "Bubbles" : "Table");
+    setLoad({ kind: "loading" });
     api
       .listUploads()
       .then((list) => {
@@ -51,20 +56,23 @@ export default function ResultsPage() {
         const wanted = readUploadParam();
         setSelected((previous) => list.find((u) => u.id === (previous ?? wanted))?.id ?? list[0]?.id ?? null);
       })
-      .catch((e) =>
+      .catch(() =>
         setLoad({
           kind: "problem",
-          message: e instanceof ApiProblem ? e.message : "We couldn't load these results. Try again.",
+          message: "We couldn't load these results. Try again.",
         }),
       );
-  }, [retry]);
+  }, [listAttempt]);
 
   useEffect(() => {
     if (!selected) return;
     let live = true;
     setLoad({ kind: "loading" });
     api
-      .getResults(selected, { includeOnTrack: mode !== "Table" })
+      .getResults(selected, {
+        includeOnTrack: mode !== "Table",
+        manager: mode === "Bubbles" ? undefined : manager || undefined,
+      })
       .then((view) => {
         if (live) setLoad({ kind: "ready", mode, view });
       })
@@ -72,7 +80,7 @@ export default function ResultsPage() {
     return () => {
       live = false;
     };
-  }, [selected, mode, retry]);
+  }, [selected, mode, revision, manager]);
 
   useEffect(() => {
     if (mode !== "Table" || load.kind !== "ready" || load.mode !== mode || !focusManager) return;
@@ -138,7 +146,7 @@ export default function ResultsPage() {
       </p>
       <div className="flex flex-wrap items-end justify-between gap-4">
         {uploads && uploads.length > 0 ? (
-          <div className="flex min-w-0 flex-col gap-1.5">
+          <div className="flex min-w-0 max-w-full flex-auto basis-64 flex-col gap-1.5">
             <label htmlFor="upload-picker" className="text-label font-medium">
               Upload
             </label>
@@ -162,6 +170,12 @@ export default function ResultsPage() {
             </select>
           </div>
         ) : null}
+        {currentUpload && <AsOfDate key={currentUpload.id} upload={currentUpload} onChanged={(updated) => {
+          setUploads((list) => list?.map((u) => u.id === updated.id ? updated : u) ?? null);
+          setAnnounce(`As of ${formatDate(updated.asOfDate)}.`);
+          setOnTrackGroup(null);
+          refresh((n) => n + 1);
+        }} />}
         <SeverityLegend />
       </div>
 
@@ -173,10 +187,20 @@ export default function ResultsPage() {
           ) : load.kind === "problem" ? (
             <p className="flex flex-wrap items-center gap-3">
               {load.message}
-              <Button onClick={() => setRetry((n) => n + 1)}>Try again</Button>
+              <Button onClick={() => selected ? refresh((n) => n + 1) : retryList((n) => n + 1)}>Try again</Button>
             </p>
           ) : mode === "Bubbles" ? (
             <BubblesView groups={load.view.groups} handlers={handlers} />
+          ) : manager && !load.view.groups.length && !onTrackGroup ? (
+            <p className="flex flex-wrap items-center gap-3">
+              No stuck candidates match this filter.
+              <Button onClick={() => {
+                const url = new URL(location.href);
+                url.searchParams.delete("manager");
+                window.history.replaceState(null, "", url);
+                refresh((n) => n + 1);
+              }}>Show all</Button>
+            </p>
           ) : load.view.groups.length === 0 && !onTrackGroup ? (
             <p>
               Nobody is stuck as of {formatDate(load.view.upload.asOfDate)}. Every active application is within its time

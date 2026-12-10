@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { ColumnMapping, Field } from "@/packages/core/types";
+import { suggestColumns } from "@/packages/core/columnMapping";
 import { Button } from "@/components/ui/button";
 
 export const FIELD_LABELS: Record<Field, string> = {
@@ -12,11 +13,6 @@ export const FIELD_LABELS: Record<Field, string> = {
   assessmentScore: "Assessment score",
 };
 const REQUIRED: Field[] = ["candidateName", "jobTitle", "status"];
-
-function guess(header: string[], field: Field): string {
-  const label = FIELD_LABELS[field].toLowerCase().replace(/\s/g, "");
-  return header.find((h) => h.toLowerCase().replace(/\s/g, "") === label) ?? "";
-}
 
 export function ColumnMappingForm({
   headers,
@@ -36,9 +32,7 @@ export function ColumnMappingForm({
   intro?: string;
 }) {
   const fields = Object.keys(FIELD_LABELS) as Field[];
-  const [values, setValues] = useState<ColumnMapping>(() =>
-    Object.fromEntries(fields.map((f) => [f, initial?.[f] ?? (missing?.includes(f) ? "" : guess(headers, f))])),
-  );
+  const [values, setValues] = useState(() => suggestColumns(headers, initial));
   const [touched, setTouched] = useState(false);
   const empty = REQUIRED.filter((f) => !values[f]);
   return (
@@ -51,6 +45,7 @@ export function ColumnMappingForm({
       }}
     >
       <div>
+        {missing?.length ? <p role="status" className="mb-3">We couldn't find a column for {new Intl.ListFormat("en").format(missing.map((f) => FIELD_LABELS[f]))}. Match your columns to continue.</p> : null}
         <h2 className="text-section font-semibold">{title}</h2>
         <p className="mt-1 text-ink-muted">{intro}</p>
       </div>
@@ -81,7 +76,7 @@ export function ColumnMappingForm({
               </select>
               {showProblem ? (
                 <p id={`${id}-msg`} className="text-label text-sev-3">
-                  Choose the column for {FIELD_LABELS[f].toLowerCase()}.
+                  Choose the column for {FIELD_LABELS[f]}.
                 </p>
               ) : null}
             </div>
