@@ -79,7 +79,7 @@ The layout and every word on every screen. Visual tokens are in DESIGN.md, and b
 **Title:** Stuck candidates
 **Header row:**
 - An upload picker labeled "Upload", showing `{file name}, as of 30 Nov 2026`
-- A view switch: **Table** | **Cards** (| **Bubbles** in v1.1)
+- A view switch: **Table** | **Cards** | **Bubbles**
 - The legend: On track → Stuck → Very overdue, drawn with the threshold notch
 
 | State | Copy |
@@ -125,6 +125,21 @@ Cards are sorted by stuck count, most first.
     - **Stuck, most overdue first**: bars labeled `Pia Patel · Customer Service Rep · 14 days overdue`
     - **On track**: collapsed by default, with a count
   - **Buttons:** **Draft summary** (primary) · ✕ ("Close list")
+
+### Bubbles view (v1.1)
+
+The toolbar shows `{N} active applications · {S} stuck` for the current selection. The **Manager** filter starts with **All managers**, followed by names A to Z, with **No hiring manager** last. Reloading keeps the view and filter. An empty selection reads `No active applications for {manager}.`
+
+Hover or focus a bubble to see the candidate name, job title and manager, status, and (when stuck) the reason and next action. For example:
+
+> Pia Patel<br>
+> Customer Service Rep · Dana Wu<br>
+> 14 days overdue<br>
+> Offer not answered · Follow up on the offer
+
+The chart's accessible name is `Bubble chart of 42 active applications, 23 stuck`. Each bubble has a name such as `Pia Patel, Customer Service Rep, 14 days overdue`. On-track applications use “on track” and flagged applications use the flag label. Click, Enter, Space, right-click or Shift+F10 opens the row menu. On-track applications show “Not stuck yet” beside the disabled candidate email action.
+
+**List of everyone in this chart ({N})** opens an ordered list such as `Pia Patel · Customer Service Rep · 14 days overdue`. Both the list and keyboard focus order put flags first, then the most overdue, then on-track applications. Ties sort by candidate name.
 
 ### Row menu (⋯ or right-click)
 

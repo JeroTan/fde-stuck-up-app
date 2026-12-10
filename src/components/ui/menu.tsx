@@ -5,10 +5,11 @@ import { DotsThree } from "@phosphor-icons/react";
 export interface MenuAction {
   label: string;
   onSelect: () => void;
+  disabledReason?: string;
 }
 
 const itemClass =
-  "flex min-h-11 cursor-pointer select-none items-center rounded-control px-3 text-body outline-none data-[highlighted]:bg-surface";
+  "flex min-h-11 cursor-pointer select-none items-center rounded-control px-3 text-body outline-none data-[highlighted]:bg-surface data-[disabled]:cursor-not-allowed data-[disabled]:text-ink-muted";
 const contentClass = "z-50 min-w-56 rounded-control border border-line bg-canvas p-1 shadow-menu";
 
 /** The visible "⋯" button. Right-click on the row opens the same actions through RowContextMenu. */
@@ -24,8 +25,8 @@ export function RowMenuButton({ label, actions }: { label: string; actions: Menu
       <DropdownMenu.Portal>
         <DropdownMenu.Content align="end" sideOffset={4} className={contentClass}>
           {actions.map((a) => (
-            <DropdownMenu.Item key={a.label} className={itemClass} onSelect={a.onSelect}>
-              {a.label}
+            <DropdownMenu.Item key={a.label} className={itemClass} onSelect={a.onSelect} disabled={!!a.disabledReason}>
+              {a.label}{a.disabledReason && <span className="ml-2 text-label">{a.disabledReason}</span>}
             </DropdownMenu.Item>
           ))}
         </DropdownMenu.Content>
@@ -41,8 +42,8 @@ export function RowContextMenu({ actions, children }: { actions: MenuAction[]; c
       <ContextMenu.Portal>
         <ContextMenu.Content className={contentClass}>
           {actions.map((a) => (
-            <ContextMenu.Item key={a.label} className={itemClass} onSelect={a.onSelect}>
-              {a.label}
+            <ContextMenu.Item key={a.label} className={itemClass} onSelect={a.onSelect} disabled={!!a.disabledReason}>
+              {a.label}{a.disabledReason && <span className="ml-2 text-label">{a.disabledReason}</span>}
             </ContextMenu.Item>
           ))}
         </ContextMenu.Content>

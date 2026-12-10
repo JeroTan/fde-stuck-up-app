@@ -12,6 +12,8 @@ import { Tabs } from "radix-ui";
 import { TabList } from "@/components/ui/tabs";
 import { ManagerCards } from "./ManagerCards";
 
+import { BubblesView } from "./BubblesView";
+
 type Load =
   { kind: "loading" } | { kind: "ready"; mode: string; view: ResultsView } | { kind: "problem"; message: string };
 
@@ -28,17 +30,20 @@ export default function ResultsPage() {
 
   const [mode, setMode] = useState("Table");
   const [focusManager, setFocusManager] = useState<string | null>(null);
+  const [onTrackGroup, setOnTrackGroup] = useState<ManagerGroup | null>(null);
   const [retry, setRetry] = useState(0);
   function changeView(value: string) {
     const url = new URL(window.location.href);
-    if (value === "Cards") url.searchParams.set("view", "cards");
+    if (value !== "Table") url.searchParams.set("view", value.toLowerCase());
     else url.searchParams.delete("view");
     window.history.replaceState(null, "", url);
+    setOnTrackGroup(null);
     setMode(value);
   }
 
   useEffect(() => {
-    setMode(new URLSearchParams(location.search).get("view") === "cards" ? "Cards" : "Table");
+    const view = new URLSearchParams(location.search).get("view");
+    setMode(view === "cards" ? "Cards" : view === "bubbles" ? "Bubbles" : "Table");
     api
       .listUploads()
       .then((list) => {
@@ -59,7 +64,7 @@ export default function ResultsPage() {
     let live = true;
     setLoad({ kind: "loading" });
     api
-      .getResults(selected, { includeOnTrack: mode === "Cards" })
+      .getResults(selected, { includeOnTrack: mode !== "Table" })
       .then((view) => {
         if (live) setLoad({ kind: "ready", mode, view });
       })
@@ -97,7 +102,11 @@ export default function ResultsPage() {
       if (await copyText(detailsText(r))) setAnnounce(`Copied ${r.candidateName}'s details`);
     },
     showInList: (r: StuckResult) => {
-      if (mode === "Cards") changeView("Table");
+      if (mode !== "Table") {
+        changeView("Table");
+        const group = load.kind === "ready" && load.view.groups.find((g) => g.manager === r.manager);
+        if (group && !group.stuck.length && !group.actionNeeded.length) setOnTrackGroup(group);
+      }
       setFocusManager(r.manager);
     },
   };
@@ -137,6 +146,7 @@ export default function ResultsPage() {
               id="upload-picker"
               value={selected ?? ""}
               onChange={(e) => {
+                setOnTrackGroup(null);
                 setSelected(e.target.value);
                 const url = new URL(window.location.href);
                 url.searchParams.set("upload", e.target.value);
@@ -156,16 +166,18 @@ export default function ResultsPage() {
       </div>
 
       <Tabs.Root value={mode} onValueChange={changeView}>
-        <TabList labels={["Table", "Cards"]} name="Results view" />
+        <TabList labels={["Table", "Cards", "Bubbles"]} name="Results view" />
         <Tabs.Content key={mode} value={mode} className="pt-5">
-          {load.kind === "loading" ? (
+          {load.kind === "loading" || (load.kind === "ready" && load.mode !== mode) ? (
             <p className="text-ink-muted">Working out who is stuck…</p>
           ) : load.kind === "problem" ? (
             <p className="flex flex-wrap items-center gap-3">
               {load.message}
               <Button onClick={() => setRetry((n) => n + 1)}>Try again</Button>
             </p>
-          ) : load.view.groups.length === 0 ? (
+          ) : mode === "Bubbles" ? (
+            <BubblesView groups={load.view.groups} handlers={handlers} />
+          ) : load.view.groups.length === 0 && !onTrackGroup ? (
             <p>
               Nobody is stuck as of {formatDate(load.view.upload.asOfDate)}. Every active application is within its time
               limit.
@@ -173,7 +185,7 @@ export default function ResultsPage() {
           ) : mode === "Cards" ? (
             <ManagerCards announce={announce} view={load.view} handlers={handlers} onDraftSummary={draftSummary} />
           ) : (
-            <ResultsTable groups={load.view.groups} onDraftSummary={draftSummary} handlers={handlers} />
+            <ResultsTable groups={onTrackGroup ? [...load.view.groups, onTrackGroup] : load.view.groups} onDraftSummary={draftSummary} handlers={handlers} />
           )}
         </Tabs.Content>
       </Tabs.Root>
