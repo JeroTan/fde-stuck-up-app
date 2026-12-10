@@ -76,7 +76,7 @@ The layout and every word on every screen. Visual tokens are in DESIGN.md, and b
 
 ## Results
 
-**Title:** Stuck candidates
+**Title:** Results (matches the sidebar label; the app name already sits above it)
 **Header row:**
 - An upload picker labeled "Upload", showing `{file name}, as of 30 Nov 2026`
 - A view switch: **Table** | **Cards** | **Bubbles**
