@@ -1,3 +1,5 @@
+import { Label } from "@/components/ui/label";
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { useState } from "react";
 import type { ColumnMapping, Field } from "@/packages/core/types";
 import { suggestColumns } from "@/packages/core/columnMapping";
@@ -55,25 +57,24 @@ export function ColumnMappingForm({
           const showProblem = touched && REQUIRED.includes(f) && !values[f];
           return (
             <div key={f} className="flex flex-col gap-1.5">
-              <label htmlFor={id} className="text-label font-medium">
+              <Label htmlFor={id} className="text-label font-medium">
                 {FIELD_LABELS[f]}
                 {REQUIRED.includes(f) ? " (required)" : ""}
-              </label>
-              <select
+              </Label>
+              <NativeSelect
                 id={id}
                 value={values[f] ?? ""}
                 aria-invalid={showProblem || undefined}
                 aria-describedby={showProblem ? `${id}-msg` : undefined}
                 onChange={(e) => setValues((v) => ({ ...v, [f]: e.target.value }))}
-                className="min-h-11 rounded-control border border-edge bg-canvas px-3 aria-[invalid=true]:border-sev-3"
               >
-                <option value="">Not in this file</option>
+                <NativeSelectOption value="">Not in this file</NativeSelectOption>
                 {headers.map((h) => (
-                  <option key={h} value={h}>
+                  <NativeSelectOption key={h} value={h}>
                     {h}
-                  </option>
+                  </NativeSelectOption>
                 ))}
-              </select>
+              </NativeSelect>
               {showProblem ? (
                 <p id={`${id}-msg`} className="text-label text-sev-3">
                   Choose the column for {FIELD_LABELS[f]}.

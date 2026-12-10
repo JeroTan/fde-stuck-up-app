@@ -1,12 +1,14 @@
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 import { useCallback, useEffect, useId, useRef, useState, type DragEvent } from "react";
-import { UploadSimple } from "@phosphor-icons/react";
+import { UploadSimpleIcon as UploadSimple, XIcon as X } from "@phosphor-icons/react";
 import type { ColumnMapping, DateFormat, Question, UploadSummary } from "@/packages/core/types";
 import { AsOfDate } from "@/components/AsOfDate";
 import { ColumnMappingForm } from "@/components/ColumnMappingForm";
 import { api, ApiProblem } from "@/lib/api";
 import { formatDate, plural } from "@/lib/format";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { Dialog } from "@/components/ui/dialog";
+import { AlertDialog, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, AlertDialogCancel } from "@/components/ui/alert-dialog";
 
 type Phase =
   | { kind: "idle" }
@@ -113,7 +115,7 @@ function DropZone({ busy, onFile }: { busy: boolean; onFile: (f: File) => void }
     if (file) onFile(file);
   };
   return (
-    <label
+    <Label
       htmlFor={inputId}
       onDragOver={(e) => {
         e.preventDefault();
@@ -122,15 +124,15 @@ function DropZone({ busy, onFile }: { busy: boolean; onFile: (f: File) => void }
       onDragLeave={() => setOver(false)}
       onDrop={onDrop}
       aria-busy={busy}
-      className={`flex min-h-50 flex-col items-center justify-center gap-3 rounded-card border-2 border-dashed px-6 py-10 text-center transition-colors duration-150 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent ${
-        over ? "border-accent bg-surface" : "border-edge bg-canvas hover:bg-surface"
+      className={`flex min-h-50 flex-col items-center justify-center gap-3 rounded-card border-2 border-dashed px-6 py-10 text-center transition-colors duration-150 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand ${
+        over ? "border-brand bg-surface" : "border-edge bg-canvas hover:bg-surface"
       }`}
     >
       <UploadSimple aria-hidden="true" className="size-8 text-ink-muted" />
       <span className="text-section font-semibold">{over ? "Drop to upload" : "Drop this week's export here"}</span>
       <span className="text-ink-muted">CSV or Excel (.xlsx)</span>
       <span className={buttonVariants({ variant: "secondary" })}>Choose file</span>
-      <input
+      <Input
         id={inputId}
         type="file"
         accept={ACCEPTED.join(",")}
@@ -142,7 +144,7 @@ function DropZone({ busy, onFile }: { busy: boolean; onFile: (f: File) => void }
           if (file) onFile(file);
         }}
       />
-    </label>
+    </Label>
   );
 }
 
@@ -278,35 +280,36 @@ function UploadHistory({
           ))}
         </ul>
       )}
-      <Dialog
+      <AlertDialog
         open={confirm !== null}
         onOpenChange={(o) => !o && setConfirm(null)}
-        title="Remove this upload?"
-        description="Its applications will be deleted from this computer."
       >
-        {removeProblem ? <p className="mb-3 text-sev-3">{removeProblem}</p> : null}
-        <div className="flex flex-wrap gap-3">
-          <Button
-            variant="primary"
-            onClick={async () => {
-              if (!confirm) return;
-              try {
-                await api.deleteUpload(confirm.id);
-                setConfirm(null);
-                setRemoveProblem(null);
-                onRemoved();
-              } catch (e) {
-                setRemoveProblem(e instanceof ApiProblem ? e.message : "We couldn't remove this upload. Try again.");
-              }
-            }}
-          >
-            Remove upload
-          </Button>
-          <Button variant="secondary" onClick={() => setConfirm(null)}>
-            Keep it
-          </Button>
-        </div>
-      </Dialog>
+        <AlertDialogContent>
+          <AlertDialogTitle className="mb-4 pr-12 text-section font-semibold">Remove this upload?</AlertDialogTitle>
+          <AlertDialogCancel variant="quiet" size="icon" aria-label="Close" className="absolute top-3 right-3"><X aria-hidden="true" /></AlertDialogCancel>
+          <AlertDialogDescription className="mb-4 text-body text-ink-muted">Its applications will be deleted from this computer.</AlertDialogDescription>
+          {removeProblem ? <p className="mb-3 text-sev-3">{removeProblem}</p> : null}
+          <div className="flex flex-wrap gap-3">
+            <Button
+              variant="primary"
+              onClick={async () => {
+                if (!confirm) return;
+                try {
+                  await api.deleteUpload(confirm.id);
+                  setConfirm(null);
+                  setRemoveProblem(null);
+                  onRemoved();
+                } catch (e) {
+                  setRemoveProblem(e instanceof ApiProblem ? e.message : "We couldn't remove this upload. Try again.");
+                }
+              }}
+            >
+              Remove upload
+            </Button>
+            <AlertDialogCancel variant="secondary">Keep it</AlertDialogCancel>
+          </div>
+        </AlertDialogContent>
+      </AlertDialog>
     </section>
   );
 }

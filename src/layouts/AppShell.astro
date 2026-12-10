@@ -96,7 +96,7 @@ const isCurrent = (href: string) => (href === "/" ? current === "/" : current.st
                         <a
                           href={item.href}
                           aria-current={isCurrent(item.href) ? "page" : undefined}
-                          class="nav-link relative flex min-h-11 items-center gap-3 rounded-control px-3 text-ink-muted hover:bg-canvas hover:text-ink active:translate-y-px aria-[current=page]:bg-canvas aria-[current=page]:font-semibold aria-[current=page]:text-ink aria-[current=page]:before:absolute aria-[current=page]:before:left-0 aria-[current=page]:before:top-2 aria-[current=page]:before:bottom-2 aria-[current=page]:before:w-[3px] aria-[current=page]:before:rounded-full aria-[current=page]:before:bg-accent"
+                          class="nav-link relative flex min-h-11 items-center gap-3 rounded-control px-3 text-ink-muted hover:bg-canvas hover:text-ink active:translate-y-px aria-[current=page]:bg-canvas aria-[current=page]:font-semibold aria-[current=page]:text-ink aria-[current=page]:before:absolute aria-[current=page]:before:left-0 aria-[current=page]:before:top-2 aria-[current=page]:before:bottom-2 aria-[current=page]:before:w-[3px] aria-[current=page]:before:rounded-full aria-[current=page]:before:bg-brand"
                         >
                           <Icon aria-hidden="true" className="size-5 shrink-0" />
                           <span class="nav-label">{item.label}</span>

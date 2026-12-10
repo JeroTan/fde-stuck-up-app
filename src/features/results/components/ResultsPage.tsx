@@ -1,3 +1,5 @@
+import { Label } from "@/components/ui/label";
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { useEffect, useMemo, useState } from "react";
 import type { ManagerGroup, ResultsView, StuckResult, UploadSummary } from "@/packages/core/types";
 import { AsOfDate } from "@/components/AsOfDate";
@@ -9,8 +11,8 @@ import { SeverityLegend } from "@/components/Severity";
 import { EmailDraftDialog, type DraftTarget } from "./EmailDraftDialog";
 import { ResultsTable, detailsText, groupAnchor, type RowHandlers } from "./ResultsTable";
 
-import { Tabs } from "radix-ui";
-import { TabList } from "@/components/ui/tabs";
+import { Tabs, TabsContent } from "@/components/ui/tabs";
+import { TabList } from "@/components/TabList";
 import { ManagerCards } from "./ManagerCards";
 
 import { BubblesView } from "./BubblesView";
@@ -147,10 +149,10 @@ export default function ResultsPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         {uploads && uploads.length > 0 ? (
           <div className="flex min-w-0 max-w-full flex-auto basis-64 flex-col gap-1.5">
-            <label htmlFor="upload-picker" className="text-label font-medium">
+            <Label htmlFor="upload-picker" className="text-label font-medium">
               Upload
-            </label>
-            <select
+            </Label>
+            <NativeSelect
               id="upload-picker"
               value={selected ?? ""}
               onChange={(e) => {
@@ -160,14 +162,14 @@ export default function ResultsPage() {
                 url.searchParams.set("upload", e.target.value);
                 window.history.replaceState(null, "", url);
               }}
-              className="min-h-11 max-w-full rounded-control border border-edge bg-canvas px-3"
+              className="max-w-full"
             >
               {uploads.map((u) => (
-                <option key={u.id} value={u.id}>
+                <NativeSelectOption key={u.id} value={u.id}>
                   {u.fileName}, as of {formatDate(u.asOfDate)}
-                </option>
+                </NativeSelectOption>
               ))}
-            </select>
+            </NativeSelect>
           </div>
         ) : null}
         {currentUpload && <AsOfDate key={currentUpload.id} upload={currentUpload} onChanged={(updated) => {
@@ -179,9 +181,9 @@ export default function ResultsPage() {
         <SeverityLegend />
       </div>
 
-      <Tabs.Root value={mode} onValueChange={changeView}>
+      <Tabs value={mode} onValueChange={changeView}>
         <TabList labels={["Table", "Cards", "Bubbles"]} name="Results view" />
-        <Tabs.Content key={mode} value={mode} className="pt-5">
+        <TabsContent key={mode} value={mode} className="pt-5">
           {load.kind === "loading" || (load.kind === "ready" && load.mode !== mode) ? (
             <p className="text-ink-muted">Working out who is stuck…</p>
           ) : load.kind === "problem" ? (
@@ -211,8 +213,8 @@ export default function ResultsPage() {
           ) : (
             <ResultsTable groups={onTrackGroup ? [...load.view.groups, onTrackGroup] : load.view.groups} onDraftSummary={draftSummary} handlers={handlers} />
           )}
-        </Tabs.Content>
-      </Tabs.Root>
+        </TabsContent>
+      </Tabs>
       <EmailDraftDialog target={draft} onClose={() => setDraft(null)} />
     </div>
   );

@@ -32,10 +32,10 @@ Direction for every screen. It holds tokens, components and the reason behind ea
 | Sidebar | 30 | `--color-sidebar` | `#F2F4F7` | The shell. Quiet so the work area leads. |
 | Line | 30 | `--color-line` | `#D9DEE6` | Dividers only (decorative, no contrast requirement). |
 | Control edge | 30 | `--color-edge` | `#8A94A3` | Input and checkbox borders. 3.07:1, which meets the 3:1 non-text minimum. Never used for text. |
-| Accent | 10 | `--color-accent` | `#1F4E8C` | Primary buttons, focus ring, current nav marker, links. White on it is 8.3:1. Deep blue is the one hue the severity scale never uses, so actions never look like warnings. |
-| Accent hover | 10 | `--color-accent-hover` | `#183E70` | Hover and pressed state for accent controls. |
+| Brand | 10 | `--color-brand` | `#1F4E8C` | Primary buttons, focus ring, current nav marker, links. White on it is 8.3:1. Deep blue is the one hue the severity scale never uses, so actions never look like warnings. |
+| Brand hover | 10 | `--color-brand-hover` | `#183E70` | Hover and pressed state for brand controls. |
 
-**Dose of the accent:** one primary button per screen at most, the focus ring, the current nav marker and inline links. It never appears on badges, icons or backgrounds.
+**Dose of brand blue:** one primary button per screen at most, the focus ring, the current nav marker and inline links. It never appears on badges, icons or backgrounds.
 
 **Dark mode:** not shipped. The owner asked for a corporate white theme, and this is a daytime office tool. Every color is a token, so a dark theme can be added later without touching components.
 
@@ -108,11 +108,11 @@ Built on shadcn/ui primitives, restyled with the tokens above.
 
 | Component | Spec |
 |---|---|
-| **App shell** | Sidebar 232px, `--color-sidebar`, with the product name at the top in `--text-section` (a text wordmark, no logo, see Open items) and a collapse button beside it. Destinations are grouped under quiet labels: **Weekly** (Upload, Results) and **Set up** (Email templates, Settings, MCP). Nav items are 44px tall, icon plus label. The current page gets a 3px accent bar on the left, a canvas fill and 600 weight, which marks real state, not decoration. **Collapsed** (≥ 900px): a 64px icon rail; the wordmark and group labels hide, a line separates the groups, the current marker stays, and each label appears as a tooltip on hover and keyboard focus while remaining the link's accessible name. The toggle is a real button with `aria-expanded`; the choice is remembered in this browser and applied before first paint, so nothing jumps. Below 900px the sidebar becomes a top bar with a "Menu" button that opens a sheet: Escape closes it and focus returns to the button. |
-| **Button: primary** | Accent fill, white text, 40px tall (44px hit area), 6px radius. Hover uses `--color-accent-hover`, and pressed shifts it down 1px. Disabled uses `--color-line` fill, `--color-ink-muted` text and `cursor: not-allowed`. One per screen. |
+| **App shell** | Sidebar 232px, `--color-sidebar`, with the product name at the top in `--text-section` (a text wordmark, no logo, see Open items) and a collapse button beside it. Destinations are grouped under quiet labels: **Weekly** (Upload, Results) and **Set up** (Email templates, Settings, MCP). Nav items are 44px tall, icon plus label. The current page gets a 3px brand bar on the left, a canvas fill and 600 weight, which marks real state, not decoration. **Collapsed** (≥ 900px): a 64px icon rail; the wordmark and group labels hide, a line separates the groups, the current marker stays, and each label appears as a tooltip on hover and keyboard focus while remaining the link's accessible name. The toggle is a real button with `aria-expanded`; the choice is remembered in this browser and applied before first paint, so nothing jumps. Below 900px the sidebar becomes a top bar with a "Menu" button that opens a sheet: Escape closes it and focus returns to the button. |
+| **Button: primary** | Brand fill, white text, 40px tall (44px hit area), 6px radius. Hover uses `--color-brand-hover`, and pressed shifts it down 1px. Disabled uses `--color-line` fill, `--color-ink-muted` text and `cursor: not-allowed`. One per screen. |
 | **Button: secondary** | White fill, 1px `--color-edge` border, ink text. Used for Copy subject and Copy body. |
 | **Button: quiet** | No border, ink-muted text, surface fill on hover. Used for "⋯", close, and "Next manager". |
-| **Drop zone** | Full width of the content column, 200px tall, 2px dashed `--color-edge`, 10px radius. On drag-over the border turns accent and the surface fills. It's a real `<label>` for the file input, so it works by keyboard and click. |
+| **Drop zone** | Full width of the content column, 200px tall, 2px dashed `--color-edge`, 10px radius. On drag-over the border turns brand blue and the surface fills. It's a real `<label>` for the file input, so it works by keyboard and click. |
 | **Table** | Sticky column header on `--color-surface`. Rows are 48px with a 1px `--color-line` divider and no zebra striping. The group header row has the manager name, counts and the "Draft summary" secondary button. On phones each row reflows into a stacked card: name and Days overdue on top, the rest below. There's no horizontal scroll. |
 | **Threshold notch** (motif) | A 96 by 6px track in `--color-line`, with a 2px ink notch at the threshold position and a fill in the severity color. Length is Days stuck relative to the threshold, capped at threshold + 14 days. The number always sits beside it. |
 | **Severity number** | `--text-number` in ink, with a 10px severity square before it. The square is the color and the number is the meaning. |
@@ -124,13 +124,13 @@ Built on shadcn/ui primitives, restyled with the tokens above.
 | **Row menu** | Opens from the "⋯" button or a right-click. Items: Draft email to candidate, Copy candidate details, Show in manager's list. Arrow keys move between items, Enter picks one, and Escape closes it. |
 | **Email draft dialog** | 640px wide. Subject and body shown as read-only preview text. Buttons: Copy subject and Copy body (secondary), Download .eml (quiet), and "Next manager" (quiet). Copy feedback appears inline on the button ("Copied") for 2 seconds and is announced through a polite live region. |
 | **Inline editable table** (Settings) | Cells become inputs on focus. Every input has a visible label (the column header acts as the label through `aria-labelledby`). A row-level "Remove" button is quiet with an accessible name. |
-| **Agent banner** | A one-line bar under the page header: surface fill, ink text, accent "View it" link and a ✕ to dismiss. It doesn't animate and doesn't push content while the user is reading. It appears in reserved space. |
+| **Agent banner** | A one-line bar under the page header: surface fill, ink text, brand-blue "View it" link and a ✕ to dismiss. It doesn't animate and doesn't push content while the user is reading. It appears in reserved space. |
 | **States** | Empty, loading and error are written per page in EXPERIENCE.md. Loading uses skeleton rows only where the real table will sit, plus the text "Reading your file…". No bare spinners. |
 
 ## Accessibility baseline
 
 - Text meets WCAG AA. Every pairing above was checked with the antislop contrast checker.
-- **Focus:** 2px accent outline with a 2px offset on every focusable element. It's 7.5:1 or better on canvas and sidebar.
+- **Focus:** 2px brand outline with a 2px offset on every focusable element. It's 7.5:1 or better on canvas and sidebar.
 - **Cursor:** `cursor: pointer` on every enabled control, set once in the base layer. Disabled controls get `cursor: not-allowed`.
 - **Touch:** tap targets are at least 44 by 44.
 - **Zoom:** layout holds at 200% zoom and at 320px wide.

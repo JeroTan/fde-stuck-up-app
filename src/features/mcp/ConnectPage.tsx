@@ -1,11 +1,12 @@
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { useState } from "react";
 import type { AgentInfo } from "@/packages/agent-connect";
 import { Button } from "@/components/ui/button";
 import { copyText } from "@/lib/clipboard";
 
 type Change = { preview: string; path: string; changed: boolean };
-const fieldClass =
-  "block min-h-11 w-full rounded-control border border-edge bg-canvas px-3";
 
 function SetupSnippet({ info }: { info: AgentInfo }) {
   const [feedback, setFeedback] = useState("");
@@ -126,7 +127,7 @@ export default function ConnectPage({ agents }: { agents: AgentInfo[] }) {
             {a.agent === "desktop" ? (
               <a
                 href="#desktop-setup"
-                className="inline-flex min-h-11 items-center text-accent underline"
+                className="inline-flex min-h-11 items-center text-brand underline"
                 onClick={() => {
                   const advanced =
                     document.querySelector<HTMLDetailsElement>("#advanced");
@@ -151,7 +152,7 @@ export default function ConnectPage({ agents }: { agents: AgentInfo[] }) {
         {busy ? "Checking config…" : notice}
       </div>
       <details id="advanced" className="mt-6 border-t border-line">
-        <summary className="min-h-11 py-3 font-semibold hover:text-accent">
+        <summary className="min-h-11 py-3 font-semibold hover:text-brand">
           Advanced{" "}
           <span className="block text-body font-normal text-ink-muted">
             Connect a project, or set up by hand
@@ -159,12 +160,12 @@ export default function ConnectPage({ agents }: { agents: AgentInfo[] }) {
         </summary>
         <div className="my-4 space-y-4">
           <div>
-            <label htmlFor="project-agent" className="block font-medium">
+            <Label htmlFor="project-agent" className="block font-medium">
               Agent
-            </label>
-            <select
+            </Label>
+            <NativeSelect
               id="project-agent"
-              className={fieldClass}
+              className="block"
               disabled={busy}
               value={agent}
               onChange={(e) => {
@@ -176,16 +177,16 @@ export default function ConnectPage({ agents }: { agents: AgentInfo[] }) {
               {items
                 .filter((a) => a.agent !== "desktop" && a.agent !== "copilot")
                 .map((a) => (
-                  <option key={a.agent} value={a.agent}>
+                  <NativeSelectOption key={a.agent} value={a.agent}>
                     {a.label}
-                  </option>
+                  </NativeSelectOption>
                 ))}
-            </select>
+            </NativeSelect>
           </div>
-          <label className="block font-medium">
+          <Label className="block font-medium">
             Project folder path
-            <input
-              className={fieldClass}
+            <Input
+              className="block"
               disabled={busy}
               aria-describedby="folder-help"
               value={folder}
@@ -195,7 +196,7 @@ export default function ConnectPage({ agents }: { agents: AgentInfo[] }) {
                 setNotice("");
               }}
             />
-          </label>
+          </Label>
           <p id="folder-help" className="text-label text-ink-muted">
             Paste the full path, like C:\Users\you\projects\hiring
           </p>

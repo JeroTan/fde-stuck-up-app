@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { Tabs } from "radix-ui";
+import { Tabs, TabsContent } from "@/components/ui/tabs";
 import type { Settings } from "@/packages/core/types";
 import { api } from "@/lib/api";
 import { useSettingsData } from "@/lib/useSettingsData";
-import { TabList } from "@/components/ui/tabs";
+import { TabList } from "@/components/TabList";
 import { Button } from "@/components/ui/button";
 import { ColumnMappingForm } from "@/components/ColumnMappingForm";
 import { Managers } from "./Managers";
@@ -49,24 +49,24 @@ export default function SettingsPage({ defaultHeaders }: { defaultHeaders: strin
   }
   const save = async (patch: Partial<Settings>) => Boolean(await persist(() => api.saveSettings(patch)));
   return (
-    <Tabs.Root defaultValue={tabs[0]} onValueChange={() => setStatus("")}>
+    <Tabs defaultValue={tabs[0]} onValueChange={() => setStatus("")}>
       <TabList name="Settings" labels={tabs} />
       <p role="status" className="mt-3 text-ink-muted">
         {status}
       </p>
       <fieldset disabled={busy} className="min-w-0 pt-3">
-        <Tabs.Content value={tabs[0]}>
+        <TabsContent value={tabs[0]}>
           <Managers saved={settings.managers} uploadJobs={jobs} onSave={(managers) => save({ managers })} />
-        </Tabs.Content>
-        <Tabs.Content value={tabs[1]}>
+        </TabsContent>
+        <TabsContent value={tabs[1]}>
           <Rules
             settings={settings}
             rows={groups.flatMap((g) => [...g.stuck, ...g.onTrack])}
             save={save}
             reset={() => persist(() => api.resetSettings("stuckRules"))}
           />
-        </Tabs.Content>
-        <Tabs.Content value={tabs[2]}>
+        </TabsContent>
+        <TabsContent value={tabs[2]}>
           <ColumnMappingForm
             title="Column mapping"
             intro="We match these headers automatically. Change them if your export uses different names."
@@ -74,8 +74,8 @@ export default function SettingsPage({ defaultHeaders }: { defaultHeaders: strin
             headers={Array.from(new Set([...defaultHeaders, ...Object.values(settings.columnMapping)]))}
             onSave={(columnMapping) => save({ columnMapping })}
           />
-        </Tabs.Content>
+        </TabsContent>
       </fieldset>
-    </Tabs.Root>
+    </Tabs>
   );
 }

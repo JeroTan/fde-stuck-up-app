@@ -1,3 +1,5 @@
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 import { useRef, useState } from "react";
 import type { UploadSummary } from "@/packages/core/types";
 import { api, ApiProblem } from "@/lib/api";
@@ -42,10 +44,10 @@ export function AsOfDate({
           }}
         >
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="as-of" className="text-label font-medium">
+            <Label htmlFor="as-of" className="text-label font-medium">
               As-of date
-            </label>
-            <input
+            </Label>
+            <Input
               autoFocus
               id="as-of"
               type="date"
@@ -53,7 +55,6 @@ export function AsOfDate({
               required
               value={value}
               onChange={(e) => setValue(e.target.value)}
-              className="min-h-11 rounded-control border border-edge px-3"
             />
           </div>
           <Button type="submit" disabled={saving} variant="secondary">

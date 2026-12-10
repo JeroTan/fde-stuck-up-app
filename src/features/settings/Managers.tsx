@@ -1,3 +1,6 @@
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { NativeSelectOption } from "@/components/ui/native-select";
 import { useState } from "react";
 import { DropdownMenu } from "radix-ui";
 import { XIcon as X } from "@phosphor-icons/react";
@@ -43,7 +46,7 @@ export function Managers({
       {!managers.length && <p>No managers yet. Upload an export and we'll list the managers we find.</p>}
       <datalist id="known-jobs">
         {known.map((job) => (
-          <option key={job} value={job} />
+          <NativeSelectOption key={job} value={job} />
         ))}
       </datalist>
       {managers.map((m) => (
@@ -71,15 +74,14 @@ export function Managers({
               if (await addJob(m.manager, jobs[m.manager])) setJobs((prev) => ({ ...prev, [m.manager]: "" }));
             }}
           >
-            <label className="grid max-w-full gap-1 text-label">
+            <Label className="grid max-w-full gap-1 text-label">
               Job title
-              <input
+              <Input
                 list="known-jobs"
-                className="field"
                 value={jobs[m.manager] ?? ""}
                 onChange={(e) => setJobs({ ...jobs, [m.manager]: e.target.value })}
               />
-            </label>
+            </Label>
             <Button
               type="submit"
               disabled={!jobs[m.manager]?.trim() || m.jobs.some((job) => fold(job) === fold(jobs[m.manager] ?? ""))}
@@ -135,10 +137,10 @@ export function Managers({
             }
           }}
         >
-          <label className="grid gap-1 text-label">
+          <Label className="grid gap-1 text-label">
             Manager name
-            <input autoFocus className="field" value={name} onChange={(e) => setName(e.target.value)} />
-          </label>
+            <Input autoFocus value={name} onChange={(e) => setName(e.target.value)} />
+          </Label>
           <Button type="submit" disabled={!name.trim() || managers.some((m) => fold(m.manager) === fold(name))}>
             Save manager
           </Button>
