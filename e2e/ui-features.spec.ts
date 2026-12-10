@@ -51,3 +51,42 @@ test("saving and resetting a manager template updates the email draft", async ({
   await page.getByRole("button", { name: "Reset template" }).click();
   await expect(page.getByText("Your stuck candidates, as of 30 Nov 2026", { exact: true })).toBeVisible();
 });
+
+test("correcting a past upload date refreshes Dana's results", async ({ page }) => {
+  await uploadSample(page);
+  const link = await page.getByRole("link", { name: "See stuck candidates" }).getAttribute("href");
+  const id = new URL(link!, page.url()).searchParams.get("upload");
+  await page.request.patch(`/api/uploads/${id}`, { data: { asOfDate: "2026-11-01" } });
+  await openApp(page, link!);
+  await page.getByRole("button", { name: "Change date" }).click();
+  const date = page.getByLabel("As-of date");
+  await expect(date).toHaveValue("2026-11-01");
+  await date.fill("2026-11-30");
+  await page.getByRole("button", { name: "Save date" }).click();
+  await expect(page.locator("#group-dana-wu")).toContainText("12 stuck");
+  await expect(page.getByRole("status")).toContainText("30 Nov 2026");
+});
+
+test("preview renders the edited manager subject before saving", async ({ page }) => {
+  await uploadSample(page);
+  await openApp(page, "/templates");
+  const subject = page.getByLabel("Subject", { exact: true });
+  const saved = await subject.inputValue();
+  await subject.fill("Follow up with {manager_name}");
+  await expect(page.getByText("Follow up with Dana Wu", { exact: true })).toBeVisible();
+  await expect(page.getByText("Not saved yet")).toBeVisible();
+  await page.reload();
+  await expect(subject).toHaveValue(saved);
+  await expect(page.getByText("Not saved yet")).toHaveCount(0);
+});
+
+test("Show all clears an unmatched manager in Table and Cards", async ({ page }) => {
+  await uploadSample(page);
+  for (const view of ["table", "cards"]) {
+    await openApp(page, `/results?manager=Nobody&view=${view}`);
+    await expect(page.getByText("No stuck candidates match this filter.")).toBeVisible();
+    await page.getByRole("button", { name: "Show all" }).click();
+    await expect(page).not.toHaveURL(/manager=/);
+    await expect(page.getByText("Dana Wu", { exact: true }).first()).toBeVisible();
+  }
+});

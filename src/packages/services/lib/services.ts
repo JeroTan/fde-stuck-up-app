@@ -187,6 +187,12 @@ export function createServices(
         const final = settings.neverStuck.some(
           (s) => fold(s) === fold(app.status),
         );
+        if (request.template) {
+          // This settings snapshot belongs to this render; candidateDraft selects the reason's template.
+          for (const key of Object.keys(settings.templates) as (keyof typeof settings.templates)[]) {
+            if (key !== "manager_summary") settings.templates[key] = request.template;
+          }
+        }
         return [
           candidateDraft(
             app,
@@ -205,7 +211,7 @@ export function createServices(
           "This hiring manager has no summary. Choose a group from the results.",
         );
       return groups.map((g) =>
-        managerDraft(g, upload.asOfDate, settings.templates.manager_summary),
+        managerDraft(g, upload.asOfDate, request.template ?? settings.templates.manager_summary),
       );
     },
     setAsOfDate(id: string, date: string) {

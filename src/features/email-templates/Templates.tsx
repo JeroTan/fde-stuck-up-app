@@ -29,7 +29,9 @@ export default function Templates({ initialTemplates }: { initialTemplates: Sett
   const subject = useRef<HTMLInputElement>(null),
     body = useRef<HTMLTextAreaElement>(null);
   const tokens = key === "manager_summary" ? managerTokens : candidateTokens;
-  const template = edits ?? data?.settings.templates[key];
+  const saved = data?.settings.templates[key];
+  const template = edits ?? saved;
+  const dirty = edits && (edits.subject !== saved?.subject || edits.body !== saved?.body);
   useEffect(() => {
     if (!data) return;
     let live = true;
@@ -42,7 +44,8 @@ export default function Templates({ initialTemplates }: { initialTemplates: Sett
         : candidate
           ? { kind: "candidate", applicationId: candidate.applicationId }
           : null;
-    if (!request) {
+    const uploadId = data.results?.upload.id;
+    if (!request || !uploadId) {
       setPreview(
         !data.results
           ? "Upload an export to preview this email with real names."
@@ -52,20 +55,23 @@ export default function Templates({ initialTemplates }: { initialTemplates: Sett
       );
       return;
     }
-    setPreview("Drafting the email…");
-    api
-      .composeEmails("latest", request)
-      .then((d) => live && setPreview(d[0] ?? "No draft is available."))
-      .catch((e) => {
-        if (live) {
-          setPreview(e.message);
-          setPreviewFailed(true);
-        }
-      });
+    if (!edits) setPreview("Drafting the email…");
+    const timer = window.setTimeout(() => {
+      api
+        .composeEmails(uploadId, { ...request, template: edits ?? undefined })
+        .then((d) => live && setPreview(d[0] ?? "No draft is available."))
+        .catch((e) => {
+          if (live) {
+            setPreview(e.message);
+            setPreviewFailed(true);
+          }
+        });
+    }, edits ? 300 : 0);
     return () => {
+      window.clearTimeout(timer);
       live = false;
     };
-  }, [data, key, retry]);
+  }, [data, key, retry, edits]);
   if (problem)
     return (
       <p role="alert">
@@ -185,7 +191,10 @@ export default function Templates({ initialTemplates }: { initialTemplates: Sett
           </div>
         </fieldset>
         <section className="space-y-3 border-t border-line pt-5" aria-live="polite">
-          <h3 className="text-section font-semibold">Preview</h3>
+          <div className="flex flex-wrap items-baseline gap-x-3">
+            <h3 className="text-section font-semibold">Preview</h3>
+            {dirty && <span className="text-label text-ink-muted">Not saved yet</span>}
+          </div>
           {typeof preview === "string" ? (
             <p>
               {preview} {previewFailed && <Button onClick={() => setRetry((n) => n + 1)}>Try again</Button>}

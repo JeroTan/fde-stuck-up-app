@@ -88,6 +88,7 @@ export function checkAnswers(v: unknown): asserts v is CollectAnswers {
 export function checkEmail(v: unknown): asserts v is EmailRequest {
   if (
     object(v) &&
+    (v.template === undefined || (object(v.template) && typeof v.template.subject === "string" && typeof v.template.body === "string")) &&
     ((v.kind === "candidate" && hasText(v.applicationId)) ||
       (v.kind === "manager_summary" &&
         (v.manager === undefined || hasText(v.manager))))
