@@ -5,5 +5,5 @@ import { defaults } from "@/packages/core";
 ---
 <AppShell title="Settings">
   <h1 class="mb-6 text-page font-semibold">Settings</h1>
-  <SettingsPage defaultHeaders={Object.values(defaults.columnMapping)} client:load />
+  <SettingsPage tab={Astro.url.searchParams.get("tab")} defaultHeaders={Object.values(defaults.columnMapping)} client:load />
 </AppShell>

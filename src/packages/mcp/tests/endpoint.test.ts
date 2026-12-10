@@ -159,3 +159,15 @@ test("only accepts local host and local HTTP origins at the listening port", () 
     ).toBe(403);
   }
 });
+
+test("an agent can upload aliases and read the other columns", async () => {
+  const collected = await call("collect_hiring_data", {
+    csv_text: "Applicant,Role,Stage,Updated,Notes\nAna,Plumber,Offer Extended,2026-11-01,Called twice",
+    answers: {as_of_date: "2026-11-30"},
+  });
+  expect(collected.structuredContent.status).toBe("saved");
+  const results = await call("get_stuck_candidates");
+  expect(results.structuredContent.groups[0].stuck[0]).toMatchObject({
+    statusRead: "Offer Sent", extra: {Notes: "Called twice"},
+  });
+});

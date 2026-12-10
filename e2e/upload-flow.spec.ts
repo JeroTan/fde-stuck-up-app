@@ -34,3 +34,50 @@ test("office manager uploads the export and copies Dana Wu's summary", async ({ 
     "- Pia Patel · Customer Service Rep · Offer Sent · 19 days stuck · Offer not answered · Follow up on the offer",
   );
 });
+
+test("office manager reviews the column matches and opens the application's other columns", async ({
+  page,
+}) => {
+  await openApp(page, "/");
+  await page.getByLabel(/Choose file/).setInputFiles({
+    name: "alias-export.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from(
+      "Applicant,Role,Stage,Updated,Notes\nRen Lee,Plumber,Offer Extended,2020-01-01,Called twice",
+    ),
+  });
+  await expect(page.getByText("Upload organized")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Match your columns" })).toHaveCount(0);
+  await page.getByRole("button", { name: "See what changed" }).click();
+  const report = page.getByRole("dialog", { name: "How we read alias-export.csv" });
+  await expect(report.getByText("Applicant → Candidate name")).toBeVisible();
+  await expect(report.getByText("Offer Extended → Offer Sent")).toBeVisible();
+  await report.getByRole("button", { name: "Close", exact: true }).click();
+  const historyRow = page.getByRole("listitem").filter({hasText: "alias-export.csv"});
+  await historyRow.getByRole("button", {name: "How this file was read"}).click();
+  await expect(report.getByText("Offer Extended → Offer Sent")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.getByRole("link", { name: "See stuck candidates" }).click();
+  await page.getByRole("button", { name: "Ren Lee", exact: true }).click();
+  const details = page.getByRole("dialog", { name: "Ren Lee" });
+  await expect(details.getByText("Other columns from your file")).toBeVisible();
+  await expect(details.getByText("Notes: Called twice")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(details).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Ren Lee", exact: true })).toBeFocused();
+  await page.getByRole("button", { name: "More actions for Ren Lee" }).click();
+  await page.getByRole("menuitem", { name: "Copy candidate details" }).click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
+    "\nNotes: Called twice",
+  );
+
+  await page.getByRole("tab", { name: "Cards" }).click();
+  await page.getByRole("button", { name: /Open list\.$/ }).click();
+  await page.getByRole("button", { name: /Ren Lee · Plumber/ }).click();
+  await expect(details.getByText("Notes: Called twice")).toBeVisible();
+  await details.getByRole("button", { name: "Close details" }).click();
+  await page.getByRole("button", { name: "Close list" }).click();
+  await page.getByRole("tab", { name: "Bubbles" }).click();
+  await page.getByRole("button", { name: /Ren Lee, Plumber/ }).press("Enter");
+  await expect(details.getByText("Notes: Called twice")).toBeVisible();
+});

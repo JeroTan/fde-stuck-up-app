@@ -1,4 +1,4 @@
-import { defaults, fold, InputProblem } from "../../core";
+import { defaults, fold, InputProblem, statusReader } from "../../core";
 import type { CollectAnswers, EmailRequest, Settings } from "../../core/types";
 
 export function object(value: unknown): value is Record<string, unknown> {
@@ -22,7 +22,7 @@ function mapping(v: unknown) {
 function problem(message: string): never {
   throw new InputProblem("invalid_settings", message);
 }
-export function validateSettings(s: Settings) {
+export function validateSettings(s: Settings, previous: Settings) {
   if (Object.keys(s).some((k) => !Object.hasOwn(defaults, k)))
     problem("Choose a settings section to change.");
   if (!mapping(s.columnMapping))
@@ -60,6 +60,26 @@ export function validateSettings(s: Settings) {
     s.stuckRules.length
   )
     problem("This status already has a rule. Keep one rule per status.");
+  const existing = statusReader(previous);
+  const owners = new Map<string, string>();
+  function claim(word: string, owner: string) {
+    const other = owners.get(fold(word));
+    if (other) {
+      const read = existing.get(fold(word));
+      const existingOwner = read?.target === null ? "Never stuck" : read?.target;
+      problem(`"${word.trim()}" is already used by ${existingOwner === owner ? owner : other}. Use each word once.`);
+    }
+    owners.set(fold(word), owner);
+  }
+  for (const r of s.stuckRules) claim(r.status, r.status);
+  for (const word of s.neverStuck) claim(word, "Never stuck");
+  for (const [owner, aliases] of [
+    ...s.stuckRules.map(r => [r.status, r.alsoCalled] as const),
+    ["Never stuck", s.neverStuckAlsoCalled] as const,
+  ]) {
+    if (aliases !== undefined && !strings(aliases)) problem("Enter a name for each status word.");
+    for (const word of aliases ?? []) claim(word, owner);
+  }
   if (
     !object(s.templates) ||
     !Object.keys(defaults.templates).every((k) => {

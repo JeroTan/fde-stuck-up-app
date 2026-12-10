@@ -95,7 +95,7 @@ function BubbleChart({
                         r={radius}
                         role="button"
                         tabIndex={0}
-                        aria-haspopup="menu"
+                        aria-haspopup="dialog"
                         aria-label={[
                           row.candidateName,
                           row.jobTitle,
@@ -105,11 +105,12 @@ function BubbleChart({
                         stroke={severityColor(severity)}
                         strokeWidth={2}
                         strokeDasharray={flagged ? "4 3" : undefined}
-                        onClick={(event) => {
-                          openBubbleMenu(event.currentTarget);
-                        }}
+                        onClick={() => handlers.openDetails(row)}
                         onKeyDown={(event) => {
-                          if (["Enter", " "].includes(event.key) || (event.shiftKey && event.key === "F10")) {
+                          if (["Enter", " "].includes(event.key)) {
+                            event.preventDefault();
+                            handlers.openDetails(row);
+                          } else if (event.shiftKey && event.key === "F10") {
                             event.preventDefault();
                             openBubbleMenu(event.currentTarget);
                           }
@@ -242,7 +243,7 @@ export function BubblesView({ groups, handlers }: { groups: ManagerGroup[]; hand
         <ol className="list-decimal space-y-1 pl-6">
           {rows.map((r) => (
             <li key={r.applicationId}>
-              {r.candidateName} · {r.jobTitle} · {status(r)}
+              <button className="min-h-11 text-left hover:underline" onClick={() => handlers.openDetails(r)}>{r.candidateName} · {r.jobTitle} · {status(r)}</button>
             </li>
           ))}
         </ol>

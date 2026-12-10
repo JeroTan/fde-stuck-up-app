@@ -2,7 +2,7 @@ import { Label } from "@/components/ui/label";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { useState } from "react";
 import type { ColumnMapping, Field } from "@/packages/core/types";
-import { suggestColumns } from "@/packages/core/columnMapping";
+import { matchColumns } from "@/packages/core/columnMapping";
 import { Button } from "@/components/ui/button";
 
 export const FIELD_LABELS: Record<Field, string> = {
@@ -23,7 +23,7 @@ export function ColumnMappingForm({
   onSave,
   onCancel,
   title = "Match your columns",
-  intro = "Your file's headers don't match what we expect. Pick the column that holds each field. We'll remember your choices.",
+  intro = "We matched the rest of your columns. Pick the column for the field below. We'll remember your choice.",
 }: {
   headers: string[];
   missing?: Field[];
@@ -33,10 +33,10 @@ export function ColumnMappingForm({
   title?: string;
   intro?: string;
 }) {
-  const fields = Object.keys(FIELD_LABELS) as Field[];
-  const [values, setValues] = useState(() => suggestColumns(headers, initial));
+  const fields = missing ?? Object.keys(FIELD_LABELS) as Field[];
+  const [values, setValues] = useState((): ColumnMapping => missing ? {} : matchColumns(headers, {saved: initial}).mapping);
   const [touched, setTouched] = useState(false);
-  const empty = REQUIRED.filter((f) => !values[f]);
+  const empty = (missing ?? REQUIRED).filter((f) => !values[f]);
   return (
     <form
       className="max-w-2xl space-y-5 rounded-card border border-line p-5"
@@ -47,7 +47,7 @@ export function ColumnMappingForm({
       }}
     >
       <div>
-        {missing?.length ? <p role="status" className="mb-3">We couldn't find a column for {new Intl.ListFormat("en").format(missing.map((f) => FIELD_LABELS[f]))}. Match your columns to continue.</p> : null}
+        {missing?.length ? <p role="status" className="mb-3">We couldn't tell which column holds {new Intl.ListFormat("en").format(missing.map((f) => FIELD_LABELS[f]))}. Pick it to continue.</p> : null}
         <h2 className="text-section font-semibold">{title}</h2>
         <p className="mt-1 text-ink-muted">{intro}</p>
       </div>
@@ -59,7 +59,7 @@ export function ColumnMappingForm({
             <div key={f} className="flex flex-col gap-1.5">
               <Label htmlFor={id} className="text-label font-medium">
                 {FIELD_LABELS[f]}
-                {REQUIRED.includes(f) ? " (required)" : ""}
+                {!missing && REQUIRED.includes(f) ? " (required)" : ""}
               </Label>
               <NativeSelect
                 id={id}

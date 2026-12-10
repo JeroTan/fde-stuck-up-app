@@ -39,6 +39,7 @@ export const defaults: Settings = {
     reason: "Idle",
     nextAction: "Update the candidate's status",
   },
+  neverStuckAlsoCalled: [],
   neverStuck: ["Rejected", "Hired"],
   templates,
 };

@@ -3,6 +3,7 @@ import type {
   CollectResult,
   EmailDraft,
   EmailRequest,
+  MatchReport,
   ResultsFilter,
   ResultsView,
   Settings,
@@ -80,6 +81,7 @@ export const api = {
     const qs = q.toString();
     return request<ResultsView>(`/api/uploads/${encodeURIComponent(id)}/results${qs ? `?${qs}` : ""}`);
   },
+  getMatchReport: (id: string) => request<MatchReport | null>(`/api/uploads/${encodeURIComponent(id)}/match-report`),
   getUploadJobs: (id: string) => request<UploadJob[]>(`/api/uploads/${encodeURIComponent(id)}/jobs`),
   composeEmails: (id: string, req: EmailRequest) =>
     request<EmailDraft[]>(`/api/uploads/${encodeURIComponent(id)}/emails`, json("POST", req)),

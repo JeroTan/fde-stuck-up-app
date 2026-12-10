@@ -7,6 +7,7 @@ import type {
   TemplateKey,
   Settings,
 } from "../types";
+import { extraDetails } from "../extra";
 import { displayDate } from "./dates";
 
 function subjectHeader(subject: string) {
@@ -55,8 +56,10 @@ export function managerDraft(
   asOfDate: string,
   template: EmailTemplate,
 ): EmailDraft {
-  const line = (fields: (string | null)[]) =>
-    "- " + fields.filter(Boolean).join(" · ");
+  const line = (fields: (string | null)[], extra: Record<string,string>) => {
+    const details = extraDetails(extra);
+    return "- " + fields.filter(Boolean).join(" · ") + (details ? "\n  " + details : "");
+  };
   const stuck = g.stuck.map((r) =>
     line([
       r.candidateName,
@@ -66,7 +69,7 @@ export function managerDraft(
       r.reason,
       r.nextAction,
       r.note,
-    ]),
+    ], r.extra),
   );
   const flags = g.actionNeeded.map((r) =>
     line([
@@ -74,7 +77,7 @@ export function managerDraft(
       r.jobTitle,
       ...r.flags,
       r.rawStatusDate.trim() ? r.rawStatusDate : null,
-    ]),
+    ], r.extra),
   );
   const lead =
     "These need their status date checked before we can tell how long they've waited:";

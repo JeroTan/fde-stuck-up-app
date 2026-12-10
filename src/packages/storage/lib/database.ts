@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 import { findPackageJSON } from "node:module";
 import { randomUUID } from "node:crypto";
 import { defaults } from "../../core";
-import type { Application, Settings, UploadRecord } from "../../core/types";
+import type { Application, MatchReport, Settings, UploadRecord } from "../../core/types";
 
 export function openDatabase(
   dataDir = process.env.STUCK_DATA_DIR ||
@@ -32,21 +32,27 @@ export function openDatabase(
       const version = db
         .prepare("SELECT schema_version FROM meta")
         .get()?.schema_version;
-      if (version === 1) return;
+      if (version === 2) return;
+      if (version === 1) {
+        db.exec(`ALTER TABLE applications ADD COLUMN extra TEXT NOT NULL DEFAULT '{}';
+                 ALTER TABLE uploads ADD COLUMN match_report TEXT;
+                 UPDATE meta SET schema_version=2;`);
+        return;
+      }
       if (version !== undefined)
         throw new Error(
           "This database uses a newer format. Open it with the latest Stuck Candidates.",
         );
       db.exec(`
-        CREATE TABLE uploads(id TEXT PRIMARY KEY, file_name TEXT NOT NULL, uploaded_at TEXT NOT NULL, as_of_date TEXT NOT NULL, date_format TEXT, rows_read INTEGER NOT NULL, duplicates_dropped INTEGER NOT NULL);
+        CREATE TABLE uploads(id TEXT PRIMARY KEY, file_name TEXT NOT NULL, uploaded_at TEXT NOT NULL, as_of_date TEXT NOT NULL, date_format TEXT, rows_read INTEGER NOT NULL, duplicates_dropped INTEGER NOT NULL, match_report TEXT);
         CREATE TABLE candidates(id TEXT PRIMARY KEY, name TEXT NOT NULL, email TEXT);
         CREATE UNIQUE INDEX candidate_email ON candidates(email COLLATE NOCASE) WHERE email IS NOT NULL;
         CREATE TABLE applications(id TEXT PRIMARY KEY, upload_id TEXT NOT NULL REFERENCES uploads(id) ON DELETE CASCADE,
           candidate_id TEXT NOT NULL REFERENCES candidates(id), row_number INTEGER NOT NULL, job_title TEXT NOT NULL,
-          hiring_manager_raw TEXT NOT NULL, status_raw TEXT NOT NULL, status_date_raw TEXT NOT NULL, status_date TEXT, assessment_score REAL);
+          hiring_manager_raw TEXT NOT NULL, status_raw TEXT NOT NULL, status_date_raw TEXT NOT NULL, status_date TEXT, assessment_score REAL, extra TEXT NOT NULL DEFAULT '{}');
         CREATE INDEX applications_upload ON applications(upload_id);
         CREATE TABLE settings(key TEXT PRIMARY KEY,value TEXT NOT NULL);
-        INSERT INTO meta VALUES(1,'1970-01-01T00:00:00.000Z');
+        INSERT INTO meta VALUES(2,'1970-01-01T00:00:00.000Z');
       `);
     });
   } catch (cause) {
@@ -101,6 +107,7 @@ export function openDatabase(
         stuckRules: s.stuckRules,
         defaultRule: s.defaultRule,
         neverStuck: s.neverStuck,
+        neverStuckAlsoCalled: s.neverStuckAlsoCalled,
       });
       storeSetting("templates", s.templates);
     },
@@ -124,16 +131,20 @@ export function openDatabase(
     find: (id: string) =>
       db.prepare(uploadSelect + " WHERE id=?").get(id) as unknown as
         UploadRecord | undefined,
+    matchReport(id: string): MatchReport | null {
+      const value = db.prepare("SELECT match_report FROM uploads WHERE id=?").get(id)?.match_report;
+      return value ? JSON.parse(String(value)) : null;
+    },
     applications: (id: string) =>
       db
         .prepare(
           `SELECT a.id AS applicationId,c.id AS candidateId,c.name AS candidateName,coalesce(c.email,'') AS email,
       row_number AS rowNumber,job_title AS jobTitle,hiring_manager_raw AS hiringManager,status_raw AS status,status_date_raw AS rawStatusDate,
-      status_date AS statusDate,assessment_score AS assessmentScore FROM applications a JOIN candidates c ON c.id=a.candidate_id WHERE upload_id=? ORDER BY row_number`,
+      extra,status_date AS statusDate,assessment_score AS assessmentScore FROM applications a JOIN candidates c ON c.id=a.candidate_id WHERE upload_id=? ORDER BY row_number`,
         )
-        .all(id) as unknown as Application[],
-    insert(u: UploadRecord, apps: Omit<Application, "applicationId">[]) {
-      db.prepare("INSERT INTO uploads VALUES(?,?,?,?,?,?,?)").run(
+        .all(id).map(row => ({...row, extra: JSON.parse(String(row.extra))})) as unknown as Application[],
+    insert(u: UploadRecord, apps: Omit<Application, "applicationId">[], report: MatchReport) {
+      db.prepare("INSERT INTO uploads VALUES(?,?,?,?,?,?,?,?)").run(
         u.id,
         u.fileName,
         u.uploadedAt,
@@ -141,12 +152,13 @@ export function openDatabase(
         u.dateFormat,
         u.rowsRead,
         u.duplicatesDropped,
+        JSON.stringify(report),
       );
       const candidate = db.prepare(
         "INSERT INTO candidates VALUES(?,?,?) ON CONFLICT(id) DO NOTHING",
       );
       const application = db.prepare(
-        "INSERT INTO applications VALUES(?,?,?,?,?,?,?,?,?,?)",
+        "INSERT INTO applications VALUES(?,?,?,?,?,?,?,?,?,?,?)",
       );
       for (const a of apps) {
         candidate.run(a.candidateId, a.candidateName, a.email || null);
@@ -161,6 +173,7 @@ export function openDatabase(
           a.rawStatusDate,
           a.statusDate,
           a.assessmentScore,
+          JSON.stringify(a.extra),
         );
       }
     },
