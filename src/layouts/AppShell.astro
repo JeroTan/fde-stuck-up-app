@@ -1,5 +1,6 @@
 ---
 import "@/styles/global.css";
+import Logo from "@/components/Logo.astro";
 import AgentBanner from "@/components/AgentBanner";
 import { NAV_GROUPS, NAV_ITEMS, type NavIcon } from "@/lib/nav";
 import { EnvelopeSimple, GearSix, HourglassMedium, PlugsConnected, SidebarSimple, UploadSimple } from "@phosphor-icons/react/ssr";
@@ -27,6 +28,7 @@ const isCurrent = (href: string) => (href === "/" ? current === "/" : current.st
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{title} · Stuck Candidates</title>
     <script is:inline>
       try {
@@ -42,8 +44,11 @@ const isCurrent = (href: string) => (href === "/" ? current === "/" : current.st
     >
     <div class="app-shell">
       <header class="border-b border-line bg-sidebar min-[900px]:sticky min-[900px]:top-0 min-[900px]:h-dvh min-[900px]:border-b-0 min-[900px]:border-r">
-        <div class="shell-top flex items-center justify-between gap-2 px-4 py-3 min-[900px]:px-3 min-[900px]:pt-5 min-[900px]:pb-4">
-          <p class="shell-wordmark text-section font-semibold min-[900px]:pl-2">Stuck Candidates</p>
+        <div class="shell-top flex items-center justify-between gap-2 px-4 py-3 min-[900px]:gap-0 min-[900px]:pr-1 min-[900px]:pl-2 min-[900px]:pt-5 min-[900px]:pb-4">
+          <div class="flex items-center gap-1.5 min-[900px]:gap-1">
+            <Logo size={24} />
+            <p class="shell-wordmark text-section font-semibold">Stuck Candidates</p>
+          </div>
           <button
             type="button"
             data-sidebar-toggle

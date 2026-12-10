@@ -144,7 +144,8 @@
     padding-top: 0.5rem;
   }
   html[data-sidebar="collapsed"] .shell-top {
-    justify-content: center;
+    flex-direction: column;
+    gap: 0.5rem;
     padding-inline: 0;
   }
   html[data-sidebar="collapsed"] .nav-link {
