@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { ManagerGroup, ResultsView, StuckResult, UploadSummary } from "@/packages/core/types";
 import { api, ApiProblem } from "@/lib/api";
 import { copyText } from "@/lib/clipboard";
@@ -8,7 +8,12 @@ import { SeverityLegend } from "@/components/Severity";
 import { EmailDraftDialog, type DraftTarget } from "./EmailDraftDialog";
 import { ResultsTable, detailsText, groupAnchor, type RowHandlers } from "./ResultsTable";
 
-type Load = { kind: "loading" } | { kind: "ready"; view: ResultsView } | { kind: "problem"; message: string };
+import { Tabs } from "radix-ui";
+import { TabList } from "@/components/ui/tabs";
+import { ManagerCards } from "./ManagerCards";
+
+type Load =
+  { kind: "loading" } | { kind: "ready"; mode: string; view: ResultsView } | { kind: "problem"; message: string };
 
 function readUploadParam() {
   return new URLSearchParams(window.location.search).get("upload");
@@ -21,47 +26,90 @@ export default function ResultsPage() {
   const [draft, setDraft] = useState<DraftTarget | null>(null);
   const [announce, setAnnounce] = useState("");
 
+  const [mode, setMode] = useState("Table");
+  const [focusManager, setFocusManager] = useState<string | null>(null);
+  const [retry, setRetry] = useState(0);
+  function changeView(value: string) {
+    const url = new URL(window.location.href);
+    if (value === "Cards") url.searchParams.set("view", "cards");
+    else url.searchParams.delete("view");
+    window.history.replaceState(null, "", url);
+    setMode(value);
+  }
+
   useEffect(() => {
+    setMode(new URLSearchParams(location.search).get("view") === "cards" ? "Cards" : "Table");
     api
       .listUploads()
       .then((list) => {
         setUploads(list);
         const wanted = readUploadParam();
-        setSelected(list.find((u) => u.id === wanted)?.id ?? list[0]?.id ?? null);
+        setSelected((previous) => list.find((u) => u.id === (previous ?? wanted))?.id ?? list[0]?.id ?? null);
       })
-      .catch((e) => setLoad({ kind: "problem", message: e instanceof ApiProblem ? e.message : "We couldn't load these results. Try again." }));
-  }, []);
-
-  const fetchResults = useCallback(async (id: string) => {
-    setLoad({ kind: "loading" });
-    try {
-      setLoad({ kind: "ready", view: await api.getResults(id) });
-    } catch (e) {
-      setLoad({ kind: "problem", message: e instanceof ApiProblem ? e.message : "We couldn't load these results. Try again." });
-    }
-  }, []);
+      .catch((e) =>
+        setLoad({
+          kind: "problem",
+          message: e instanceof ApiProblem ? e.message : "We couldn't load these results. Try again.",
+        }),
+      );
+  }, [retry]);
 
   useEffect(() => {
-    if (selected) void fetchResults(selected);
-  }, [selected, fetchResults]);
+    if (!selected) return;
+    let live = true;
+    setLoad({ kind: "loading" });
+    api
+      .getResults(selected, { includeOnTrack: mode === "Cards" })
+      .then((view) => {
+        if (live) setLoad({ kind: "ready", mode, view });
+      })
+      .catch(() => live && setLoad({ kind: "problem", message: "We couldn't load these results. Try again." }));
+    return () => {
+      live = false;
+    };
+  }, [selected, mode, retry]);
 
-  const managerOrder = useMemo(() => (load.kind === "ready" ? load.view.groups.map((g) => g.manager) : []), [load]);
+  useEffect(() => {
+    if (mode !== "Table" || load.kind !== "ready" || load.mode !== mode || !focusManager) return;
+    const el = document.getElementById(groupAnchor(focusManager));
+    if (el) {
+      el.focus();
+      setFocusManager(null);
+    }
+  }, [focusManager, mode, load]);
+
+  const managerOrder = useMemo(() => {
+    if (load.kind !== "ready") return [];
+    const groups =
+      mode === "Cards" ? load.view.groups.toSorted((a, b) => b.stuck.length - a.stuck.length) : load.view.groups;
+    return groups.map((g) => g.manager);
+  }, [load, mode]);
 
   const handlers: RowHandlers = {
     draftCandidate: (r: StuckResult) =>
-      selected && setDraft({ uploadId: selected, request: { kind: "candidate", applicationId: r.applicationId }, title: `Email to ${r.candidateName}` }),
+      selected &&
+      setDraft({
+        uploadId: selected,
+        request: { kind: "candidate", applicationId: r.applicationId },
+        title: `Email to ${r.candidateName}`,
+      }),
     copyDetails: async (r: StuckResult) => {
       if (await copyText(detailsText(r))) setAnnounce(`Copied ${r.candidateName}'s details`);
     },
     showInList: (r: StuckResult) => {
-      const el = document.getElementById(groupAnchor(r.manager));
-      el?.scrollIntoView({ behavior: "smooth", block: "start" });
-      el?.focus({ preventScroll: true });
+      if (mode === "Cards") changeView("Table");
+      setFocusManager(r.manager);
     },
   };
 
   const draftSummary = (g: ManagerGroup) =>
-    selected && setDraft({ uploadId: selected, request: { kind: "manager_summary", manager: g.manager }, managerOrder, title: `Summary for ${g.manager}` });
+    selected &&
+    setDraft({
+      uploadId: selected,
+      request: { kind: "manager_summary", manager: g.manager },
+      managerOrder,
+      title: `Summary for ${g.manager}`,
+    });
 
   if (uploads !== null && uploads.length === 0) {
     return (
@@ -107,21 +155,28 @@ export default function ResultsPage() {
         <SeverityLegend />
       </div>
 
-      {load.kind === "loading" ? (
-        <p className="text-ink-muted">Working out who is stuck…</p>
-      ) : load.kind === "problem" ? (
-        <p className="flex flex-wrap items-center gap-3">
-          {load.message}
-          <Button onClick={() => selected && fetchResults(selected)}>Try again</Button>
-        </p>
-      ) : load.view.groups.length === 0 ? (
-        <p>
-          Nobody is stuck as of {formatDate(load.view.upload.asOfDate)}. Every active application is within its time limit.
-        </p>
-      ) : (
-        <ResultsTable groups={load.view.groups} onDraftSummary={draftSummary} handlers={handlers} />
-      )}
-
+      <Tabs.Root value={mode} onValueChange={changeView}>
+        <TabList labels={["Table", "Cards"]} name="Results view" />
+        <Tabs.Content key={mode} value={mode} className="pt-5">
+          {load.kind === "loading" ? (
+            <p className="text-ink-muted">Working out who is stuck…</p>
+          ) : load.kind === "problem" ? (
+            <p className="flex flex-wrap items-center gap-3">
+              {load.message}
+              <Button onClick={() => setRetry((n) => n + 1)}>Try again</Button>
+            </p>
+          ) : load.view.groups.length === 0 ? (
+            <p>
+              Nobody is stuck as of {formatDate(load.view.upload.asOfDate)}. Every active application is within its time
+              limit.
+            </p>
+          ) : mode === "Cards" ? (
+            <ManagerCards announce={announce} view={load.view} handlers={handlers} onDraftSummary={draftSummary} />
+          ) : (
+            <ResultsTable groups={load.view.groups} onDraftSummary={draftSummary} handlers={handlers} />
+          )}
+        </Tabs.Content>
+      </Tabs.Root>
       <EmailDraftDialog target={draft} onClose={() => setDraft(null)} />
     </div>
   );

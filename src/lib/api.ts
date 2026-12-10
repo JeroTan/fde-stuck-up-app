@@ -8,6 +8,7 @@ import type {
   Settings,
   SettingsSection,
   UploadSummary,
+  UploadJob,
 } from "@/packages/core/types";
 
 export class ApiProblem extends Error {
@@ -62,6 +63,7 @@ export const api = {
     const qs = q.toString();
     return request<ResultsView>(`/api/uploads/${encodeURIComponent(id)}/results${qs ? `?${qs}` : ""}`);
   },
+  getUploadJobs: (id: string) => request<UploadJob[]>(`/api/uploads/${encodeURIComponent(id)}/jobs`),
   composeEmails: (id: string, req: EmailRequest) =>
     request<EmailDraft[]>(`/api/uploads/${encodeURIComponent(id)}/emails`, json("POST", req)),
   getSettings: () => request<Settings>("/api/settings"),

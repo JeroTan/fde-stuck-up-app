@@ -1,0 +1,9 @@
+---
+import AppShell from "@/layouts/AppShell.astro";
+import SettingsPage from "@/features/settings/SettingsPage";
+import { defaults } from "@/packages/core";
+---
+<AppShell title="Settings">
+  <h1 class="mb-6 text-page font-semibold">Settings</h1>
+  <SettingsPage defaultHeaders={Object.values(defaults.columnMapping)} client:load />
+</AppShell>

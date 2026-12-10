@@ -59,6 +59,8 @@
   summary,
   select:not(:disabled),
   label[for],
+  textarea:not(:disabled),
+  input:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
   [role="tab"],
   [role="menuitem"],
@@ -89,5 +91,20 @@
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@keyframes open-sheet {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .manager-sheet[data-state="open"] { animation: open-sheet 200ms ease-out; }
+  .manager-sheet[data-state="closed"] { animation: open-sheet 200ms ease-in reverse; }
+}
+
+@layer components {
+  .field {
+    @apply min-h-11 w-full min-w-0 rounded-control border border-edge bg-canvas px-3 py-2 text-body;
   }
 }

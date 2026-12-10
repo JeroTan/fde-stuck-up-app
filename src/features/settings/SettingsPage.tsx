@@ -1,0 +1,81 @@
+import { useState } from "react";
+import { Tabs } from "radix-ui";
+import type { Settings } from "@/packages/core/types";
+import { api } from "@/lib/api";
+import { useSettingsData } from "@/lib/useSettingsData";
+import { TabList } from "@/components/ui/tabs";
+import { Button } from "@/components/ui/button";
+import { ColumnMappingForm } from "@/components/ColumnMappingForm";
+import { Managers } from "./Managers";
+import { Rules } from "./Rules";
+
+const tabs = ["Managers and jobs", "Stuck rules", "Column mapping"];
+export default function SettingsPage({ defaultHeaders }: { defaultHeaders: string[] }) {
+  const { data, problem, reload, setData } = useSettingsData(true);
+  const [status, setStatus] = useState("");
+  const [busy, setBusy] = useState(false);
+  if (problem)
+    return (
+      <p role="alert">
+        {problem} <Button onClick={reload}>Try again</Button>
+      </p>
+    );
+  if (!data) return <p role="status">Loading settings…</p>;
+  const { settings, results, jobs } = data;
+  const groups = results?.groups ?? [];
+  async function persist(operation: () => Promise<Settings>) {
+    setBusy(true);
+    setStatus("");
+    try {
+      const saved = await operation();
+      setData({ jobs, settings: saved, results });
+      if (results) {
+        try {
+          const refreshed = await api.getResults(results.upload.id, { includeOnTrack: true });
+          setData({ jobs, settings: saved, results: refreshed });
+        } catch {
+          setStatus("Saved. Reload Settings to refresh the rule previews.");
+          return saved;
+        }
+      }
+      setStatus("Saved. Results now use this for every upload.");
+      return saved;
+    } catch (e) {
+      setStatus((e as Error).message);
+      return null;
+    } finally {
+      setBusy(false);
+    }
+  }
+  const save = async (patch: Partial<Settings>) => Boolean(await persist(() => api.saveSettings(patch)));
+  return (
+    <Tabs.Root defaultValue={tabs[0]} onValueChange={() => setStatus("")}>
+      <TabList name="Settings" labels={tabs} />
+      <p role="status" className="mt-3 text-ink-muted">
+        {status}
+      </p>
+      <fieldset disabled={busy} className="min-w-0 pt-3">
+        <Tabs.Content value={tabs[0]}>
+          <Managers saved={settings.managers} uploadJobs={jobs} onSave={(managers) => save({ managers })} />
+        </Tabs.Content>
+        <Tabs.Content value={tabs[1]}>
+          <Rules
+            settings={settings}
+            rows={groups.flatMap((g) => [...g.stuck, ...g.onTrack])}
+            save={save}
+            reset={() => persist(() => api.resetSettings("stuckRules"))}
+          />
+        </Tabs.Content>
+        <Tabs.Content value={tabs[2]}>
+          <ColumnMappingForm
+            title="Column mapping"
+            intro="We match these headers automatically. Change them if your export uses different names."
+            initial={settings.columnMapping}
+            headers={Array.from(new Set([...defaultHeaders, ...Object.values(settings.columnMapping)]))}
+            onSave={(columnMapping) => save({ columnMapping })}
+          />
+        </Tabs.Content>
+      </fieldset>
+    </Tabs.Root>
+  );
+}

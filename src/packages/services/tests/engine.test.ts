@@ -411,3 +411,29 @@ test("calendar dates keep their written day, and impossible dates or times need 
     ["Unreadable date"],
   ]);
 });
+
+test("upload jobs keep the owners written in the sample after a fallback is assigned", async () => {
+  const upload = await collect();
+  services.saveSettings({
+    managers: [{ manager: "Dana Wu", jobs: ["Electrician"] }],
+  });
+  const jobs = services.getUploadJobs("latest");
+  expect(jobs).toEqual(services.getUploadJobs(upload.id));
+  expect(jobs.map((job) => job.jobTitle)).toEqual([
+    "Customer Service Rep",
+    "Electrician",
+    "HVAC Technician",
+    "Office Assistant",
+    "Plumber",
+  ]);
+  expect(jobs).toContainEqual({
+    jobTitle: "Electrician",
+    managersInRows: [],
+    hasRowsWithoutManager: true,
+  });
+  expect(jobs).toContainEqual({
+    jobTitle: "Plumber",
+    managersInRows: ["Mike Torres"],
+    hasRowsWithoutManager: false,
+  });
+});

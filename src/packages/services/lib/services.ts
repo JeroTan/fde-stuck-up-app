@@ -22,6 +22,7 @@ import type {
   ResultsFilter,
   Settings,
   SettingsSection,
+  UploadJob,
   UploadInput,
   UploadRecord,
 } from "../../core/types";
@@ -145,6 +146,26 @@ export function createServices(
     saveSettings,
     collectUpload,
     getStuckResults,
+    getUploadJobs(id: string): UploadJob[] {
+      const jobs = new Map<string, UploadJob>();
+      for (const row of db.applications(record(id).id)) {
+        const key = fold(row.jobTitle);
+        const job: UploadJob = jobs.get(key) ?? {
+          jobTitle: row.jobTitle,
+          managersInRows: [],
+          hasRowsWithoutManager: false,
+        };
+        if (!row.hiringManager) job.hasRowsWithoutManager = true;
+        else if (!job.managersInRows.includes(row.hiringManager))
+          job.managersInRows.push(row.hiringManager);
+        jobs.set(key, job);
+      }
+      for (const job of jobs.values())
+        job.managersInRows.sort((a, b) => a.localeCompare(b, "en"));
+      return [...jobs.values()].sort((a, b) =>
+        a.jobTitle.localeCompare(b.jobTitle, "en"),
+      );
+    },
     getSettings: db.getSettings,
     lastChangedAt: db.lastChangedAt,
     close: db.close,

@@ -81,12 +81,16 @@ const cell = "px-3 py-3 align-middle max-[899px]:block max-[899px]:px-0 max-[899
 const emptyOnPhone = "max-[899px]:hidden";
 const mobileLabel = "min-[900px]:sr-only text-label text-ink-muted mr-2";
 
-function Row({ r, handlers }: { r: StuckResult; handlers: RowHandlers }) {
-  const actions: MenuAction[] = [
+export function rowActions(r: StuckResult, handlers: RowHandlers): MenuAction[] {
+  return [
     { label: "Draft email to candidate", onSelect: () => handlers.draftCandidate(r) },
     { label: "Copy candidate details", onSelect: () => handlers.copyDetails(r) },
     { label: "Show in manager's list", onSelect: () => handlers.showInList(r) },
   ];
+}
+
+function Row({ r, handlers }: { r: StuckResult; handlers: RowHandlers }) {
+  const actions = rowActions(r, handlers);
   const flagged = r.flags.length > 0;
   return (
     <RowContextMenu actions={actions}>
