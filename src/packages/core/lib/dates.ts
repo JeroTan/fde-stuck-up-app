@@ -15,6 +15,15 @@ const months = [
   "December",
 ];
 const numeric = /^(\d{1,2})([/.-])(\d{1,2})\2(\d{4})$/;
+function calendarPart(raw: string) {
+  const value = raw.trim();
+  const time = /\s+(\d{1,2}):[0-5]\d(?::[0-5]\d)?(?:\s*(am|pm))?$/i.exec(value);
+  if (!time) return value;
+  const hour = Number(time[1]);
+  if (time[2] ? hour < 1 || hour > 12 : hour > 23) return value;
+  return value.slice(0, time.index);
+}
+
 export function calendarDate(year: string, month: number, day: number) {
   const iso = [
     year,
@@ -38,7 +47,7 @@ export function chooseFormat(
     dayFirst = false,
     monthFirst = false;
   for (const raw of values) {
-    const parts = numeric.exec(raw.trim());
+    const parts = numeric.exec(calendarPart(raw));
     if (!parts) continue;
     const [a, b] = [Number(parts[1]), Number(parts[3])];
     if (!(calendarDate(parts[4], a, b) || calendarDate(parts[4], b, a)))
@@ -54,16 +63,18 @@ export function chooseFormat(
 }
 
 export function readDate(raw: string, format: DateFormat | null) {
-  const value = raw.trim();
   const iso =
     /^(\d{4})-(\d{2})-(\d{2})(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?$/i.exec(
-      value,
+      raw.trim(),
     );
   if (iso)
-    return Number.isFinite(Date.parse(value.replace(" ", "T")))
+    return Number.isFinite(Date.parse(raw.trim().replace(" ", "T")))
       ? calendarDate(iso[1], +iso[2], +iso[3])
       : null;
-  const dayFirst = /^(\d{1,2}) ([a-z]+) (\d{4})$/i.exec(value);
+  const value = calendarPart(raw);
+  const plainIso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (plainIso) return calendarDate(plainIso[1], +plainIso[2], +plainIso[3]);
+  const dayFirst = /^(\d{1,2})[ -]([a-z]+)[ -](\d{4})$/i.exec(value);
   const monthFirst = /^([a-z]+) (\d{1,2}),? (\d{4})$/i.exec(value);
   const named = dayFirst ?? monthFirst;
   if (named) {
