@@ -26,17 +26,13 @@ Your data is stored in `data/` on this computer and is never committed.
 
 ## How uploads are read
 
-The app matches columns automatically by checking saved names, everyday names like `name`, `position` and `status date`, and what's in the cells. It can handle small typos.
-It asks you to pick a column only if Candidate name, Job title or Status is still unclear, and remembers your choice.
+We match your columns for you. We check names you've saved before, everyday names like `name`, `position` and `status date`, small typos, and what's in the cells. We only ask when Candidate name, Job title or Status is still unclear, and we remember your answer.
 
-The app matches status words too. "Offer Extended" follows the Offer Sent rule, and "Withdrawn" is never stuck. Words without a match use the default rule.
-Add words under Settings > Stuck rules > Also called.
+Status words work the same way. "Offer Extended" follows the Offer Sent rule, and "Withdrawn" is never stuck. A word we don't recognize uses the default rule. You can add words in Settings > Stuck rules > Also called.
 
-The app keeps the columns it doesn't use and shows them in each application's details.
+Columns we don't use stay with each application. You can see them in the application's details.
 
-Smart Upload is optional. It helps match unfamiliar column names and status words after a one-time download of about 1.7 GB from Hugging Face.
-It runs on this computer without a network connection and uses about 2 GB of memory while an upload needs it.
-You can turn it off or uninstall it in Settings > Smart Upload. The model files stay in `data/`, which Git ignores. Smart Upload is untested on Windows.
+Smart Upload is optional. It reads column names and status words our matching can't place. It's a one-time download of about 1.7 GB from Hugging Face, and after that it runs on this computer with no network connection. It uses about 2 GB of memory while it reads an upload. You can turn it off or uninstall it in Settings > Smart Upload. Its files stay in `data/`, which is never committed. We haven't tested Smart Upload on Windows yet.
 
 ## Checks
 
