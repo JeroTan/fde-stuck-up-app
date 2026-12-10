@@ -130,7 +130,7 @@
 @media (min-width: 900px) {
   .app-shell {
     display: grid;
-    grid-template-columns: 232px minmax(0, 1fr);
+    grid-template-columns: 248px minmax(0, 1fr);
   }
   html[data-sidebar="collapsed"] .app-shell {
     grid-template-columns: 64px minmax(0, 1fr);
@@ -144,7 +144,8 @@
     padding-top: 0.5rem;
   }
   html[data-sidebar="collapsed"] .shell-top {
-    justify-content: center;
+    flex-direction: column;
+    gap: 0.5rem;
     padding-inline: 0;
   }
   html[data-sidebar="collapsed"] .nav-link {

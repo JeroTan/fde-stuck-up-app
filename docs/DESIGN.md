@@ -14,6 +14,8 @@ Direction for every screen. It holds tokens, components and the reason behind ea
 
 **Identity motif: the threshold notch.** Every place that shows how stuck an application is uses the same small mark: a thin track with a notch at the rule's threshold, and a fill that grows past it. It shows up in the table's Days overdue cell, the side panel bars, the Stuck rules settings preview and the legend. Once she learns it on one screen, she can read it everywhere.
 
+**Logo.** A white track crosses a threshold notch and thickens past the limit on a brand blue square (`#FFFFFF` on `#1F4E8C`). The minimum size is 16px. `public/favicon.svg` supplies the browser mark and `src/components/Logo.astro` renders it inline.
+
 **Focal point per screen:**
 - **Upload:** the drop zone.
 - **Results Table:** the first group's top row.
@@ -35,7 +37,7 @@ Direction for every screen. It holds tokens, components and the reason behind ea
 | Brand | 10 | `--color-brand` | `#1F4E8C` | Primary buttons, focus ring, current nav marker, links. White on it is 8.3:1. Deep blue is the one hue the severity scale never uses, so actions never look like warnings. |
 | Brand hover | 10 | `--color-brand-hover` | `#183E70` | Hover and pressed state for brand controls. |
 
-**Dose of brand blue:** one primary button per screen at most, the focus ring, the current nav marker and inline links. It never appears on badges, icons or backgrounds.
+**Dose of brand blue:** one primary button per screen at most, the focus ring, the current nav marker and inline links. The logo also uses a brand blue square.
 
 **Dark mode:** not shipped. The owner asked for a corporate white theme, and this is a daytime office tool. Every color is a token, so a dark theme can be added later without touching components.
 
@@ -108,7 +110,7 @@ Built on shadcn/ui primitives, restyled with the tokens above.
 
 | Component | Spec |
 |---|---|
-| **App shell** | Sidebar 232px, `--color-sidebar`, with the product name at the top in `--text-section` (a text wordmark, no logo, see Open items) and a collapse button beside it. Destinations are grouped under quiet labels: **Weekly** (Upload, Results) and **Set up** (Email templates, Settings, MCP). Nav items are 44px tall, icon plus label. The current page gets a 3px brand bar on the left, a canvas fill and 600 weight, which marks real state, not decoration. **Collapsed** (≥ 900px): a 64px icon rail; the wordmark and group labels hide, a line separates the groups, the current marker stays, and each label appears as a tooltip on hover and keyboard focus while remaining the link's accessible name. The toggle is a real button with `aria-expanded`; the choice is remembered in this browser and applied before first paint, so nothing jumps. Below 900px the sidebar becomes a top bar with a "Menu" button that opens a sheet: Escape closes it and focus returns to the button. |
+| **App shell** | Sidebar 248px, `--color-sidebar`, with the 24px mark before the text wordmark in `--text-section` and a collapse button beside it. Destinations are grouped under quiet labels: **Weekly** (Upload, Results) and **Set up** (Email templates, Settings, MCP). Nav items are 44px tall, icon plus label. The current page gets a 3px brand bar on the left, a canvas fill and 600 weight, which marks real state, not decoration. **Collapsed** (≥ 900px): a 64px icon rail with the mark centered above the toggle; the wordmark and group labels hide, a line separates the groups, the current marker stays, and each label appears as a tooltip on hover and keyboard focus while remaining the link's accessible name. The toggle is a real button with `aria-expanded`; the choice is remembered in this browser and applied before first paint, so nothing jumps. Below 900px the sidebar becomes a top bar with the mark before the wordmark and a "Menu" button that opens a sheet: Escape closes it and focus returns to the button. |
 | **Button: primary** | Brand fill, white text, 40px tall (44px hit area), 6px radius. Hover uses `--color-brand-hover`, and pressed shifts it down 1px. Disabled uses `--color-line` fill, `--color-ink-muted` text and `cursor: not-allowed`. One per screen. |
 | **Button: secondary** | White fill, 1px `--color-edge` border, ink text. Used for Copy subject and Copy body. |
 | **Button: quiet** | No border, ink-muted text, surface fill on hover. Used for "⋯", close, and "Next manager". |
@@ -149,5 +151,4 @@ Set where the content breaks, not by device:
 
 ## Open items for the owner
 
-- **Logo:** approved as a later task. A GPT worker generates a logo image from this document's direction: white and ink, a deep blue accent, the threshold notch as the motif. We then convert the chosen image to a clean SVG vector for sharp rendering at every size. Until then, the shell uses the text wordmark "Stuck Candidates" (R-23).
 - **Dark mode:** left out because of the corporate white direction. Say so if you want a toggle. Tokens are ready for it.
