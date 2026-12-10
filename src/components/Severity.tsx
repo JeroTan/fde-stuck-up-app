@@ -2,6 +2,7 @@ import { WarningCircle } from "@phosphor-icons/react";
 import type { Flag } from "@/packages/core/types";
 import { severityColor } from "@/lib/severity";
 import { plural } from "@/lib/format";
+import { cn } from "@/lib/cn";
 
 const CAP_DAYS = 14;
 
@@ -21,7 +22,7 @@ export function ThresholdNotch({
   const fill = Math.min(1, Math.max(0, daysStuck / scale));
   const notch = threshold / scale;
   return (
-    <span aria-hidden="true" className={`relative inline-block h-1.5 w-24 shrink-0 rounded-full bg-line ${className}`}>
+    <span aria-hidden="true" className={cn("relative inline-block h-1.5 w-24 shrink-0 rounded-full bg-line", className)}>
       <span
         className="absolute inset-y-0 left-0 rounded-full"
         style={{ width: `${fill * 100}%`, background: severityColor(severity) }}
@@ -36,16 +37,18 @@ export function OverdueValue({
   daysOverdue,
   threshold,
   severity,
+  compact = false,
 }: {
   daysStuck: number;
   daysOverdue: number;
   threshold: number;
   severity: number;
+  compact?: boolean;
 }) {
   const text = daysOverdue > 0 ? `${plural(daysOverdue, "day", "days")} overdue` : "On track";
   return (
-    <span className="inline-flex items-center gap-3">
-      <ThresholdNotch daysStuck={daysStuck} threshold={threshold} severity={severity} />
+    <span className={`inline-flex items-center ${compact ? "gap-2" : "gap-3"}`}>
+      <ThresholdNotch daysStuck={daysStuck} threshold={threshold} severity={severity} className={compact ? "w-14" : ""} />
       <span className="tabular whitespace-nowrap font-semibold">{text}</span>
     </span>
   );
@@ -73,9 +76,7 @@ export function SeverityLegend() {
       }}>
         <span className="absolute -top-1 -bottom-1 left-[calc(50%-1px)] w-0.5 rounded-full bg-ink" />
       </span>
-      <span aria-hidden="true">Stuck</span>
-      <span aria-hidden="true">→</span>
-      <span aria-hidden="true">Very overdue</span>
+      <span aria-hidden="true" className="whitespace-nowrap">Stuck → Very overdue</span>
     </figure>
   );
 }

@@ -42,19 +42,20 @@ export function ResultsTable({
             </div>
             <Button onClick={() => onDraftSummary(g)}>Draft summary</Button>
           </div>
+          <div className="relative min-[900px]:overflow-x-auto">
           <table className="w-full border-collapse text-left max-[899px]:block">
             <caption className="sr-only">Stuck applications for {g.manager}, most overdue first</caption>
             <thead className="max-[899px]:sr-only">
               <tr className="border-y border-line bg-surface text-label text-ink-muted">
-                <th scope="col" className="px-4 py-2.5 font-medium">Candidate</th>
-                <th scope="col" className="px-4 py-2.5 font-medium">Days overdue</th>
-                <th scope="col" className="px-4 py-2.5 font-medium">Stuck reason</th>
-                <th scope="col" className="px-4 py-2.5 font-medium">Next action</th>
-                <th scope="col" className="px-4 py-2.5 font-medium">Status</th>
-                <th scope="col" className="px-4 py-2.5 font-medium">Days stuck</th>
-                <th scope="col" className="px-4 py-2.5 font-medium">Job title</th>
-                <th scope="col" className="px-4 py-2.5 font-medium">Score</th>
-                <th scope="col" className="px-4 py-2.5 font-medium">Note</th>
+                <th scope="col" className="px-3 py-2.5 font-medium min-[900px]:pl-4">Candidate</th>
+                <th scope="col" className="px-3 py-2.5 font-medium">Days overdue</th>
+                <th scope="col" className="px-3 py-2.5 font-medium">Stuck reason</th>
+                <th scope="col" className="px-3 py-2.5 font-medium">Next action</th>
+                <th scope="col" className="px-3 py-2.5 font-medium">Status</th>
+                <th scope="col" className="px-3 py-2.5 font-medium">Days stuck</th>
+                <th scope="col" className="px-3 py-2.5 font-medium">Job title</th>
+                <th scope="col" className="px-3 py-2.5 font-medium">Score</th>
+                <th scope="col" className="px-3 py-2.5 font-medium">Note</th>
                 <th scope="col" className="px-2 py-2.5">
                   <span className="sr-only">Actions</span>
                 </th>
@@ -69,13 +70,15 @@ export function ResultsTable({
               ))}
             </tbody>
           </table>
+          </div>
         </section>
       ))}
     </div>
   );
 }
 
-const cell = "px-4 py-3 align-middle max-[899px]:block max-[899px]:px-0 max-[899px]:py-0.5";
+const cell = "px-3 py-3 align-middle max-[899px]:block max-[899px]:px-0 max-[899px]:py-0.5";
+const emptyOnPhone = "max-[899px]:hidden";
 const mobileLabel = "min-[900px]:sr-only text-label text-ink-muted mr-2";
 
 function Row({ r, handlers }: { r: StuckResult; handlers: RowHandlers }) {
@@ -91,7 +94,7 @@ function Row({ r, handlers }: { r: StuckResult; handlers: RowHandlers }) {
         data-testid="result-row"
         className="border-b border-line hover:bg-surface/60 max-[899px]:relative max-[899px]:block max-[899px]:rounded-card max-[899px]:border max-[899px]:p-4 max-[899px]:pr-14"
       >
-        <th scope="row" className={`${cell} font-semibold max-[899px]:text-section`}>
+        <th scope="row" className={`${cell} font-semibold min-[900px]:pl-4 min-[900px]:whitespace-nowrap max-[899px]:text-section`}>
           {r.candidateName}
         </th>
         <td className={cell}>
@@ -102,7 +105,7 @@ function Row({ r, handlers }: { r: StuckResult; handlers: RowHandlers }) {
               ))}
             </span>
           ) : (
-            <OverdueValue daysStuck={r.daysStuck ?? 0} daysOverdue={r.daysOverdue ?? 0} threshold={r.threshold} severity={r.severity ?? 0} />
+            <OverdueValue daysStuck={r.daysStuck ?? 0} daysOverdue={r.daysOverdue ?? 0} threshold={r.threshold} severity={r.severity ?? 0} compact />
           )}
         </td>
         <td className={cell}>
@@ -117,7 +120,7 @@ function Row({ r, handlers }: { r: StuckResult; handlers: RowHandlers }) {
           <span className={mobileLabel}>Status</span>
           {r.status}
         </td>
-        <td className={`${cell} tabular`}>
+        <td className={`${cell} tabular whitespace-nowrap ${r.daysStuck === null ? emptyOnPhone : ""}`}>
           <span className={mobileLabel}>Days stuck</span>
           {r.daysStuck === null ? "" : plural(r.daysStuck, "day", "days")}
         </td>
@@ -125,11 +128,11 @@ function Row({ r, handlers }: { r: StuckResult; handlers: RowHandlers }) {
           <span className={mobileLabel}>Job title</span>
           {r.jobTitle}
         </td>
-        <td className={`${cell} tabular`}>
+        <td className={`${cell} tabular ${r.assessmentScore === null ? emptyOnPhone : ""}`}>
           <span className={mobileLabel}>Score</span>
           {r.assessmentScore ?? ""}
         </td>
-        <td className={`${cell} text-ink-muted`}>{r.note}</td>
+        <td className={`${cell} text-ink-muted ${r.note ? "" : emptyOnPhone}`}>{r.note}</td>
         <td className="px-2 py-2 align-middle max-[899px]:absolute max-[899px]:right-2 max-[899px]:top-2 max-[899px]:block">
           <RowMenuButton label={`More actions for ${r.candidateName}`} actions={actions} />
         </td>
