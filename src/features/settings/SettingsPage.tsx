@@ -7,9 +7,10 @@ import { TabList } from "@/components/TabList";
 import { Button } from "@/components/ui/button";
 import { ColumnMappingForm } from "@/components/ColumnMappingForm";
 import { Managers } from "./Managers";
+import { SmartUploadCard } from "@/components/smart-upload/SettingsCard";
 import { Rules } from "./Rules";
 
-const tabs = ["Managers and jobs", "Stuck rules", "Column mapping"];
+const tabs = ["Managers and jobs", "Stuck rules", "Column mapping", "Smart Upload"];
 export default function SettingsPage({ defaultHeaders, tab }: { defaultHeaders: string[]; tab: string | null }) {
   const { data, problem, reload, setData } = useSettingsData(true);
   const [status, setStatus] = useState("");
@@ -75,6 +76,7 @@ export default function SettingsPage({ defaultHeaders, tab }: { defaultHeaders: 
             onSave={(columnMapping) => save({ columnMapping })}
           />
         </TabsContent>
+        <TabsContent value={tabs[3]}><SmartUploadCard /></TabsContent>
       </fieldset>
     </Tabs>
   );

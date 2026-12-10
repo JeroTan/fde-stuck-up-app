@@ -79,6 +79,14 @@ export function openDatabase(
     );
   }
   return {
+    dataDir,
+    getSmartUploadPreferences(): { on: boolean; offerHidden: boolean } {
+      const row = db.prepare("SELECT value FROM settings WHERE key='smart_upload'").get();
+      return row ? JSON.parse(String(row.value)) : { on: true, offerHidden: false };
+    },
+    saveSmartUploadPreferences(value: { on: boolean; offerHidden: boolean }) {
+      storeSetting("smart_upload", value);
+    },
     close: () => db.close(),
     getSettings,
     lastChangedAt: () =>

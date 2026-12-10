@@ -1,3 +1,5 @@
+import { pathToFileURL } from "node:url";
+import { resolve } from "node:path";
 import { defineConfig, devices } from "@playwright/test";
 
 // e2e runs its own dev server on a separate port with a throwaway data folder,
@@ -24,6 +26,9 @@ export default defineConfig({
     url: `http://127.0.0.1:${PORT}`,
     reuseExistingServer: false,
     timeout: 60_000,
-    env: { STUCK_DATA_DIR: E2E_DATA_DIR },
+    env: {
+      STUCK_DATA_DIR: E2E_DATA_DIR,
+      NODE_OPTIONS: [process.env.NODE_OPTIONS, "--import=" + pathToFileURL(resolve("e2e/fake-smart-upload.mjs")).href].filter(Boolean).join(" "),
+    },
   },
 });

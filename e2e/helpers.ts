@@ -10,6 +10,8 @@ export const SAMPLE = fileURLToPath(
 
 // Astro drops the ssr attribute once an island hydrates; input set before that is lost.
 export async function openApp(page: Page, path: string) {
+  const status = await (await page.request.get("/api/smart-upload")).json();
+  if (!status.offerHidden) await page.request.patch("/api/smart-upload", { data: { offerHidden: true } });
   await page.goto(path);
   await page.locator("astro-island:not([ssr])").first().waitFor({ state: "attached" });
   await page.locator("astro-island[ssr]").first().waitFor({ state: "detached" });

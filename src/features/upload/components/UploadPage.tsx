@@ -1,5 +1,4 @@
 import { toast } from "sonner";
-import { Toaster } from "@/components/ui/sonner";
 import { MatchReportDialog } from "./MatchReportDialog";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
@@ -109,7 +108,6 @@ export default function UploadPage() {
           {phase.kind === "problem" ? <p className="font-medium text-ink">{phase.message}</p> : null}
         </div>
       </section>
-      <Toaster />
       {reportUpload && <MatchReportDialog key={reportUpload.id} upload={reportUpload} close={() => setReportUpload(null)} />}
       <UploadHistory onReport={setReportUpload} history={history} problem={historyProblem} onRetry={loadHistory} onRemoved={loadHistory} />
     </div>

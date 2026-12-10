@@ -46,7 +46,7 @@ test("office manager reviews the column matches and opens the application's othe
       "Applicant,Role,Stage,Updated,Notes\nRen Lee,Plumber,Offer Extended,2020-01-01,Called twice",
     ),
   });
-  await expect(page.getByText("Upload organized")).toBeVisible();
+  await expect(page.locator('[data-sonner-toaster][data-x-position="right"][data-y-position="bottom"]').getByText("Upload organized")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Match your columns" })).toHaveCount(0);
   await page.getByRole("button", { name: "See what changed" }).click();
   const report = page.getByRole("dialog", { name: "How we read alias-export.csv" });

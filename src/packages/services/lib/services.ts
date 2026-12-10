@@ -51,8 +51,8 @@ function localDate(now: Date) {
 }
 export function createServices(
   options: { dataDir?: string; classifier?: Classifier; now?: () => Date } = {},
+  db = openDatabase(options.dataDir),
 ) {
-  const db = openDatabase(options.dataDir);
   const clock = options.now ?? (() => new Date());
   function record(id: string) {
     const found = id === "latest" ? db.list()[0] : db.find(id);
