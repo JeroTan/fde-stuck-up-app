@@ -1,0 +1,152 @@
+# Stuck Candidates: design
+
+Direction for every screen. It holds tokens, components and the reason behind each choice. Page copy and layout are in EXPERIENCE.md. Terms follow GLOSSARY.md.
+
+> Reading this as: an internal triage tool for one office manager on a Monday morning, in a calm Swiss-corporate language where the data carries the color, dial **ENERGY 1 / RHYTHM 2 / MOTION 1**.
+
+- **ENERGY 1**: this is a weekly chore tool. It should feel steady and trustworthy, not exciting.
+- **RHYTHM 2**: screens follow one consistent shell. Each page breaks the grid once for the thing that matters: the stuck list on Results, the drop zone on Upload.
+- **MOTION 1**: hover and press states, plus one purposeful movement: the side panel slides in from the right so she keeps her place in the cards grid. The Bubbles view (v1.1) is the documented exception. Its gathering motion *is* the visualization, and it stops completely under reduced motion.
+
+## Identity
+
+**The idea:** white paper and ink. Severity is the only loud color on the page, so when something is red, it's because a candidate has been waiting too long.
+
+**Identity motif: the threshold notch.** Every place that shows how stuck an application is uses the same small mark: a thin track with a notch at the rule's threshold, and a fill that grows past it. It shows up in the table's Days overdue cell, the side panel bars, the Stuck rules settings preview and the legend. Once she learns it on one screen, she can read it everywhere.
+
+**Focal point per screen:**
+- **Upload:** the drop zone.
+- **Results Table:** the first group's top row.
+- **Results Cards:** the card with the most stuck applications, which sorts first.
+- **Email draft:** the Copy body button.
+- **Settings:** the table being edited.
+
+## Color (60 / 30 / 10)
+
+| Role | Share | Token | Hex | Why |
+|---|---|---|---|---|
+| Canvas | 60 | `--color-canvas` | `#FFFFFF` | The corporate white theme the owner asked for. Data reads best on plain paper. |
+| Surface | 60 | `--color-surface` | `#F7F8FA` | Table header, panel body. Separates areas without a border. |
+| Ink | 30 | `--color-ink` | `#1B2433` | Body text and numbers. 15.6:1 on canvas. A blue-black that's softer than pure black over long tables. |
+| Ink muted | 30 | `--color-ink-muted` | `#4A5566` | Secondary text and labels. 7.6:1 on canvas, 6.9:1 on sidebar. |
+| Sidebar | 30 | `--color-sidebar` | `#F2F4F7` | The shell. Quiet so the work area leads. |
+| Line | 30 | `--color-line` | `#D9DEE6` | Dividers only (decorative, no contrast requirement). |
+| Control edge | 30 | `--color-edge` | `#8A94A3` | Input and checkbox borders. 3.07:1, which meets the 3:1 non-text minimum. Never used for text. |
+| Accent | 10 | `--color-accent` | `#1F4E8C` | Primary buttons, focus ring, current nav marker, links. White on it is 8.3:1. Deep blue is the one hue the severity scale never uses, so actions never look like warnings. |
+| Accent hover | 10 | `--color-accent-hover` | `#183E70` | Hover and pressed state for accent controls. |
+
+**Dose of the accent:** one primary button per screen at most, the focus ring, the current nav marker and inline links. It never appears on badges, icons or backgrounds.
+
+**Dark mode:** not shipped. The owner asked for a corporate white theme, and this is a daytime office tool. Every color is a token, so a dark theme can be added later without touching components.
+
+### Severity scale (data color, not palette)
+
+Severity is a **data encoding**, separate from the brand palette (R-29 counts brand colors). It's a continuous gradient computed from Days stuck and the rule's Threshold:
+
+| Stop | Position | Token | Hex | Non-text contrast on white |
+|---|---|---|---|---|
+| On track | 0 days | `--sev-0` | `#2E7D4F` | 5.05:1 |
+| Nearing | 80% of threshold | `--sev-1` | `#B7791F` | 3.64:1 (fills and borders only, **never text**) |
+| Just stuck | at threshold | `--sev-2` | `#C2410C` | 5.18:1 |
+| Very overdue | 14+ days overdue | `--sev-3` | `#A3161B` | 7.81:1 |
+
+- Colors between stops are interpolated in OKLCH so the middle stays saturated instead of turning muddy brown.
+- **Tints** for filled areas such as the initials ring and table row emphasis: `--sev-0-tint #E7F2EB`, `--sev-1-tint #FBF0D9`, `--sev-2-tint #FCE5D6`, `--sev-3-tint #F6DADB`. Ink on every tint is 11.9:1 or better.
+- **Color is never the only signal.** Every severity color comes with a number ("13 days overdue") and the notch's fill length. The legend names the scale: *On track → Stuck → Very overdue*.
+- Red and green are hard to tell apart for some readers, so the scale also moves from light to dark (green and red differ in lightness) and always pairs with length and a number.
+
+## Typography
+
+**Typeface: IBM Plex Sans**, one family, self-hosted.
+- **Why this font:** it was drawn for corporate software, so it reads as serious and dependable without being cold. Its tabular figures line up day counts in columns. Being self-hosted means the app works offline, since it only ever runs locally.
+- **Why not the defaults:** Fira Code, the ui-ux-pro-max suggestion, is a monospace from the default roster and would make the tool look like a developer console. We didn't pick Inter either, because nothing about this product calls for it.
+
+| Token | Size / line height | Weight | Use |
+|---|---|---|---|
+| `--text-page` | 24 / 32 | 600 | One page title (`h1`) |
+| `--text-section` | 18 / 26 | 600 | Manager group names, card names, dialog titles |
+| `--text-body` | 15 / 22 | 400 | Table cells, body, form fields |
+| `--text-label` | 13 / 18 | 500 | Column headers, field labels, legend |
+| `--text-number` | 15 / 22 | 600, `tabular-nums` | Days stuck, Days overdue, counts |
+
+- Sentence case everywhere. No uppercase labels with wide letter spacing.
+- On phones, page titles step down to 20/28.
+
+## Space, radius, elevation
+
+- **Spacing scale (4px base):** 4 · 8 · 12 · 16 · 24 · 32 · 48.
+  - Table cells use 12 by 16.
+  - Groups are 32 apart.
+  - Page padding is 32 on desktop and 16 on phones.
+- **Radius:**
+  - 6px for controls and table containers.
+  - 10px for cards and dialogs.
+  - Full circle only for the initials ring dots, because a dot is a person.
+  - Nothing is pill-shaped.
+- **Elevation:** everything sits flat with 1px lines. Shadow is reserved for things that float over the page:
+  - The side panel and dialogs get `0 8px 24px rgb(27 36 51 / 0.14)`.
+  - The row menu gets `0 4px 12px rgb(27 36 51 / 0.12)`.
+  - Cards are flat with a line border, and lift only on hover so they read as clickable.
+
+## Icons
+
+**Phosphor Icons, regular weight.**
+- **Why this set:** its slightly heavier, even stroke matches Plex's sturdy shapes better than thin rounded sets. We also wanted to avoid the default Lucide look that shadcn ships with.
+- **Where icons appear:** only where they carry meaning on their own:
+  - "⋯" more actions (`DotsThree`)
+  - close (`X`)
+  - upload (`UploadSimple`)
+  - copy (`Copy`)
+  - download (`DownloadSimple`)
+  - warning for Action needed (`WarningCircle`, always with its flag text)
+- **The sidebar is text only.** Five plain words are faster to read than icons you have to decode.
+- Every icon-only button has an `aria-label`, and the icon itself is `aria-hidden`.
+
+## Components
+
+Built on shadcn/ui primitives, restyled with the tokens above.
+
+| Component | Spec |
+|---|---|
+| **App shell** | Sidebar 232px, `--color-sidebar`, with the product name at the top in `--text-section` (a text wordmark, no logo, see Open items). Nav items are 44px tall. The current page gets a 3px accent bar on the left plus 600 weight, which marks real state, not decoration. Below 900px the sidebar becomes a top bar with a "Menu" button that opens a sheet: Escape closes it and focus returns to the button. |
+| **Button: primary** | Accent fill, white text, 40px tall (44px hit area), 6px radius. Hover uses `--color-accent-hover`, and pressed shifts it down 1px. Disabled uses `--color-line` fill, `--color-ink-muted` text and `cursor: not-allowed`. One per screen. |
+| **Button: secondary** | White fill, 1px `--color-edge` border, ink text. Used for Copy subject and Copy body. |
+| **Button: quiet** | No border, ink-muted text, surface fill on hover. Used for "⋯", close, and "Next manager". |
+| **Drop zone** | Full width of the content column, 200px tall, 2px dashed `--color-edge`, 10px radius. On drag-over the border turns accent and the surface fills. It's a real `<label>` for the file input, so it works by keyboard and click. |
+| **Table** | Sticky column header on `--color-surface`. Rows are 48px with a 1px `--color-line` divider and no zebra striping. The group header row has the manager name, counts and the "Draft summary" secondary button. On phones each row reflows into a stacked card: name and Days overdue on top, the rest below. There's no horizontal scroll. |
+| **Threshold notch** (motif) | A 96 by 6px track in `--color-line`, with a 2px ink notch at the threshold position and a fill in the severity color. Length is Days stuck relative to the threshold, capped at threshold + 14 days. The number always sits beside it. |
+| **Severity number** | `--text-number` in ink, with a 10px severity square before it. The square is the color and the number is the meaning. |
+| **Flag label** | `WarningCircle` icon in `--sev-2`, plus the flag text in ink on `--sev-2-tint`. 6px radius, not a pill. |
+| **Manager card** | White, 1px line border, 10px radius, 20px padding. Name, then "N stuck of M active", then the initials ring. The whole card is a `<button>` that opens the side panel. Hover adds the row-menu shadow. |
+| **Initials ring** | 28px circles around a center label of the stuck count. Each dot has a tinted fill, a 2px border in its severity color and ink initials. If a manager has more than 24 active applications, the ring shows the 23 most stuck plus a "+N" dot. Each dot has an accessible name: "Kai Lopez, 13 days overdue". |
+| **Side panel** | Comes in from the right, 480px wide (full width on phones), with the floating shadow. Title is the manager name. Action needed flags come first, then horizontal bars using the notch's color logic, growing left to right and sorted most overdue first. Escape and ✕ close it, focus is trapped while it's open, and focus returns to the card afterwards. Slides in over 200ms ease-out, and appears instantly under reduced motion. |
+| **Row menu** | Opens from the "⋯" button or a right-click. Items: Draft email to candidate, Copy candidate details, Show in manager's list. Arrow keys move between items, Enter picks one, and Escape closes it. |
+| **Email draft dialog** | 640px wide. Subject and body shown as read-only preview text. Buttons: Copy subject and Copy body (secondary), Download .eml (quiet), and "Next manager" (quiet). Copy feedback appears inline on the button ("Copied") for 2 seconds and is announced through a polite live region. |
+| **Inline editable table** (Settings) | Cells become inputs on focus. Every input has a visible label (the column header acts as the label through `aria-labelledby`). A row-level "Remove" button is quiet with an accessible name. |
+| **Agent banner** | A one-line bar under the page header: surface fill, ink text, accent "View it" link and a ✕ to dismiss. It doesn't animate and doesn't push content while the user is reading. It appears in reserved space. |
+| **States** | Empty, loading and error are written per page in EXPERIENCE.md. Loading uses skeleton rows only where the real table will sit, plus the text "Reading your file…". No bare spinners. |
+
+## Accessibility baseline
+
+- Text meets WCAG AA. Every pairing above was checked with the antislop contrast checker.
+- **Focus:** 2px accent outline with a 2px offset on every focusable element. It's 7.5:1 or better on canvas and sidebar.
+- **Cursor:** `cursor: pointer` on every enabled control, set once in the base layer. Disabled controls get `cursor: not-allowed`.
+- **Touch:** tap targets are at least 44 by 44.
+- **Zoom:** layout holds at 200% zoom and at 320px wide.
+- **Semantics:** `<html lang="en">`, a unique `<title>` per page, landmarks (`header`, `nav`, `main`), one `h1` per page.
+- **Motion:** all non-essential motion stops under `prefers-reduced-motion: reduce`.
+
+## Breakpoints
+
+Set where the content breaks, not by device:
+
+| Width | Layout |
+|---|---|
+| ≥ 1100 | Sidebar plus a content column up to 1200px. Cards in 3 columns. |
+| 900–1099 | Sidebar plus content. Cards in 2 columns. Table keeps all columns. Note and Score move under the candidate name. |
+| < 900 | Top bar and Menu sheet. Cards in 1 column. Table rows become stacked cards. Side panel and dialogs go full width. |
+
+## Open items for the owner
+
+- **Logo:** approved as a later task. A GPT worker generates a logo image from this document's direction: white and ink, a deep blue accent, the threshold notch as the motif. We then convert the chosen image to a clean SVG vector for sharp rendering at every size. Until then, the shell uses the text wordmark "Stuck Candidates" (R-23).
+- **Dark mode:** left out because of the corporate white direction. Say so if you want a toggle. Tokens are ready for it.

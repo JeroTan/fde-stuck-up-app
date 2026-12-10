@@ -1,12 +1,12 @@
 # UX Writing Guide
 
-How we write every word people see in {Product}: labels, buttons, messages, errors, emails and empty states.
+How we write every word people see in Stuck Candidates: labels, buttons, messages, errors, emails and empty states.
 
 ## Voice
 
 Write like a helpful person at a service desk talking to one customer: say what happened, then what to do next.
 
-- **"We"** is {Product}. **"You"** is the person using it. Never write "the user".
+- **"We"** is Stuck Candidates. **"You"** is the person using it. Never write "the user".
 - Name teams the way customers know them ("our support team"), not by internal role names.
 - Keep one calm, plain tone everywhere. No hype, no jokes in errors, no guilt.
 
