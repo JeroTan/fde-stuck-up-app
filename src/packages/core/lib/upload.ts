@@ -17,14 +17,16 @@ export class InputProblem extends Error {
     super(message);
   }
 }
+export function unreadableFile() {
+  return new InputProblem(
+    "unreadable_file",
+    "We couldn't read this file. Save it again as .csv or .xlsx and try again.",
+  );
+}
 export const fold = (value: string) => value.trim().toLowerCase();
 export function readCsv(text: string) {
   const parsed = Papa.parse<string[]>(text, { skipEmptyLines: "greedy" });
-  if (parsed.errors.some((e) => e.type === "Quotes"))
-    throw new InputProblem(
-      "unreadable_file",
-      "A quoted field runs past the end of the file. Export the CSV again.",
-    );
+  if (parsed.errors.some((e) => e.type === "Quotes")) throw unreadableFile();
   return parsed.data;
 }
 
@@ -48,7 +50,7 @@ export function prepareUpload(
   if (!rows.length)
     throw new InputProblem(
       "no_rows",
-      "This file has no application rows. Choose an export with applications.",
+      "We couldn't find any rows in this file. Check that it's the applicant export and try again.",
     );
   const mapping = { ...preset, ...answers.columnMapping };
   const fields = Object.keys(defaults.columnMapping) as Field[];
@@ -69,7 +71,7 @@ export function prepareUpload(
     return { question: dateFormat };
   const seen = new Set<string>();
   const applications = rows.flatMap((row, index) => {
-    const key = JSON.stringify(fields.map((f) => raw(row, f)));
+    const key = JSON.stringify(row.map((cell) => cell.trim()));
     if (seen.has(key)) return [];
     seen.add(key);
     const value = (f: Field) => raw(row, f).trim();

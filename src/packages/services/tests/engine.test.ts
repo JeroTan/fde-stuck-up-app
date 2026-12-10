@@ -262,6 +262,7 @@ test("manager summaries render ranked applications, optional flags and a recipie
   expect(dana.eml).toMatch(
     /^Subject: Your stuck candidates, as of 30 Nov 2026\r\n/,
   );
+  expect(dana.eml.split("\r\n\r\n")[0].split("\r\n")).toContain("X-Unsent: 1");
   expect(dana.eml).not.toMatch(/^To:/im);
   await collect(dates("Ana,Plumber,Offer Sent,2026-11-01"));
   const [withoutFlags] = services.composeEmails("latest", {
@@ -448,4 +449,76 @@ test("a manager with only on-track applications appears when on-track rows are r
   const { groups } = services.getStuckResults(upload.id, { includeOnTrack: true });
   expect(groups.map((g) => g.manager)).toEqual(["Dana Wu", "Lee Reed"]);
   expect(groups[1]).toMatchObject({ stuck: [], actionNeeded: [], onTrack: [{ candidateName: "Ana Kim" }] });
+});
+
+test.each([
+  ["MDY", "11/30/2026 9:15"],
+  ["DMY", "30/11/2026 09:15:00"],
+])(
+  "timed dates retain the calendar day and supply %s evidence",
+  async (format, numeric) => {
+    const input = dates(
+      ...[
+        numeric,
+        "30 Nov 2026 10:00",
+        '"Nov 30, 2026 4:05 PM"',
+        "30-Nov-2026",
+        "30 Nov 2026 25:61",
+      ].map((date, i) => `Person ${i},Plumber,Offer Sent,${date}`),
+    );
+    const upload = await collect(input);
+    expect(upload.dateFormat).toBe(format);
+    const [group] = services.getStuckResults(upload.id, {
+      includeOnTrack: true,
+    }).groups;
+    expect(group.onTrack.map((r) => r.statusDate)).toEqual(
+      Array(4).fill("2026-11-30"),
+    );
+    expect(group.actionNeeded.map((r) => [r.rawStatusDate, r.flags])).toEqual([
+      ["30 Nov 2026 25:61", ["Unreadable date"]],
+    ]);
+  },
+);
+
+test("duplicate rows match trimmed cells including the unmapped source", async () => {
+  const upload = await collect({
+    csvText: [
+      header + ",Source",
+      "Ana,Plumber,Offer Sent,2026-11-01,Referral",
+      "Ana,Plumber,Offer Sent,2026-11-01,Website",
+      "Ana,Plumber,Offer Sent,2026-11-01, Website ",
+    ].join("\n"),
+  });
+  expect(upload).toMatchObject({
+    rowsRead: 3,
+    duplicatesDropped: 1,
+    applications: 2,
+  });
+});
+
+test("uploads distinguish unreadable files from files without application rows", async () => {
+  const { Workbook } = (await import("exceljs")).default;
+  const filePath = join(dataDir, "empty.xlsx");
+  await new Workbook().xlsx.writeFile(filePath);
+  const unreadable = {
+    code: "unreadable_file",
+    message:
+      "We couldn't read this file. Save it again as .csv or .xlsx and try again.",
+  };
+  for (const input of [
+    { filePath },
+    { fileName: "broken.xlsx", bytes: new Uint8Array([1, 2, 3]) },
+    { csvText: header + '\n"unfinished' },
+  ]) {
+    await expect(services.collectUpload(input)).rejects.toMatchObject(
+      unreadable,
+    );
+  }
+  for (const csvText of ["", header]) {
+    await expect(services.collectUpload({ csvText })).rejects.toMatchObject({
+      code: "no_rows",
+      message:
+        "We couldn't find any rows in this file. Check that it's the applicant export and try again.",
+    });
+  }
 });

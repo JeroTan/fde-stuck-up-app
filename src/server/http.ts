@@ -1,4 +1,5 @@
 import type { APIRoute, APIContext } from "astro";
+import { rejectNonLocal } from "./guard";
 import { getServices, InputProblem } from "../packages/services";
 
 export function endpoint(
@@ -8,6 +9,8 @@ export function endpoint(
   ) => unknown,
 ): APIRoute {
   return async (context) => {
+    const denied = rejectNonLocal(context.request);
+    if (denied) return denied;
     try {
       const result = await run(context, getServices());
       return Response.json(result, {

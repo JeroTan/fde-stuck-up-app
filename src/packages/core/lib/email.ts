@@ -42,6 +42,7 @@ function render(template: EmailTemplate, values: Record<string, string>) {
   const eml = [
     "Subject: " + subjectHeader(subject),
     "MIME-Version: 1.0",
+    "X-Unsent: 1",
     "Content-Type: text/plain; charset=utf-8",
     "Content-Transfer-Encoding: 8bit",
     "",
