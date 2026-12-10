@@ -1,7 +1,6 @@
 import { createHash } from "node:crypto";
 import {
   createReadStream,
-  createWriteStream,
   existsSync,
   mkdirSync,
   mkdtempSync,
@@ -11,9 +10,14 @@ import {
   statSync,
 } from "node:fs";
 import { dirname, join } from "node:path";
-import { pipeline } from "node:stream/promises";
-import { Readable, Transform } from "node:stream";
+import { downloadFile } from "./download";
 import type { BundleSource, SmartUploadStatus } from "../types";
+
+async function checksum(path: string, signal?: AbortSignal) {
+  const hash = createHash("sha256");
+  for await (const chunk of createReadStream(path, { signal })) hash.update(chunk);
+  return hash.digest("hex");
+}
 
 export function modelInstall(dataDir: string, source: BundleSource) {
   const root = join(dataDir, "smart-upload");
@@ -47,25 +51,11 @@ export function modelInstall(dataDir: string, source: BundleSource) {
       for (const file of source.files) {
         const path = join(partial, file.path);
         mkdirSync(dirname(path), { recursive: true });
-        const body = await source.open(file.path, signal);
-        const hash = createHash("sha256");
-        let bytes = 0;
-        const check = new Transform({
-          transform(chunk, _, next) {
-            bytes += chunk.length;
-            receivedBytes += chunk.length;
-            if (bytes > file.size) return next(new Error("Unexpected file size"));
-            hash.update(chunk);
-            next(null, chunk);
-          },
+        await downloadFile(source, file, path, signal, (bytes) => {
+          receivedBytes += bytes;
         });
-        await pipeline(
-          Readable.fromWeb(body as import("node:stream/web").ReadableStream<Uint8Array>),
-          check,
-          createWriteStream(path),
-          { signal },
-        );
-        if (bytes !== file.size || hash.digest("hex") !== file.sha256) throw new Error("Incomplete bundle");
+        if (statSync(path).size !== file.size || (await checksum(path, signal)) !== file.sha256)
+          throw new Error("Incomplete bundle");
       }
       signal.throwIfAborted();
       if (existsSync(modelDir)) rmSync(modelDir, { recursive: true });
@@ -83,9 +73,7 @@ export function modelInstall(dataDir: string, source: BundleSource) {
       if (verified) return true;
       try {
         for (const file of source.files) {
-          const hash = createHash("sha256");
-          for await (const chunk of createReadStream(join(modelDir, file.path))) hash.update(chunk);
-          if (hash.digest("hex") !== file.sha256) throw new Error("Invalid bundle");
+          if ((await checksum(join(modelDir, file.path))) !== file.sha256) throw new Error("Invalid bundle");
         }
         verified = true;
         return true;

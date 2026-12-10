@@ -9,7 +9,16 @@ export interface SmartUploadStatus extends SmartUploadPreferences {
   sizeBytes?: number;
   stopped?: boolean;
 }
-export interface BundleSource {
-  files: { path: string; size: number; sha256: string }[];
-  open(path: string, signal: AbortSignal): Promise<ReadableStream<Uint8Array>>;
+export interface RemoteBundle {
+  url(path: string): string;
+  chunkBytes?: number;
+  sampleMs?: number;
 }
+export type BundleSource = {
+  files: { path: string; size: number; sha256: string }[];
+} & (
+  | RemoteBundle
+  | {
+      open(path: string, signal: AbortSignal): Promise<ReadableStream<Uint8Array>>;
+    }
+);
