@@ -1,5 +1,6 @@
 ---
 import "@/styles/global.css";
+import AgentBanner from "@/components/AgentBanner";
 import { NAV_ITEMS } from "@/lib/nav";
 
 interface Props {
@@ -71,6 +72,7 @@ const isCurrent = (href: string) => (href === "/" ? current === "/" : current.st
         </nav>
       </header>
       <main id="main" class="mx-auto w-full min-w-0 max-w-[1200px] px-4 py-6 min-[900px]:px-8 min-[900px]:py-8">
+        <AgentBanner client:load />
         <slot />
       </main>
     </div>

@@ -1,7 +1,7 @@
 import { expect, type Page } from "@playwright/test";
 import { fileURLToPath } from "node:url";
 
-const SAMPLE = fileURLToPath(
+export const SAMPLE = fileURLToPath(
   new URL(
     "../docs/reference/Forward Deployed AI Engineer - Practical Exercise Sample Export - Untitled.csv",
     import.meta.url,
@@ -12,6 +12,7 @@ const SAMPLE = fileURLToPath(
 export async function openApp(page: Page, path: string) {
   await page.goto(path);
   await page.locator("astro-island:not([ssr])").first().waitFor({ state: "attached" });
+  await page.locator("astro-island[ssr]").first().waitFor({ state: "detached" });
 }
 
 export async function uploadSample(page: Page) {
