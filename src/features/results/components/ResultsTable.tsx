@@ -6,6 +6,10 @@ import { Button } from "@/components/ui/button";
 import { RowContextMenu, RowMenuButton, type MenuAction } from "@/components/RowMenu";
 import { FlagLabel, OverdueValue } from "@/components/Severity";
 
+import { ArrowDownIcon, ArrowUpIcon, ArrowsDownUpIcon } from "@phosphor-icons/react";
+import { columns, type FilteredGroup, type ResultsState, type SortColumn } from "../filterResults";
+import { updateAddress } from "../resultsAddress";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { extraDetails } from "@/packages/core/extra";
 
 export interface RowHandlers {
@@ -22,55 +26,72 @@ export function groupAnchor(manager: string) {
 }
 
 export function ResultsTable({
-  groups,
+  groups, state, filtered,
   onDraftSummary,
   handlers,
 }: {
-  groups: ManagerGroup[];
+  groups: FilteredGroup[];
+  state: ResultsState;
+  filtered: boolean;
   onDraftSummary: (g: ManagerGroup) => void;
   handlers: RowHandlers;
 }) {
+  const flat = state.grouped === false;
+  const visibleColumns = (Object.keys(columns) as SortColumn[]).filter(key => flat || key !== "manager");
+  const sortBy = (key: SortColumn) => {
+    if (state.sort !== key) updateAddress({ sort: key, direction: "desc" });
+    else if (state.direction === "desc") updateAddress({ sort: key, direction: "asc" });
+    else updateAddress({ sort: undefined, direction: undefined });
+  };
+  const sortDescription = (key: SortColumn) => state.sort === key
+    ? (state.direction === "desc" ? "sorted high to low" : "sorted low to high") : undefined;
   return (
     <div className="space-y-8">
+      <div className="min-[900px]:hidden">
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild><Button>Sort by {columns[state.sort ?? "daysOverdue"]}</Button></DropdownMenuTrigger>
+          <DropdownMenuContent>{visibleColumns.map(key => <DropdownMenuItem key={key} onSelect={() => sortBy(key)}
+            aria-label={`Sort by ${columns[key]}`} aria-description={sortDescription(key)}>
+            {columns[key]} {state.sort === key && (state.direction === "asc" ? "↑" : "↓")}
+          </DropdownMenuItem>)}</DropdownMenuContent>
+        </DropdownMenu>
+      </div>
       {groups.map((g) => (
-        <section key={g.manager} id={groupAnchor(g.manager)} tabIndex={-1} aria-labelledby={`${groupAnchor(g.manager)}-h`} className="scroll-mt-6">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <section key={g.manager} id={groupAnchor(g.manager)} tabIndex={-1} aria-labelledby={flat ? undefined : `${groupAnchor(g.manager)}-h`} className="scroll-mt-6">
+          {!flat && <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 id={`${groupAnchor(g.manager)}-h`} className="text-section font-semibold">
                 {g.manager}
               </h2>
               <p className="text-label text-ink-muted tabular">
-                {g.stuck.length} stuck
-                {g.actionNeeded.length > 0 ? ` · ${g.actionNeeded.length} need action` : ""}
+                {g.stuck.length}{filtered && ` of ${g.totalStuck}`} stuck
+                {filtered ? ` · ${g.actionNeeded.length} of ${g.totalAction} need action` : g.actionNeeded.length > 0 ? ` · ${g.actionNeeded.length} need action` : ""}
               </p>
             </div>
             <Button onClick={() => onDraftSummary(g)}>Draft summary</Button>
-          </div>
+          </div>}
           <Table className="w-full border-collapse text-left max-[899px]:block">
-            <TableCaption className="sr-only">Stuck applications for {g.manager}, most overdue first</TableCaption>
-            <TableHeader className="max-[899px]:sr-only">
+            <TableCaption className="sr-only">{flat ? "Applications" : `Applications for ${g.manager}`}</TableCaption>
+            <TableHeader className="max-[899px]:hidden">
               <TableRow className="border-y border-line bg-surface text-label text-ink-muted">
-                <TableHead scope="col" className="px-3 py-2.5 font-medium min-[900px]:pl-4">Candidate</TableHead>
-                <TableHead scope="col" className="px-3 py-2.5 font-medium">Days overdue</TableHead>
-                <TableHead scope="col" className="px-3 py-2.5 font-medium">Stuck reason</TableHead>
-                <TableHead scope="col" className="px-3 py-2.5 font-medium">Next action</TableHead>
-                <TableHead scope="col" className="px-3 py-2.5 font-medium">Status</TableHead>
-                <TableHead scope="col" className="px-3 py-2.5 font-medium">Days stuck</TableHead>
-                <TableHead scope="col" className="px-3 py-2.5 font-medium">Job title</TableHead>
-                <TableHead scope="col" className="px-3 py-2.5 font-medium">Score</TableHead>
-                <TableHead scope="col" className="px-3 py-2.5 font-medium">Note</TableHead>
+                {visibleColumns.map(key => {
+                  const active = state.sort === key;
+                  const Icon = active ? (state.direction === "asc" ? ArrowUpIcon : ArrowDownIcon) : ArrowsDownUpIcon;
+                  return <TableHead key={key} scope="col" className="px-3 font-medium" aria-sort={active
+                    ? (state.direction === "asc" ? "ascending" : "descending") : undefined}>
+                    <button className="inline-flex min-h-11 items-center gap-1 text-left" onClick={() => sortBy(key)}
+                      aria-label={`Sort by ${columns[key]}`} aria-description={sortDescription(key)}>
+                      {columns[key]}<Icon className="size-3 shrink-0" aria-hidden="true" />
+                    </button>
+                  </TableHead>;
+                })}
                 <TableHead scope="col" className="px-2 py-2.5">
                   <span className="sr-only">Actions</span>
                 </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody className="max-[899px]:block max-[899px]:space-y-3">
-              {g.actionNeeded.map((r) => (
-                <Row key={r.applicationId} r={r} handlers={handlers} />
-              ))}
-              {g.stuck.map((r) => (
-                <Row key={r.applicationId} r={r} handlers={handlers} />
-              ))}
+              {g.rows.map(r => <Row key={r.applicationId} r={r} handlers={handlers} flat={flat} />)}
             </TableBody>
           </Table>
         </section>
@@ -92,7 +113,7 @@ export function rowActions(r: StuckResult, handlers: RowHandlers): MenuAction[] 
   ];
 }
 
-function Row({ r, handlers }: { r: StuckResult; handlers: RowHandlers }) {
+function Row({ r, handlers, flat }: { r: StuckResult; handlers: RowHandlers; flat: boolean }) {
   const actions = rowActions(r, handlers);
   const flagged = r.flags.length > 0;
   return (
@@ -117,16 +138,18 @@ function Row({ r, handlers }: { r: StuckResult; handlers: RowHandlers }) {
                 <FlagLabel key={f} flag={f} raw={r.rawStatusDate} />
               ))}
             </span>
+          ) : !r.reason ? (
+            <>On time · {r.threshold - (r.daysStuck ?? 0)} days left</>
           ) : (
             <OverdueValue daysStuck={r.daysStuck ?? 0} daysOverdue={r.daysOverdue ?? 0} threshold={r.threshold} severity={r.severity ?? 0} compact />
           )}
         </TableCell>
         <TableCell className={cell}>
-          <span className={mobileLabel}>Stuck reason</span>
+          {(flagged || r.reason) && <span className={mobileLabel}>Stuck reason</span>}
           {flagged ? "Need action" : r.reason}
         </TableCell>
         <TableCell className={cell}>
-          <span className={mobileLabel}>Next action</span>
+          {(flagged || r.reason) && <span className={mobileLabel}>Next action</span>}
           {flagged ? CHECK_DATE : r.nextAction}
         </TableCell>
         <TableCell className={cell}>
@@ -141,6 +164,7 @@ function Row({ r, handlers }: { r: StuckResult; handlers: RowHandlers }) {
           <span className={mobileLabel}>Job title</span>
           {r.jobTitle}
         </TableCell>
+        {flat && <TableCell className={cell}><span className={mobileLabel}>Hiring manager</span>{r.manager}</TableCell>}
         <TableCell className={`${cell} tabular ${r.assessmentScore === null ? emptyOnPhone : ""}`}>
           <span className={mobileLabel}>Score</span>
           {r.assessmentScore ?? ""}

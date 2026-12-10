@@ -14,8 +14,10 @@ test("Bubbles ranks every active application and keeps the manager filter on rel
   await expect(chart.locator("circle:not([stroke-dasharray])").first()).toHaveAccessibleName(
     /^Kai Brown, .+, 16 days overdue$/,
   );
-  await page.getByLabel("Manager", { exact: true }).selectOption("Dana Wu");
+  await page.getByRole("button", { name: "Hiring manager", exact: true }).click();
+  await page.getByRole("menuitemcheckbox", { name: "Dana Wu" }).click();
+  await page.keyboard.press("Escape");
   await openApp(page, page.url());
   await expect(page.getByText("19 active applications · 12 stuck", { exact: true })).toBeVisible();
-  await expect(page.getByLabel("Manager", { exact: true })).toHaveValue("Dana Wu");
+  await expect(page.getByRole("button", { name: "Remove Manager: Dana Wu" })).toBeVisible();
 });

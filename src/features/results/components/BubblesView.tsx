@@ -1,6 +1,4 @@
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { Label } from "@/components/ui/label";
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { WarningCircleIcon } from "@phosphor-icons/react";
 import type { ManagerGroup, StuckResult } from "@/packages/core/types";
@@ -181,12 +179,9 @@ function BubbleChart({
 }
 
 export function BubblesView({ groups, handlers }: { groups: ManagerGroup[]; handlers: RowHandlers }) {
-  const [manager, setManager] = useState(() => new URLSearchParams(location.search).get("manager") ?? "");
-  const selected = groups.find((g) => g.manager === manager);
   const rows = useMemo(
     () =>
       groups
-        .filter((g) => !manager || g.manager === manager)
         .flatMap((g) => [...g.actionNeeded, ...g.stuck, ...g.onTrack])
         .sort(
           (a, b) =>
@@ -194,7 +189,7 @@ export function BubblesView({ groups, handlers }: { groups: ManagerGroup[]; hand
             Math.max(0, b.daysOverdue ?? 0) - Math.max(0, a.daysOverdue ?? 0) ||
             a.candidateName.localeCompare(b.candidateName, "en"),
         ),
-    [groups, manager],
+    [groups],
   );
   const summary =
     plural(rows.length, "active application", "active applications") +
@@ -207,34 +202,11 @@ export function BubblesView({ groups, handlers }: { groups: ManagerGroup[]; hand
         <p className="font-semibold tabular" role="status">
           {summary}
         </p>
-        <div className="flex min-w-0 items-center gap-2">
-          <Label htmlFor="bubble-manager" className="text-label font-medium">
-            Manager
-          </Label>
-          <NativeSelect
-            id="bubble-manager"
-            value={manager}
-            onChange={(e) => {
-              const value = e.target.value;
-              const url = new URL(location.href);
-              if (value) url.searchParams.set("manager", value);
-              else url.searchParams.delete("manager");
-              history.replaceState(null, "", url);
-              setManager(value);
-            }}
-          >
-            <NativeSelectOption value="">All managers</NativeSelectOption>
-            {manager && !selected && <NativeSelectOption>{manager}</NativeSelectOption>}
-            {groups.map((g) => (
-              <NativeSelectOption key={g.manager}>{g.manager}</NativeSelectOption>
-            ))}
-          </NativeSelect>
-        </div>
       </div>
       {rows.length ? (
         <BubbleChart rows={rows} summary={summary} handlers={handlers} />
       ) : (
-        <p>{manager ? `No active applications for ${manager}.` : "No active applications."}</p>
+        <p>No active applications.</p>
       )}
       <details>
         <summary className="min-h-11 py-2 font-medium">
