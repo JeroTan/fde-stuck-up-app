@@ -53,7 +53,7 @@ Severity is a **data encoding**, separate from the brand palette (R-29 counts br
 | Very overdue | 14+ days overdue | `--sev-3` | `#A3161B` | 7.81:1 |
 
 - Colors between stops are interpolated in OKLCH so the middle stays saturated instead of turning muddy brown.
-- **Tints** for filled areas such as the initials ring and table row emphasis: `--sev-0-tint #E7F2EB`, `--sev-1-tint #FBF0D9`, `--sev-2-tint #FCE5D6`, `--sev-3-tint #F6DADB`. Ink on every tint is 11.9:1 or better.
+- **Tints** for filled areas such as the initials stack and table row emphasis: `--sev-0-tint #E7F2EB`, `--sev-1-tint #FBF0D9`, `--sev-2-tint #FCE5D6`, `--sev-3-tint #F6DADB`. Ink on every tint is 11.9:1 or better.
 - **Color is never the only signal.** Every severity color comes with a number ("13 days overdue") and the notch's fill length. The legend names the scale: *On track → Stuck → Very overdue*.
 - Red and green are hard to tell apart for some readers, so the scale also moves from light to dark (green and red differ in lightness) and always pairs with length and a number.
 
@@ -83,12 +83,12 @@ Severity is a **data encoding**, separate from the brand palette (R-29 counts br
 - **Radius:**
   - 6px for controls and table containers.
   - 10px for cards and dialogs.
-  - Full circle only for the initials ring dots, because a dot is a person.
+  - Full circle only for initials in the stack, where each circle represents an application.
   - Nothing is pill-shaped.
 - **Elevation:** everything sits flat with 1px lines. Shadow is reserved for things that float over the page:
   - The side panel and dialogs get `0 8px 24px rgb(27 36 51 / 0.14)`.
   - The row menu gets `0 4px 12px rgb(27 36 51 / 0.12)`.
-  - Cards are flat with a line border, and lift only on hover so they read as clickable.
+  - Cards are flat with a line border, and lift on hover or keyboard focus to show which card will open.
 
 ## Icons
 
@@ -119,9 +119,9 @@ Built on shadcn/ui primitives, restyled with the tokens above.
 | **Threshold notch** (motif) | A 96 by 6px track in `--color-line`, with a 2px ink notch at the threshold position and a fill in the severity color. Length is Days stuck relative to the threshold, capped at threshold + 14 days. The number always sits beside it. |
 | **Severity number** | `--text-number` in ink, with a 10px severity square before it. The square is the color and the number is the meaning. |
 | **Flag label** | `WarningCircle` icon in `--sev-2`, plus the flag text in ink on `--sev-2-tint`. 6px radius, not a pill. |
-| **Manager card** | White, 1px line border, 10px radius, 20px padding. Name, then "N stuck of M active", then the initials ring. The whole card is a `<button>` that opens the side panel. Hover adds the row-menu shadow. |
+| **Manager card** | The owner suggested stacked cards. We draw them as straight sheets of white paper with 1px line borders and 10px corners. Behind the front card, each sheet sits 6px lower and 8px further in on each side. Show no sheets for zero stuck, one for 1 to 5, and two for 6 or more. Reserve 12px below every card. Inside the 20px padding, show the manager, stuck and active counts, initials stack, and worst case. The whole front card opens the side panel. On hover or keyboard focus it lifts 2px with the row-menu shadow. The sheets stay put. Reduced motion applies the change instantly. |
 | **Bubbles** | On-track radius is 14px, flagged is 22px, and overdue is 14px plus 2.5px per day overdue, capped at 49px. Radii shrink proportionally above 55% chart area. Use a severity tint with a 2px severity border, the sev-0 pair for on track and a dashed sev-2 border with WarningCircle for flags. Initials appear at a radius of 18px or larger. Bubbles gather toward the center over about one second, with higher severity drawn closer, then stop. Reduced motion computes the settled layout synchronously before painting. |
-| **Initials ring** | 28px circles around a center label of the stuck count. Each dot has a tinted fill, a 2px border in its severity color and ink initials. If a manager has more than 24 active applications, the ring shows the 23 most stuck plus a "+N" dot. Each dot has an accessible name: "Kai Lopez, 13 days overdue". |
+| **Initials stack** | In a single row, 32px circles overlap by 10px with a 2px canvas ring between them. Need-action applications come first, followed by stuck applications (most overdue first), then on-track applications. Earlier circles sit on top. Use ink initials at label size and weight 600, a severity tint and a 2px severity border. Flags use sev-2 tint and a dashed sev-2 border. Show up to eight circles. Above eight, show seven initials and a surface-filled, edge-bordered +N circle counting the rest. The stack is decorative. The side panel lists the names. |
 | **Side panel** | Comes in from the right, 480px wide (full width on phones), with the floating shadow. Title is the manager name. Action needed flags come first, then horizontal bars using the notch's color logic, growing left to right and sorted most overdue first. Escape and ✕ close it, focus is trapped while it's open, and focus returns to the card afterwards. Slides in over 200ms ease-out, and appears instantly under reduced motion. |
 | **Row menu** | Opens from the "⋯" button or a right-click. Items: Draft email to candidate, Copy candidate details, Show in manager's list. Arrow keys move between items, Enter picks one, and Escape closes it. |
 | **Email draft dialog** | 640px wide. Subject and body shown as read-only preview text. Buttons: Copy subject and Copy body (secondary), Download .eml (quiet), and "Next manager" (quiet). Copy feedback appears inline on the button ("Copied") for 2 seconds and is announced through a polite live region. |

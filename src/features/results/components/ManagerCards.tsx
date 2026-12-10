@@ -9,51 +9,34 @@ import { FlagLabel } from "@/components/Severity";
 import { RowMenuButton, RowContextMenu } from "@/components/RowMenu";
 import { rowActions, type RowHandlers } from "./ResultsTable";
 
-function Ring({ group }: { group: ManagerGroup }) {
-  const rows = [...group.stuck, ...group.actionNeeded, ...group.onTrack];
-  const dots: (StuckResult | null)[] = rows.length > 24 ? [...rows.slice(0, 23), null] : rows;
+function InitialsStack({ group }: { group: ManagerGroup }) {
+  const rows = [...group.actionNeeded, ...group.stuck, ...group.onTrack];
+  const visible = rows.length > 8 ? rows.slice(0, 7) : rows;
+  const circle = "grid size-8 shrink-0 place-items-center rounded-full border-2 text-label font-semibold text-ink ring-2 ring-canvas not-first:-ml-[10px] not-first:pl-2 whitespace-nowrap";
+
   return (
-    <span
-      aria-hidden="true"
-      className="relative mx-auto mt-4 grid aspect-square w-full max-w-64 place-content-center text-center"
-    >
-      <span className="text-page font-semibold tabular">{group.stuck.length}</span>
-      <span className="text-label">stuck</span>
-      {dots.map((r, i) => {
-        const outerCount = dots.length > 19 ? 16 : dots.length;
-        const inner = i >= outerCount;
-        const position = inner ? (i - outerCount) / (dots.length - outerCount) : i / outerCount;
-        const angle = position * Math.PI * 2 - Math.PI / 2;
-        const radius = inner ? 30 : 50;
-        const severity = r?.severity ?? 2;
-        const name = r
-          ? [
-              r.candidateName,
-              r.flags.join(", ") || (r.reason ? plural(r.daysOverdue!, "day", "days") + " overdue" : "On track"),
-            ].join(", ")
-          : rows.length - 23 + " more applications";
-        const words = r?.candidateName.trim().split(/\s+/) ?? [];
+    <span aria-hidden="true" className="isolate my-3 flex">
+      {visible.map((row, i) => {
+        const words = row.candidateName.trim().split(/\s+/);
+        const flagged = row.flags.length > 0;
+        const severity = flagged ? 2 : row.severity ?? 0;
         return (
           <span
-            key={r?.applicationId ?? "more"}
-            role="img"
-            aria-label={name}
-            title={name}
-            className={
-              "absolute grid size-7 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 text-label font-semibold text-ink " +
-              (r?.flags.length ? "outline outline-offset-1 outline-sev-2" : "")
-            }
+            key={row.applicationId}
+            className={circle + (flagged ? " border-dashed" : "")}
             style={{
-              left: `calc(${50 + radius * Math.cos(angle)}% - ${14 * Math.cos(angle)}px)`,
-              top: `calc(${50 + radius * Math.sin(angle)}% - ${14 * Math.sin(angle)}px)`,
-              background: r ? severityTint(severity) : "var(--color-surface)",
-              borderColor: r ? severityColor(severity) : "var(--color-edge)",
+              zIndex: visible.length - i,
+              background: severityTint(severity),
+              borderColor: severityColor(severity),
             }}
           >
-            {r ? (words[0]?.[0] ?? "") + (words.length > 1 ? words.at(-1)?.[0] : "") : "+" + (rows.length - 23)}
+            {words[0]?.[0]}{words.length > 1 && words.at(-1)?.[0]}
           </span>
         );
       })}
+      {rows.length > visible.length && (
+        <span className={circle + " border-edge bg-surface tracking-tight"}>+{rows.length - visible.length}</span>
+      )}
     </span>
   );
 }
@@ -103,6 +86,7 @@ export function ManagerCards({
         .toSorted((a, b) => b.stuck.length - a.stuck.length)
         .map((g) => {
           const counts = g.stuck.length + " stuck of " + g.activeCount + " active";
+          const worst = g.stuck[0];
           const rows = (list: StuckResult[]) => (
             <ul>
               {list.map((row) => (
@@ -116,14 +100,26 @@ export function ManagerCards({
               open={manager === g.manager}
               onOpenChange={(open) => setManager(open ? g.manager : null)}
             >
-              <SheetTrigger
-                aria-label={g.manager + ", " + counts + ". Open list."}
-                className="min-w-0 rounded-card border border-line bg-canvas p-5 text-left hover:shadow-menu"
-              >
-                <span className="block break-words text-section font-semibold">{g.manager}</span>
-                <span className="text-ink-muted">{counts}</span>
-                <Ring group={g} />
-              </SheetTrigger>
+              <div className="relative isolate mb-3 grid min-w-0">
+                {g.stuck.length >= 6 && (
+                  <div aria-hidden="true" className="absolute inset-x-4 inset-y-0 translate-y-3 rounded-card border border-line bg-canvas" />
+                )}
+                {g.stuck.length > 0 && (
+                  <div aria-hidden="true" className="absolute inset-x-2 inset-y-0 translate-y-1.5 rounded-card border border-line bg-canvas" />
+                )}
+                <SheetTrigger
+                  aria-label={g.manager + ", " + counts + ". Open list."}
+                  className="relative flex min-w-0 flex-col items-start rounded-card border border-line bg-canvas p-5 text-left wrap-anywhere hover:-translate-y-0.5 hover:shadow-menu focus-visible:-translate-y-0.5 focus-visible:shadow-menu motion-safe:transition-[translate,box-shadow]"
+                >
+                  <span className="text-section font-semibold">{g.manager}</span>
+                  <span className="text-ink-muted">{counts}</span>
+                  <InitialsStack group={g} />
+                  <span className="text-label text-ink-muted">
+                    {worst ? `Most overdue: ${worst.candidateName}, ${plural(worst.daysOverdue!, "day", "days")}` : "Everyone is on track"}
+                    {g.actionNeeded.length > 0 && <> · <span className="whitespace-nowrap">{g.actionNeeded.length} need action</span></>}
+                  </span>
+                </SheetTrigger>
+              </div>
               <SheetContent showCloseButton={false} className="manager-sheet block w-full overflow-auto border-0 p-5 shadow-float sm:max-w-none min-[900px]:w-[480px]">
                 <p className="sr-only" role="status">
                   {announce}

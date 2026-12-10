@@ -10,6 +10,7 @@ test("manager cards rank the sample and restore focus after reviewing Dana", asy
   await openApp(page, page.url());
   const card = page.getByRole("button", { name: /Open list\.$/ }).first();
   await expect(card).toHaveAccessibleName("Dana Wu, 12 stuck of 19 active. Open list.");
+  await expect(card).toContainText("Most overdue: Pia Patel, 14 days");
   await card.click();
   const panel = page.getByRole("dialog", { name: "Dana Wu" });
   await expect(
