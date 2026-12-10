@@ -99,7 +99,7 @@ Severity is a **data encoding**, separate from the brand palette (R-29 counts br
   - copy (`Copy`)
   - download (`DownloadSimple`)
   - warning for Action needed (`WarningCircle`, always with its flag text)
-- **The sidebar is text only.** Five plain words are faster to read than icons you have to decode.
+- **Sidebar icons** (owner's request, to allow a compact rail): Upload `UploadSimple`, Results `HourglassMedium` (applications that waited too long), Email templates `EnvelopeSimple`, Settings `GearSix`, MCP `PlugsConnected`, collapse toggle `SidebarSimple`. The label always sits next to the icon when the sidebar is open.
 - Every icon-only button has an `aria-label`, and the icon itself is `aria-hidden`.
 
 ## Components
@@ -108,7 +108,7 @@ Built on shadcn/ui primitives, restyled with the tokens above.
 
 | Component | Spec |
 |---|---|
-| **App shell** | Sidebar 232px, `--color-sidebar`, with the product name at the top in `--text-section` (a text wordmark, no logo, see Open items). Nav items are 44px tall. The current page gets a 3px accent bar on the left plus 600 weight, which marks real state, not decoration. Below 900px the sidebar becomes a top bar with a "Menu" button that opens a sheet: Escape closes it and focus returns to the button. |
+| **App shell** | Sidebar 232px, `--color-sidebar`, with the product name at the top in `--text-section` (a text wordmark, no logo, see Open items) and a collapse button beside it. Destinations are grouped under quiet labels: **Weekly** (Upload, Results) and **Set up** (Email templates, Settings, MCP). Nav items are 44px tall, icon plus label. The current page gets a 3px accent bar on the left, a canvas fill and 600 weight, which marks real state, not decoration. **Collapsed** (≥ 900px): a 64px icon rail; the wordmark and group labels hide, a line separates the groups, the current marker stays, and each label appears as a tooltip on hover and keyboard focus while remaining the link's accessible name. The toggle is a real button with `aria-expanded`; the choice is remembered in this browser and applied before first paint, so nothing jumps. Below 900px the sidebar becomes a top bar with a "Menu" button that opens a sheet: Escape closes it and focus returns to the button. |
 | **Button: primary** | Accent fill, white text, 40px tall (44px hit area), 6px radius. Hover uses `--color-accent-hover`, and pressed shifts it down 1px. Disabled uses `--color-line` fill, `--color-ink-muted` text and `cursor: not-allowed`. One per screen. |
 | **Button: secondary** | White fill, 1px `--color-edge` border, ink text. Used for Copy subject and Copy body. |
 | **Button: quiet** | No border, ink-muted text, surface fill on hover. Used for "⋯", close, and "Next manager". |
