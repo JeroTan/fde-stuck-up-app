@@ -127,6 +127,17 @@ The layout and every word on every screen. Visual tokens are in DESIGN.md, and b
 | Nobody stuck | Nobody is stuck as of 30 Nov 2026. Every active application is within its time limit. |
 | Load problem | We couldn't load these results. Try again. → **Try again** |
 
+### Search, filters and sort (toolbar above Table, Cards and Bubbles)
+- **Search box:** label "Search results" · placeholder "Name, email, job, manager or status"
+- **Filter buttons** (each opens a checklist with a search box when the list is long): **Hiring manager** · **Stuck reason** · **Status** · **Job title** · **Days overdue** (two number fields: "From" and "To")
+- **Toggles:** **Need action only** · **Show on time too**
+- **Active filter chips:** "Manager: Dana Wu ✕" · "Overdue: 7+ days ✕" · link **Clear all**
+- **Group header with filters on:** 4 of 12 stuck · 1 of 2 need action
+- **Sort:** column headers are buttons. Accessible name: "Sort by Days overdue". Current state is read out: "sorted high to low" / "sorted low to high".
+- **Switch (Table only):** **Group by manager** (on by default). Off adds a **Hiring manager** column.
+- **No matches:** Nothing matches your search or filters. → **Clear all**
+- **On-time rows** (when "Show on time too" is on): Days overdue cell reads "On time · {N} days left"; Stuck reason and Next action are empty.
+
 ### Table view
 
 One section per Hiring Manager, A–Z, with No hiring manager last.
@@ -144,7 +155,7 @@ One section per Hiring Manager, A–Z, with No hiring manager last.
 - **Days overdue cell:** threshold notch + "13 days overdue". One day reads "1 day overdue".
 - **Note cell:** Also re-applied on 28 Nov 2026
 - **Group with nothing stuck but some flags:** shows only the need-action rows.
-- **Filtered to nothing** (phase 2 filter from the agent link): No stuck candidates match this filter. → **Show all**
+- **Filtered to nothing:** see "No matches" under Search, filters and sort.
 
 ### Cards view
 

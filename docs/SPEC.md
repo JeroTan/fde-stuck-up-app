@@ -100,11 +100,18 @@ Node 1: Results, Table view
 > She wants each manager's to-do list.
 L1: Results page
   L2: Header: Upload picker · As-of date · View tabs (Table | Cards) · Severity legend
+  L2: Toolbar (shared by Table, Cards and Bubbles; carries over when switching views)
+    L3: Search box → matches any part of candidate name, email, job title, hiring manager or Status (as written or as read), ignoring case
+    L3: Filters → Hiring manager · Stuck reason · Status · Job title (each multi-select) · Days overdue from–to · "Need action only" toggle · "Show on time too" toggle
+      L4: Active filters show as removable chips, plus "Clear all". The group header counts follow the filters ("4 of 12 stuck").
+        L5: Filtering and search run in the browser on the results already loaded. Search, filters, sort and grouping live in the page address, so Back, refresh and links keep them. The agent link's ?manager= is the Hiring manager filter.
   L2: Table, grouped by Hiring Manager (A–Z, "No hiring manager" last)
     L3: Group header: manager name · stuck count · Action needed count · "Draft summary" → Flow 3
     L3: Click a row → Application details panel (Node 5)
     L3: Row: Candidate · Job title · Status · Days stuck · Days overdue (severity color + number) · Stuck reason · Next action · Assessment score · Note · "⋯" menu → Node 3
-      L4: Order: Action needed flags first, then Days overdue (high to low), then candidate name A–Z. Shows stuck Applications only.
+      L4: Default order: Action needed flags first, then Days overdue (high to low), then candidate name A–Z. Shows stuck Applications only unless "Show on time too" is on.
+    L3: Sorting: click a column header to sort by it (again to reverse, a third time to return to the default order). Rows sort inside each manager group, and Action needed rows stay first.
+      L4: "Group by manager" switch (on by default). Off → one list across all managers, sorted the same way, with a Hiring manager column added.
         L5: Stuck engine on read (current Stuck rules + Managers & jobs).
 Node 2: Results, Cards view
 > She wants to see which manager has the biggest pile-up.
@@ -305,6 +312,13 @@ L1: MCP tools (Flow 1 through Flow 4 logic, no UI)
 100. As the office manager, I want to see which step my upload is on, so that I know it's working.
 101. As the office manager, I want to close the processing dialog and keep working, with a notification that follows me until it's done, so that a big file doesn't hold me on one page.
 102. As the office manager, I want the notification to tell me when the upload needs an answer and take me to it, so that it never stalls silently.
+103. As the office manager, I want to search results by name, email, job, manager or status, so that I can find one application in a long list.
+104. As the office manager, I want to filter by manager, stuck reason, status, job and days overdue, so that I see only what I'm working on.
+105. As the office manager, I want to show on-time applications too, so that I can see a manager's whole pipeline, not just the stuck part.
+106. As the office manager, I want a quick "Need action only" filter, so that I can fix bad dates in one pass.
+107. As the office manager, I want to sort by any column, so that I can order the list by what matters right now.
+108. As the office manager, I want to turn off grouping by manager, so that I can see the most overdue applications across everyone.
+109. As the office manager, I want search and filters to carry over between Table, Cards and Bubbles and survive a refresh, so that I don't set them twice.
 
 ## Implementation Decisions
 
@@ -470,6 +484,7 @@ There's no tool for editing settings. "Organize" isn't a separate tool, because 
   - deleting an upload removes its applications
   - template edit and reset
   - .eml output has a subject and no recipient
+  - (browser) search, each filter, chips and Clear all, sort cycle per column, Group by manager off, and filters kept across views and after a refresh
   - exactly 2 days isn't stuck and 3 days is (Not called boundary)
 - **Also run in CI-like local checks:** dependency rules (core imports nothing from storage or UI; features don't import each other), type check and lint.
 - **Prior art:** none yet. This is a new repo. These tests become the pattern.
