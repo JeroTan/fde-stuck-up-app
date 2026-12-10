@@ -169,3 +169,27 @@ export interface EmailDraft {
   /** RFC 5322 text with Subject and body, no recipient. */
   eml: string;
 }
+
+export type UploadRecord = Omit<
+  UploadSummary,
+  "applications" | "active" | "stuck" | "actionNeeded"
+>;
+
+export interface Application {
+  applicationId: string;
+  candidateId: string;
+  candidateName: string;
+  email: string;
+  rowNumber: number;
+  jobTitle: string;
+  hiringManager: string;
+  status: string;
+  rawStatusDate: string;
+  statusDate: string | null;
+  assessmentScore: number | null;
+}
+
+export type UploadInput =
+  | { fileName: string; bytes: Uint8Array }
+  | { csvText: string; fileName?: string }
+  | { filePath: string };

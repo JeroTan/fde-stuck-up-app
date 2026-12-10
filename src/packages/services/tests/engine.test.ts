@@ -1,0 +1,413 @@
+import { beforeEach, afterEach, expect, test } from "vitest";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { createServices } from "../index";
+
+let dataDir: string;
+let services: ReturnType<typeof createServices>;
+beforeEach(() => {
+  dataDir = mkdtempSync(join(tmpdir(), "stuck-candidates-"));
+  services = createServices({ dataDir, now: () => new Date(2026, 10, 30, 8) });
+});
+afterEach(() => {
+  services?.close();
+  rmSync(dataDir, { recursive: true, force: true });
+});
+
+const sample = {
+  filePath: join(
+    "docs",
+    "reference",
+    "Forward Deployed AI Engineer - Practical Exercise Sample Export - Untitled.csv",
+  ),
+};
+async function collect(
+  input: Parameters<typeof services.collectUpload>[0] = sample,
+  answers?: Parameters<typeof services.collectUpload>[1],
+) {
+  const result = await services.collectUpload(input, answers);
+  if (result.status !== "saved") throw new Error("Expected a saved upload");
+  return result.upload;
+}
+test("weekly sample groups every stuck application and flags missing dates", async () => {
+  const upload = await collect();
+  expect(upload).toMatchObject({
+    asOfDate: "2026-11-30",
+    dateFormat: "MDY",
+    rowsRead: 47,
+    duplicatesDropped: 1,
+    applications: 46,
+    active: 42,
+    stuck: 23,
+    actionNeeded: 5,
+  });
+  const { groups } = services.getStuckResults(upload.id);
+  expect(groups.map((g) => g.manager)).toEqual([
+    "Dana Wu",
+    "Mike Torres",
+    "No hiring manager",
+  ]);
+  expect(
+    groups.map((g) =>
+      g.stuck.map((r) => [r.candidateName, r.daysOverdue, r.reason, r.note]),
+    ),
+  ).toEqual([
+    [
+      ["Pia Patel", 14, "Offer not answered", null],
+      ["Kai Lopez", 13, "Idle", null],
+      ["Ana Kim", 12, "Idle", null],
+      ["Nia Brown", 11, "Idle", null],
+      ["Dev Garcia", 10, "Offer not answered", null],
+      ["Omar Patel", 9, "Not called", null],
+      ["Sam Santos", 9, "Idle", null],
+      ["Carla Garcia", 7, "Offer not answered", null],
+      ["Tara Lee", 4, "Idle", null],
+      ["Ana Patel", 2, "Idle", null],
+      ["Ivan Santos", 2, "Not called", null],
+      ["Lena Smith", 1, "Not called", null],
+    ],
+    [
+      ["Kai Brown", 16, "Not booked", null],
+      ["Rosa Lopez", 16, "Not called", null],
+      ["Lena Lee", 12, "Not booked", null],
+      ["Hana Lee", 11, "Idle", null],
+      ["Rosa Lopez", 6, "Idle", "Also re-applied on 28 Nov 2026"],
+      ["Tara Reyes", 1, "Offer not answered", "Also re-applied on 30 Nov 2026"],
+    ],
+    [
+      ["Hana Nguyen", 8, "Idle", null],
+      ["Hana Smith", 7, "Not called", null],
+      ["Eli Garcia", 6, "Not called", null],
+      ["Ben Kim", 5, "Idle", null],
+      ["Lena Lee", 3, "Idle", null],
+    ],
+  ]);
+  expect(
+    groups.map((g) => g.actionNeeded.map((r) => [r.candidateName, ...r.flags])),
+  ).toEqual([
+    [
+      ["Pia Lee", "Missing date"],
+      ["Quinn Santos", "Missing date"],
+    ],
+    [
+      ["Lena Lee", "Missing date"],
+      ["Carla Nguyen", "Missing date"],
+    ],
+    [["Eli Kim", "Missing date"]],
+  ]);
+});
+const header = "Candidate Name,Job Title,Status,Status Date";
+function dates(...rows: string[]) {
+  return { csvText: [header, ...rows].join("\n") };
+}
+
+test("ambiguous dates ask once before saving a day-first upload", async () => {
+  const input = dates("Ana,Plumber,Offer Sent,02/11/2026");
+  expect(await services.collectUpload(input)).toEqual({
+    status: "needs_input",
+    questions: [{ kind: "date_format", example: "02/11/2026" }],
+  });
+  expect(services.listUploads()).toEqual([]);
+  expect((await collect(input, { dateFormat: "DMY" })).dateFormat).toBe("DMY");
+  expect(services.getStuckResults("latest").groups[0].stuck[0].statusDate).toBe(
+    "2026-11-02",
+  );
+});
+test("day-first evidence resolves the whole upload", async () => {
+  const upload = await collect(
+    dates(
+      "Ana,Plumber,Offer Sent,30/11/2026",
+      "Pia,Plumber,Offer Sent,03/11/2026",
+    ),
+  );
+  expect(upload.dateFormat).toBe("DMY");
+  expect(
+    services.getStuckResults(upload.id).groups[0].stuck[0].statusDate,
+  ).toBe("2026-11-03");
+});
+test("first Excel sheet accepts date cells and serial numbers", async () => {
+  const { Workbook } = (await import("exceljs")).default;
+  const workbook = new Workbook();
+  const sheet = workbook.addWorksheet("Applications");
+  sheet.addRow(header.split(","));
+  sheet.addRow([
+    "Ana",
+    "Plumber",
+    "Offer Sent",
+    new Date("2026-11-01T00:00:00Z"),
+  ]);
+  sheet.addRow(["Pia", "Plumber", "Offer Sent", 46329]);
+  workbook.addWorksheet("Ignore").addRow(["other sheet"]);
+  const filePath = join(dataDir, "Applications.xlsx");
+  await workbook.xlsx.writeFile(filePath);
+  const upload = await collect({ filePath });
+  expect(upload.applications).toBe(2);
+  expect(
+    services
+      .getStuckResults(upload.id)
+      .groups[0].stuck.map((r) => r.statusDate),
+  ).toEqual(["2026-11-01", "2026-11-03"]);
+});
+test("unreadable and future status dates need action and stay unranked", async () => {
+  await collect(
+    dates(
+      "Ana,Plumber,Offer Sent, sometime ",
+      "Pia,Plumber,Offer Sent,2026-12-01",
+    ),
+  );
+  const rows = services.getStuckResults("latest").groups[0].actionNeeded;
+  expect(
+    rows.map((r) => [r.flags, r.rawStatusDate, r.daysOverdue, r.severity]),
+  ).toEqual([
+    [["Unreadable date"], " sometime ", null, null],
+    [["Date in the future"], "2026-12-01", null, null],
+  ]);
+});
+test("a renamed required header asks for a column mapping and remembers the answer", async () => {
+  const input = {
+    csvText: "Applicant,Job Title,Status\nPia,Plumber,Offer Sent",
+  };
+  expect(await services.collectUpload(input)).toEqual({
+    status: "needs_input",
+    questions: [
+      {
+        kind: "column_mapping",
+        missing: ["candidateName"],
+        headers: ["Applicant", "Job Title", "Status"],
+      },
+    ],
+  });
+  await collect(input, { columnMapping: { candidateName: "Applicant" } });
+  expect((await collect(input)).applications).toBe(1);
+});
+test("assigning Electrician to Dana Wu moves five stuck applications in the existing upload", async () => {
+  const upload = await collect();
+  services.saveSettings({
+    managers: [{ manager: "Dana Wu", jobs: ["Electrician"] }],
+  });
+  expect(
+    services
+      .getStuckResults(upload.id)
+      .groups.map((g) => [g.manager, g.stuck.length]),
+  ).toEqual([
+    ["Dana Wu", 17],
+    ["Mike Torres", 6],
+  ]);
+});
+test("a job under two hiring managers stays under No hiring manager", async () => {
+  await collect();
+  services.saveSettings({
+    managers: [
+      { manager: "Dana Wu", jobs: ["Electrician"] },
+      { manager: "Mike Torres", jobs: ["Electrician"] },
+    ],
+  });
+  expect(
+    services.getStuckResults("latest", { manager: "No hiring manager" })
+      .groups[0].stuck,
+  ).toHaveLength(5);
+});
+test("editing a threshold recalculates upload history and existing results", async () => {
+  await collect(dates("Ana,Plumber,Assessment Completed,2026-11-26"));
+  const settings = services.getSettings();
+  services.saveSettings({
+    stuckRules: settings.stuckRules.map((r) => ({ ...r, thresholdDays: 4 })),
+  });
+  expect(services.listUploads()[0].stuck).toBe(0);
+  expect(services.getStuckResults("latest").groups).toEqual([]);
+});
+test("removing an upload removes it from history and results", async () => {
+  const upload = await collect();
+  expect(services.deleteUploads({ uploadId: upload.id })).toEqual({
+    deleted: 1,
+  });
+  expect(services.listUploads()).toEqual([]);
+  expect(() => services.getStuckResults(upload.id)).toThrow(
+    expect.objectContaining({ code: "not_found" }),
+  );
+});
+test("resetting templates restores the default subject and body", () => {
+  const templates = services.getSettings().templates;
+  services.saveSettings({
+    templates: {
+      ...templates,
+      candidate_idle: { subject: "Checking in", body: "Hello" },
+    },
+  });
+  expect(services.getSettings().templates.candidate_idle.subject).toBe(
+    "Checking in",
+  );
+  expect(services.resetSettings("templates").templates.candidate_idle).toEqual({
+    subject: "Your {job_title} application",
+    body: "Hi {candidate_first_name},\n\nWe're still working on your application for the {job_title} role and wanted to keep you updated. We'll contact you about the next step.\n\nThanks",
+  });
+});
+test("manager summaries render ranked applications, optional flags and a recipient-free draft", async () => {
+  await collect();
+  const drafts = services.composeEmails("latest", { kind: "manager_summary" });
+  expect(drafts.map((d) => d.manager)).toEqual([
+    "Dana Wu",
+    "Mike Torres",
+    "No hiring manager",
+  ]);
+  const dana = drafts[0];
+  expect(dana.subject).toBe("Your stuck candidates, as of 30 Nov 2026");
+  expect(dana.body).toContain(
+    "- Pia Patel · Customer Service Rep · Offer Sent · 19 days stuck · Offer not answered · Follow up on the offer",
+  );
+  expect(dana.body).toContain(
+    "These need their status date checked before we can tell how long they've waited:\n- Pia Lee · Customer Service Rep · Missing date",
+  );
+  expect(dana.eml).toMatch(
+    /^Subject: Your stuck candidates, as of 30 Nov 2026\r\n/,
+  );
+  expect(dana.eml).not.toMatch(/^To:/im);
+  await collect(dates("Ana,Plumber,Offer Sent,2026-11-01"));
+  const [withoutFlags] = services.composeEmails("latest", {
+    kind: "manager_summary",
+    manager: "No hiring manager",
+  });
+  expect(withoutFlags.body).toContain("Hi there,");
+  expect(withoutFlags.body).not.toMatch(/These need their status date|\n\n\n/);
+});
+test("Assessment Completed becomes Not called after the second day", async () => {
+  const upload = await collect(
+    dates(
+      "Ana,Plumber,Assessment Completed,2026-11-28",
+      "Pia,Plumber, assessment COMPLETED ,2026-11-27",
+    ),
+  );
+  const [group] = services.getStuckResults(upload.id, {
+    includeOnTrack: true,
+  }).groups;
+  expect(group.onTrack[0]).toMatchObject({
+    candidateName: "Ana",
+    daysOverdue: 0,
+    reason: null,
+    severity: 2,
+  });
+  expect(group.stuck[0]).toMatchObject({
+    candidateName: "Pia",
+    daysOverdue: 1,
+    reason: "Not called",
+  });
+});
+test("last changed advances on upload and settings writes even with a fixed clock", async () => {
+  const before = services.lastChangedAt();
+  await collect();
+  const collected = services.lastChangedAt();
+  expect(collected > before).toBe(true);
+  services.saveSettings({ managers: [] });
+  expect(services.lastChangedAt() > collected).toBe(true);
+});
+test("changing the as-of date recalculates flags and rejects nonexistent dates", async () => {
+  const upload = await collect(dates("Ana,Plumber,Offer Sent,2026-12-01"));
+  expect(services.setAsOfDate(upload.id, "2026-12-10")).toMatchObject({
+    stuck: 1,
+    actionNeeded: 0,
+    asOfDate: "2026-12-10",
+  });
+  expect(() => services.setAsOfDate(upload.id, "2026-02-30")).toThrow(
+    expect.objectContaining({ code: "invalid_date" }),
+  );
+});
+test("settings reject a zero-day threshold without changing saved rules", () => {
+  const settings = services.getSettings();
+  expect(() =>
+    services.saveSettings({
+      defaultRule: { ...settings.defaultRule, thresholdDays: 0 },
+    }),
+  ).toThrow(expect.objectContaining({ code: "invalid_settings" }));
+  expect(services.getSettings().defaultRule.thresholdDays).toBe(7);
+});
+test("close header matches tolerate punctuation and spaces without guessing a renamed field", async () => {
+  const upload = await collect({
+    csvText:
+      " candidate_name ,JobTitle, STATUS ,Status-Date\nPia,Plumber,Offer Sent,2026-11-01",
+  });
+  expect(upload).toMatchObject({ applications: 1, stuck: 1 });
+});
+test("mixed numeric date evidence asks before saving; an explicit answer wins", async () => {
+  const input = dates(
+    "Ana,Plumber,Offer Sent,27.11.2026",
+    "Pia,Plumber,Offer Sent,11-24-2026",
+  );
+  expect(await services.collectUpload(input)).toMatchObject({
+    status: "needs_input",
+    questions: [{ kind: "date_format" }],
+  });
+  expect(await collect(input, { dateFormat: "MDY" })).toMatchObject({
+    actionNeeded: 1,
+    stuck: 1,
+    dateFormat: "MDY",
+  });
+});
+test("candidate email placeholders and non-ASCII subjects survive .eml export", async () => {
+  await collect(dates("Ana Kim,Plumber,Assessment Completed,2026-11-20"));
+  const templates = services.getSettings().templates;
+  services.saveSettings({
+    templates: {
+      ...templates,
+      candidate_not_called: {
+        subject: "Olá {candidate_first_name}",
+        body: "{candidate_name}, {job_title}, {days_stuck}, {unknown}",
+      },
+    },
+  });
+  const applicationId =
+    services.getStuckResults("latest").groups[0].stuck[0].applicationId;
+  const [draft] = services.composeEmails("latest", {
+    kind: "candidate",
+    applicationId,
+  });
+  expect(draft.body).toBe("Ana Kim, Plumber, 10, {unknown}");
+  expect(draft.eml).toMatch(
+    /^Subject: =\?UTF-8\?B\?T2zDoSBBbmE=\?=\r\nMIME-Version: 1.0\r\n/,
+  );
+});
+test("candidate emails preserve the spacing in edited templates", async () => {
+  await collect(dates("Ana,Plumber,Offer Sent,2026-11-01"));
+  const templates = services.getSettings().templates;
+  services.saveSettings({
+    templates: {
+      ...templates,
+      candidate_offer_not_answered: {
+        subject: "Offer",
+        body: "Hi {candidate_first_name},\n\n\nThanks",
+      },
+    },
+  });
+  const applicationId =
+    services.getStuckResults("latest").groups[0].stuck[0].applicationId;
+  expect(
+    services.composeEmails("latest", { kind: "candidate", applicationId })[0]
+      .body,
+  ).toBe("Hi Ana,\n\n\nThanks");
+});
+test("saved applications and settings survive reopening the database", async () => {
+  const upload = await collect();
+  services.saveSettings({
+    managers: [{ manager: "Dana Wu", jobs: ["Electrician"] }],
+  });
+  services.close();
+  services = createServices({ dataDir });
+  expect(services.listUploads()[0].id).toBe(upload.id);
+  expect(services.getStuckResults(upload.id).groups[0].stuck).toHaveLength(17);
+  expect(services.deleteUploads({ all: true })).toEqual({ deleted: 1 });
+});
+test("calendar dates keep their written day, and impossible dates or times need action", async () => {
+  await collect(
+    dates(
+      "Ana,Plumber,Offer Sent,2026-11-02T23:30:00-10:00",
+      "Pia,Plumber,Offer Sent,2026-02-29",
+      "Kim,Plumber,Offer Sent,2026-11-02T99:99:00",
+    ),
+  );
+  const [group] = services.getStuckResults("latest").groups;
+  expect(group.stuck.map((r) => r.daysStuck)).toEqual([28]);
+  expect(group.actionNeeded.map((r) => r.flags)).toEqual([
+    ["Unreadable date"],
+    ["Unreadable date"],
+  ]);
+});

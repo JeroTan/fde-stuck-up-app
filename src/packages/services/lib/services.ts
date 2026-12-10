@@ -1,0 +1,227 @@
+import { checkAnswers, checkEmail, validateSettings } from "./validation";
+import { readFile } from "node:fs/promises";
+import { basename, extname } from "node:path";
+import { randomUUID } from "node:crypto";
+import {
+  candidateDraft,
+  evaluate,
+  fold,
+  managerDraft,
+  defaults,
+  InputProblem,
+  prepareUpload,
+  readCsv,
+  readWorkbook,
+  readDate,
+  results,
+} from "../../core";
+import type {
+  CollectAnswers,
+  CollectResult,
+  EmailRequest,
+  ResultsFilter,
+  Settings,
+  SettingsSection,
+  UploadInput,
+  UploadRecord,
+} from "../../core/types";
+import { openDatabase } from "../../storage";
+
+function checkDate(value: string) {
+  if (
+    typeof value !== "string" ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(value) ||
+    readDate(value, null) !== value
+  )
+    throw new InputProblem(
+      "invalid_date",
+      "Enter the as-of date as YYYY-MM-DD.",
+    );
+}
+function localDate(now: Date) {
+  return [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, "0"),
+    String(now.getDate()).padStart(2, "0"),
+  ].join("-");
+}
+export function createServices(
+  options: { dataDir?: string; now?: () => Date } = {},
+) {
+  const db = openDatabase(options.dataDir);
+  const clock = options.now ?? (() => new Date());
+  function record(id: string) {
+    const found = id === "latest" ? db.list()[0] : db.find(id);
+    if (!found)
+      throw new InputProblem(
+        "not_found",
+        "This upload is unavailable. Choose an upload from history.",
+      );
+    return found;
+  }
+  function getStuckResults(id: string, filter?: ResultsFilter) {
+    const upload = record(id);
+    return results(
+      upload,
+      db.applications(upload.id),
+      db.getSettings(),
+      filter,
+    );
+  }
+  async function collectUpload(
+    input: UploadInput,
+    answers: CollectAnswers = {},
+  ): Promise<CollectResult> {
+    checkAnswers(answers);
+    const fileName = basename(
+      "filePath" in input ? input.filePath : (input.fileName ?? "upload.csv"),
+    );
+    const extension = extname(fileName).toLowerCase();
+    if (extension !== ".csv" && extension !== ".xlsx")
+      throw new InputProblem(
+        "unsupported_file",
+        "This file type isn't supported. Choose a .csv or .xlsx file.",
+      );
+    let bytes: Uint8Array;
+    try {
+      bytes =
+        "filePath" in input
+          ? await readFile(input.filePath)
+          : "bytes" in input
+            ? input.bytes
+            : new TextEncoder().encode(input.csvText);
+    } catch {
+      throw new InputProblem(
+        "unreadable_file",
+        "We couldn't open the file. Check its path and try again.",
+      );
+    }
+    const table =
+      extension === ".xlsx"
+        ? await readWorkbook(bytes)
+        : readCsv(new TextDecoder().decode(bytes));
+    const now = clock();
+    const asOfDate = answers.asOfDate ?? localDate(now);
+    checkDate(asOfDate);
+    const prepared = prepareUpload(
+      table,
+      db.getSettings().columnMapping,
+      answers,
+    );
+    if (prepared.question)
+      return { status: "needs_input", questions: [prepared.question] };
+    const { dateFormat, rowsRead, duplicatesDropped, applications } = prepared;
+    const upload: UploadRecord = {
+      id: randomUUID(),
+      fileName,
+      uploadedAt: now.toISOString(),
+      asOfDate,
+      dateFormat,
+      rowsRead,
+      duplicatesDropped,
+    };
+    return db.write(now, () => {
+      db.insert(upload, applications);
+      if (answers.columnMapping)
+        db.saveSettings({
+          ...db.getSettings(),
+          columnMapping: prepared.mapping,
+        });
+      return {
+        status: "saved" as const,
+        upload: getStuckResults(upload.id).upload,
+      };
+    });
+  }
+  function saveSettings(patch: Partial<Settings>) {
+    return db.write(clock(), () => {
+      const next = { ...db.getSettings(), ...patch };
+      validateSettings(next);
+      db.saveSettings(next);
+      return next;
+    });
+  }
+  return {
+    saveSettings,
+    collectUpload,
+    getStuckResults,
+    getSettings: db.getSettings,
+    lastChangedAt: db.lastChangedAt,
+    close: db.close,
+    composeEmails(id: string, request: EmailRequest) {
+      checkEmail(request);
+      const upload = record(id),
+        settings = db.getSettings(),
+        applications = db.applications(upload.id);
+      if (request.kind === "candidate") {
+        const app = applications.find(
+          (a) => a.applicationId === request.applicationId,
+        );
+        if (!app)
+          throw new InputProblem(
+            "not_found",
+            "This application is unavailable. Choose one from the upload.",
+          );
+        const row = evaluate(app, settings, upload.asOfDate);
+        const final = settings.neverStuck.some(
+          (s) => fold(s) === fold(app.status),
+        );
+        return [
+          candidateDraft(
+            app,
+            final ? null : row.reason,
+            row.daysStuck,
+            settings,
+          ),
+        ];
+      }
+      const { groups } = results(upload, applications, settings, {
+        manager: request.manager,
+      });
+      if (request.manager && !groups.length)
+        throw new InputProblem(
+          "not_found",
+          "This hiring manager has no summary. Choose a group from the results.",
+        );
+      return groups.map((g) =>
+        managerDraft(g, upload.asOfDate, settings.templates.manager_summary),
+      );
+    },
+    setAsOfDate(id: string, date: string) {
+      checkDate(date);
+      return db.write(clock(), () => {
+        const upload = record(id);
+        db.setAsOfDate(upload.id, date);
+        return getStuckResults(upload.id).upload;
+      });
+    },
+    resetSettings(section: SettingsSection) {
+      if (
+        !["columnMapping", "managers", "stuckRules", "templates"].includes(
+          section,
+        )
+      )
+        throw new InputProblem(
+          "unknown_section",
+          "Choose a settings section to reset.",
+        );
+      const patch =
+        section === "stuckRules"
+          ? {
+              stuckRules: defaults.stuckRules,
+              neverStuck: defaults.neverStuck,
+              defaultRule: defaults.defaultRule,
+            }
+          : { [section]: defaults[section] };
+      return saveSettings(structuredClone(patch));
+    },
+    deleteUploads(target: { uploadId: string } | { all: true }) {
+      return db.write(clock(), () => ({
+        deleted: db.remove(
+          "uploadId" in target ? record(target.uploadId).id : undefined,
+        ),
+      }));
+    },
+    listUploads: () => db.list().map((u) => getStuckResults(u.id).upload),
+  };
+}
