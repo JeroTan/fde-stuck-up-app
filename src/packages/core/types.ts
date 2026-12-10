@@ -229,3 +229,11 @@ export type UploadInput =
   | { fileName: string; bytes: Uint8Array }
   | { csvText: string; fileName?: string }
   | { filePath: string };
+
+export type ProcessingStage = "reading" | "matching" | "statuses" | "smart" | "saving";
+export type UploadProcessing = { fileName: string } & (
+  | { stage: ProcessingStage }
+  | { stage: "done"; result: Extract<CollectResult, { status: "saved" }> }
+  | { stage: "needs_input"; result: Extract<CollectResult, { status: "needs_input" }> }
+  | { stage: "failed"; message: string }
+);

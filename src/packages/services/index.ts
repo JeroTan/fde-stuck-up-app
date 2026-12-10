@@ -25,13 +25,17 @@ export function createServices(
       options.smartUploadSource,
     );
     const classifier = options.classifier ?? local.classifier;
-    const uploads = createUploadServices({ ...options, classifier }, db);
+    const uploads = createUploadServices({
+      ...options,
+      classifier,
+      classifierEnabled: () => !!options.classifier || local.smartUploadStatus().on,
+    }, db);
     return {
       ...uploads,
       ...local,
       classifier,
-      close() {
-        uploads.close();
+      async close() {
+        await uploads.close();
         return local.close();
       },
     };

@@ -1,6 +1,7 @@
 import { checkAnswers, checkEmail, validateSettings } from "./validation";
 import { readFile } from "node:fs/promises";
-import { basename, extname } from "node:path";
+import { createUploadJobs, uploadFileName } from "./uploadJobs";
+import { extname } from "node:path";
 import { randomUUID } from "node:crypto";
 import {
   predictStatuses, rememberStatuses, statusReader,
@@ -21,6 +22,7 @@ import type {
   CollectAnswers,
   CollectResult,
   EmailRequest,
+  ProcessingStage,
   ResultsFilter,
   Settings,
   SettingsSection,
@@ -50,7 +52,7 @@ function localDate(now: Date) {
   ].join("-");
 }
 export function createServices(
-  options: { dataDir?: string; classifier?: Classifier; now?: () => Date } = {},
+  options: { dataDir?: string; classifier?: Classifier; classifierEnabled?: () => boolean; now?: () => Date } = {},
   db = openDatabase(options.dataDir),
 ) {
   const clock = options.now ?? (() => new Date());
@@ -72,14 +74,14 @@ export function createServices(
       filter,
     );
   }
-  async function collectUpload(
+  async function runUpload(
     input: UploadInput,
     answers: CollectAnswers = {},
+    step?: (stage: ProcessingStage) => Promise<void>,
   ): Promise<CollectResult> {
     checkAnswers(answers);
-    const fileName = basename(
-      "filePath" in input ? input.filePath : (input.fileName ?? "upload.csv"),
-    );
+    const fileName = uploadFileName(input);
+    await step?.("reading");
     const extension = extname(fileName).toLowerCase();
     if (extension !== ".csv" && extension !== ".xlsx")
       throw new InputProblem(
@@ -107,19 +109,35 @@ export function createServices(
     const now = clock();
     const asOfDate = answers.asOfDate ?? localDate(now);
     checkDate(asOfDate);
+    await step?.("matching");
     const settings = db.getSettings();
+    const classifier = options.classifier;
+    async function classify<T>(operation: () => Promise<T[]>, resume: ProcessingStage): Promise<T[]> {
+      if (options.classifierEnabled?.() === false) return [];
+      await step?.("smart");
+      try {
+        return await operation();
+      } finally {
+        await step?.(resume);
+      }
+    }
+    const observed: Classifier | undefined = classifier && step ? {
+      classifyColumns: columns => classify(() => classifier.classifyColumns(columns), "matching"),
+      classifyStatuses: words => classify(() => classifier.classifyStatuses(words), "statuses"),
+    } : classifier;
     const prepared = await prepareUpload(
       table,
       settings.columnMapping,
       answers,
       new Set(statusReader(settings).keys()),
-      options.classifier,
+      observed,
     );
     if (prepared.question)
       return { status: "needs_input", questions: [prepared.question] };
     const { dateFormat, rowsRead, duplicatesDropped, applications } = prepared;
+    await step?.("statuses");
     const words = [...new Map(applications.filter(a => a.status).map(a => [fold(a.status), a.status])).values()];
-    const predictions = await predictStatuses(words, settings, options.classifier);
+    const predictions = await predictStatuses(words, settings, observed);
     const upload: UploadRecord = {
       id: randomUUID(),
       fileName,
@@ -129,6 +147,7 @@ export function createServices(
       rowsRead,
       duplicatesDropped,
     };
+    await step?.("saving");
     return db.write(now, () => {
       const current = db.getSettings();
       const statuses = rememberStatuses(words, current, predictions);
@@ -146,6 +165,7 @@ export function createServices(
       };
     });
   }
+  const jobs = createUploadJobs(runUpload);
   function saveSettings(patch: Partial<Settings>) {
     return db.write(clock(), () => {
       const previous = db.getSettings();
@@ -157,7 +177,10 @@ export function createServices(
   }
   return {
     saveSettings,
-    collectUpload,
+    collectUpload: (input: UploadInput, answers?: CollectAnswers) => runUpload(input, answers),
+    startUpload: jobs.startUpload,
+    uploadJob: jobs.uploadJob,
+    resumeUpload: jobs.resumeUpload,
     getStuckResults,
     getMatchReport: (id: string) => db.matchReport(record(id).id),
     getUploadJobs(id: string): UploadJob[] {
@@ -182,7 +205,7 @@ export function createServices(
     },
     getSettings: db.getSettings,
     lastChangedAt: db.lastChangedAt,
-    close: db.close,
+    close: () => jobs.close(db.close),
     composeEmails(id: string, request: EmailRequest) {
       checkEmail(request);
       const upload = record(id),

@@ -29,11 +29,5 @@ export const bundle: BundleSource = {
       sha256: "50044de60daaa73df97d262e15a40d4faf0160e7d742df64b377877a1320dd12",
     },
   ],
-  async open(path, signal) {
-    const response = await fetch(`https://huggingface.co/receptron/laya-onnx/resolve/${revision}/${path}`, {
-      signal,
-    });
-    if (!response.ok || !response.body) throw new Error("Smart Upload download unavailable");
-    return response.body;
-  },
+  url: (path) => `https://huggingface.co/receptron/laya-onnx/resolve/${revision}/${path}`,
 };

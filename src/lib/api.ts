@@ -2,6 +2,7 @@ import type { SmartUploadPreferences, SmartUploadStatus } from "@/packages/smart
 import type {
   CollectAnswers,
   CollectResult,
+  UploadProcessing,
   EmailDraft,
   EmailRequest,
   MatchReport,
@@ -47,7 +48,11 @@ const json = (method: string, data: unknown): RequestInit => ({
 });
 
 let writesInFlight = 0;
-export const tabIsWriting = () => writesInFlight > 0;
+let processingUpload = false;
+export function setUploadWriting(active: boolean) {
+  processingUpload = active;
+}
+export const tabIsWriting = () => writesInFlight > 0 || processingUpload;
 
 async function write<T>(url: string, init: RequestInit) {
   writesInFlight++;
@@ -63,18 +68,26 @@ async function write<T>(url: string, init: RequestInit) {
   }
 }
 
+function uploadForm(file: File, answers?: CollectAnswers) {
+  const form = new FormData();
+  form.append("file", file);
+  if (answers) form.append("answers", JSON.stringify(answers));
+  return form;
+}
+
 export const api = {
   smartUploadStatus: () => request<SmartUploadStatus>("/api/smart-upload"),
   installSmartUpload: () => write<SmartUploadStatus>("/api/smart-upload", { method: "POST" }),
   cancelSmartUpload: () => write<SmartUploadStatus>("/api/smart-upload/cancel", { method: "POST" }),
   uninstallSmartUpload: () => write<SmartUploadStatus>("/api/smart-upload", { method: "DELETE" }),
   setSmartUpload: (patch: Partial<SmartUploadPreferences>) => write<SmartUploadStatus>("/api/smart-upload", json("PATCH", patch)),
-  collectUpload(file: File, answers?: CollectAnswers) {
-    const form = new FormData();
-    form.append("file", file);
-    if (answers) form.append("answers", JSON.stringify(answers));
-    return write<CollectResult>("/api/uploads", { method: "POST", body: form });
-  },
+  collectUpload: (file: File, answers?: CollectAnswers) =>
+    write<CollectResult>("/api/uploads", { method: "POST", body: uploadForm(file, answers) }),
+  startUpload: (file: File) =>
+    request<{ jobId: string }>("/api/upload-jobs", { method: "POST", body: uploadForm(file) }),
+  uploadJob: (id: string) => request<UploadProcessing>(`/api/upload-jobs/${encodeURIComponent(id)}`, { cache: "no-store" }),
+  resumeUpload: (id: string, answers: CollectAnswers) =>
+    request<{ jobId: string }>(`/api/upload-jobs/${encodeURIComponent(id)}`, json("POST", answers)),
   listUploads: () => request<UploadSummary[]>("/api/uploads"),
   deleteUpload: (id: string) => write<void>(`/api/uploads/${encodeURIComponent(id)}`, { method: "DELETE" }),
   setAsOfDate: (id: string, asOfDate: string) =>
