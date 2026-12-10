@@ -172,7 +172,7 @@ export default function ConnectPage({ agents }: { agents: AgentInfo[] }) {
               }}
             >
               {items
-                .filter((a) => a.agent !== "desktop")
+                .filter((a) => a.agent !== "desktop" && a.agent !== "copilot")
                 .map((a) => (
                   <option key={a.agent} value={a.agent}>
                     {a.label}

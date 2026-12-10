@@ -1,5 +1,6 @@
 import {
   accessSync,
+  chmodSync,
   constants,
   existsSync,
   mkdirSync,
@@ -16,7 +17,7 @@ import { z } from "zod";
 import { editConfig, labels, snippet, type Agent } from "./lib/config";
 
 const input = z.strictObject({
-  agent: z.enum(["claude", "codex", "cursor", "copilot"]),
+  agent: z.enum(["claude", "codex", "cursor", "vscode", "copilot"]),
   scope: z.enum(["project", "user"]),
   projectPath: z.string().optional(),
   preview: z.boolean().optional(),
@@ -30,10 +31,12 @@ function read(path: string) {
   }
 }
 
-function replace(path: string, text: string) {
+function replace(path: string, text: string, newMode?: number) {
+  const existing = statSync(path, { throwIfNoEntry: false });
   const temp = path + "." + randomUUID();
   try {
-    writeFileSync(temp, text, { mode: 0o600, flag: "wx" });
+    writeFileSync(temp, text, { mode: existing ? 0o600 : newMode, flag: "wx" });
+    if (existing) chmodSync(temp, existing.mode & 0o7777);
     renameSync(temp, path);
   } finally {
     rmSync(temp, { force: true });
@@ -59,10 +62,12 @@ export function createAgentConnect({
         return join(base, ".codex", "config.toml");
       case "cursor":
         return join(base, ".cursor", "mcp.json");
-      case "copilot":
+      case "vscode":
         return project
-          ? join(project, ".mcp.json")
-          : join(base, ".copilot", "mcp-config.json");
+          ? join(project, ".vscode", "mcp.json")
+          : join(userData, "Code", "User", "mcp.json");
+      case "copilot":
+        return join(homeDir, ".copilot", "mcp-config.json");
     }
   }
   function hasClaude() {
@@ -88,9 +93,8 @@ export function createAgentConnect({
       claude: existsSync(target("claude")) || hasClaude(),
       codex: existsSync(join(homeDir, ".codex")),
       cursor: existsSync(join(homeDir, ".cursor")),
-      copilot:
-        existsSync(join(homeDir, ".copilot")) ||
-        existsSync(join(userData, "Code")),
+      vscode: existsSync(join(userData, "Code")),
+      copilot: existsSync(join(homeDir, ".copilot")),
       desktop: existsSync(join(userData, "Claude")),
     };
     return (Object.keys(labels) as Agent[]).map((agent) => {
@@ -116,6 +120,10 @@ export function createAgentConnect({
     if (!parsed.success)
       throw new Error("Choose a supported agent and connection scope.");
     const { agent, scope, projectPath, preview } = parsed.data;
+    if (agent === "copilot" && scope === "project")
+      throw new Error(
+        "GitHub Copilot CLI supports user setup only. Use Connect under Detected agents.",
+      );
     if (
       scope === "project" &&
       (!projectPath ||
@@ -129,8 +137,14 @@ export function createAgentConnect({
     const changed = next !== (original ?? "");
     if (changed && !preview) {
       mkdirSync(dirname(path), { recursive: true });
-      if (original !== undefined) replace(path + ".bak", original);
-      replace(path, next);
+      const newMode = scope === "user" ? 0o600 : undefined;
+      if (original !== undefined)
+        replace(
+          path + ".bak",
+          original,
+          newMode ?? statSync(path).mode & 0o777,
+        );
+      replace(path, next, newMode);
     }
     return { preview: lines, path, changed };
   }

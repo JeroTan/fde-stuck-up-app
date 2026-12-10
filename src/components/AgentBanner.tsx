@@ -45,7 +45,7 @@ export default function AgentBanner() {
   }, []);
   return (
     <div className="sticky top-0 z-30 h-0">
-      <div role="status" className="sr-only">
+      <div aria-live="polite" aria-atomic="true" className="sr-only">
         {visible && "Your agent added a new upload."}
       </div>
       {visible && (

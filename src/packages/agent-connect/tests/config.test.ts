@@ -1,5 +1,7 @@
 import {
+  chmodSync,
   existsSync,
+  statSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -102,3 +104,90 @@ test("empty home offers manual setup and the desktop bridge stays copy-only", ()
     "supported agent",
   );
 });
+
+const httpEntry = { type: "http", url: "http://127.0.0.1:4321/mcp" };
+
+test("VS Code detection, user config and copy setup use its own server registry", () => {
+  const data =
+    process.platform === "darwin"
+      ? join(homeDir, "Library", "Application Support")
+      : homeDir;
+  const codeDir = join(data, "Code");
+  mkdirSync(codeDir, { recursive: true });
+  const list = agents.list();
+  const vscode = list.find((a) => a.agent === "vscode")!;
+  const setup = { servers: { "stuck-candidates": httpEntry } };
+  expect(vscode).toMatchObject({
+    label: "VS Code",
+    detected: true,
+    connected: false,
+  });
+  expect(JSON.parse(vscode.snippet)).toEqual(setup);
+  expect(list.find((a) => a.agent === "copilot")?.detected).toBe(false);
+  const { path } = agents.connect({ agent: "vscode", scope: "user" });
+  expect(path).toBe(join(codeDir, "User", "mcp.json"));
+  expect(JSON.parse(readFileSync(path, "utf8"))).toEqual(setup);
+  expect(agents.list().find((a) => a.agent === "vscode")?.connected).toBe(true);
+  if (process.platform !== "win32")
+    expect(statSync(path).mode & 0o777).toBe(0o600);
+});
+
+test("VS Code project setup keeps other servers, settings and existing file permissions", () => {
+  const project = { agent: "vscode", scope: "project", projectPath: homeDir };
+  const path = join(homeDir, ".vscode", "mcp.json");
+  mkdirSync(join(homeDir, ".vscode"));
+  const original = { inputs: [], servers: { keep: { command: "keep" } } };
+  const text = JSON.stringify(original);
+  writeFileSync(path, text);
+  chmodSync(path, 0o640);
+  const before = statSync(path).mode;
+  expect(agents.connect({ ...project, preview: true }).path).toBe(path);
+  expect(existsSync(path + ".bak")).toBe(false);
+  agents.connect(project);
+  expect(statSync(path).mode).toBe(before);
+  expect(readFileSync(path + ".bak", "utf8")).toBe(text);
+  expect(JSON.parse(readFileSync(path, "utf8"))).toEqual({
+    ...original,
+    servers: { ...original.servers, "stuck-candidates": httpEntry },
+  });
+  agents.connect(project, true);
+  expect(JSON.parse(readFileSync(path, "utf8"))).toEqual(original);
+  expect(statSync(path).mode).toBe(before);
+});
+
+test("GitHub Copilot CLI is detected independently and refuses project setup", () => {
+  mkdirSync(join(homeDir, ".copilot"));
+  const list = agents.list();
+  expect(list.find((a) => a.agent === "copilot")).toMatchObject({
+    label: "GitHub Copilot CLI",
+    detected: true,
+  });
+  expect(list.find((a) => a.agent === "vscode")?.detected).toBe(false);
+  expect(() =>
+    agents.connect({
+      agent: "copilot",
+      scope: "project",
+      projectPath: homeDir,
+    }),
+  ).toThrow("supports user setup only");
+  expect(existsSync(join(homeDir, ".mcp.json"))).toBe(false);
+  const { path } = agents.connect({ agent: "copilot", scope: "user" });
+  expect(path).toBe(join(homeDir, ".copilot", "mcp-config.json"));
+  expect(JSON.parse(readFileSync(path, "utf8"))).toEqual({
+    mcpServers: { "stuck-candidates": httpEntry },
+  });
+});
+
+test.skipIf(process.platform === "win32")(
+  "new project config uses the normal file mode",
+  () => {
+    const reference = join(homeDir, "reference");
+    writeFileSync(reference, "");
+    const { path } = agents.connect({
+      agent: "vscode",
+      scope: "project",
+      projectPath: homeDir,
+    });
+    expect(statSync(path).mode).toBe(statSync(reference).mode);
+  },
+);

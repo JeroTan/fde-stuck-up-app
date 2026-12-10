@@ -7,7 +7,8 @@ export const labels = {
   claude: "Claude Code",
   codex: "Codex",
   cursor: "Cursor",
-  copilot: "VS Code/Copilot",
+  vscode: "VS Code",
+  copilot: "GitHub Copilot CLI",
   desktop: "Claude Desktop",
 };
 export type Agent = keyof typeof labels;
@@ -17,10 +18,13 @@ function entry(agent: Agent) {
     ? { url }
     : { type: "http", url };
 }
+function serverKey(agent: Agent) {
+  return agent === "vscode" ? "servers" : "mcpServers";
+}
 export function snippet(agent: Agent) {
   return agent === "codex"
     ? `[mcp_servers.${name}]\nurl = "${url}"`
-    : JSON.stringify({ mcpServers: { [name]: entry(agent) } }, null, 2);
+    : JSON.stringify({ [serverKey(agent)]: { [name]: entry(agent) } }, null, 2);
 }
 function object(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -106,16 +110,17 @@ export function editConfig(
       "The existing config contains invalid JSON. Correct it and try again.",
     );
   }
-  if (!object(config) || ("mcpServers" in config && !object(config.mcpServers)))
+  const key = serverKey(agent);
+  if (!object(config) || (key in config && !object(config[key])))
     throw new Error(
-      "The existing config must contain a JSON object with an mcpServers object.",
+      `The existing config must contain a JSON object with a "${key}" object.`,
     );
-  const servers = (config.mcpServers ?? {}) as Record<string, unknown>;
+  const servers = (config[key] ?? {}) as Record<string, unknown>;
   const connected = isDeepStrictEqual(servers[name], entry(agent));
   if (remove ? !Object.hasOwn(servers, name) : connected)
     return { next: source ?? "", connected, preview: "" };
-  const hadServers = Object.hasOwn(config, "mcpServers");
-  config.mcpServers = servers;
+  const hadServers = Object.hasOwn(config, key);
+  config[key] = servers;
   if (remove) delete servers[name];
   else servers[name] = entry(agent);
   const next = JSON.stringify(config, null, 2) + "\n";
