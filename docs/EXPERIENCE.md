@@ -115,7 +115,8 @@ Cards are sorted by stuck count, most first.
 - **Card:**
   - **{Manager name}**
   - 12 stuck of 19 active
-  - Initials ring with the stuck count in the center, labeled "stuck"
+  - Overlapping initials, with need-action applications first, then the most overdue, then those on track
+  - `Most overdue: Pia Patel, 14 days`, or `Everyone is on track` when none are stuck. Append ` · 2 need action` when two applications are flagged.
 - **Accessible name** of the card button: "Dana Wu, 12 stuck of 19 active. Open list."
 - **Side panel:**
   - **Title:** {Manager name}
