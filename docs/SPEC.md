@@ -50,6 +50,11 @@ L1: Smart Upload dialog (opens at the very start of the app)
           L5: All-or-nothing install: downloads to a temporary folder, verifies every file, then moves it into the data folder in one step. A failed or stopped download leaves nothing behind and the notification offers Retry.
 Node 2: Uploads the export
 > She drops the file in.
+L1: Processing dialog → closes into a processing notification (bottom right) that follows her across pages
+  L2: Shows the step the server is on: reading → matching columns → reading status words (Smart Upload when it runs) → saving
+    L3: "Keep working" or ✕ closes the dialog; the notification reopens it. Done → "Upload organized" notification (Node 4). Needs an answer → "Answer now" opens the question. Problem → plain error + "Try again".
+      L4: Finishing within about 1 second skips the dialog so it never flashes.
+        L5: The upload runs as a server-side job with an id; the app shell polls its stage, so the notification survives page changes. One job at a time.
 L1: Upload processing
   L2: Read file → match columns → parse rows → match status words
     L3: Columns are matched in four ways, each only for what the earlier ways left unsure:
@@ -297,6 +302,9 @@ L1: MCP tools (Flow 1 through Flow 4 logic, no UI)
 97. As the office manager, I want to turn Smart Upload off or uninstall it in Settings, so that I can free the space.
 98. As the office manager, I want Smart Upload to run on my computer with no network after the download, so that candidate data never leaves the machine.
 99. As a connected agent (MCP), I want an alias-style export to upload as "saved", so that automated runs don't stall on questions.
+100. As the office manager, I want to see which step my upload is on, so that I know it's working.
+101. As the office manager, I want to close the processing dialog and keep working, with a notification that follows me until it's done, so that a big file doesn't hold me on one page.
+102. As the office manager, I want the notification to tell me when the upload needs an answer and take me to it, so that it never stalls silently.
 
 ## Implementation Decisions
 
@@ -337,6 +345,7 @@ composeEmails(uploadId, request: { kind: "manager_summary"; manager?: string } |
   → Array<{ manager?: string; applicationId?: string; subject: string; body: string; eml: string }>
 getSettings() → Settings      saveSettings(patch) → Settings      resetSettings(section) → Settings
 lastChangedAt() → string
+startUpload(input, answers?) → { jobId }          uploadJob(jobId) → { stage: "reading" | "matching" | "statuses" | "smart" | "saving" | "done" | "needs_input" | "failed"; fileName; result?: collectUpload's result; message? }
 getMatchReport(uploadId) → MatchReport          // what was matched, for the details dialog
 smartUploadStatus() → { state: "not_installed" | "downloading" | "installed"; on: boolean; progress?: number; sizeBytes?: number; offerHidden: boolean }
 installSmartUpload() · cancelSmartUpload() · uninstallSmartUpload() · setSmartUpload({ on?, offerHidden? })
