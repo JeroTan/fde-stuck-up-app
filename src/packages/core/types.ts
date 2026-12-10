@@ -1,0 +1,171 @@
+// Shared domain contract. Names follow GLOSSARY.md; behavior is in docs/SPEC.md.
+// Browser code may import these types (type-only); runtime code lives behind
+// the services entry point.
+
+export const NO_HIRING_MANAGER = "No hiring manager";
+
+export type Flag = "Missing date" | "Unreadable date" | "Date in the future";
+
+export type StuckReason = "Not called" | "Not booked" | "Offer not answered" | "Idle";
+
+/** How slash dates in one Upload are read: day first or month first. */
+export type DateFormat = "DMY" | "MDY";
+
+export type Field =
+  | "candidateName"
+  | "email"
+  | "jobTitle"
+  | "hiringManager"
+  | "status"
+  | "statusDate"
+  | "assessmentScore";
+
+export const REQUIRED_FIELDS: Field[] = ["candidateName", "jobTitle", "status"];
+
+/** Field → the export header that holds it. */
+export type ColumnMapping = Partial<Record<Field, string>>;
+
+export interface StuckRule {
+  /** Matched against the export's status, ignoring case and surrounding spaces. */
+  status: string;
+  thresholdDays: number;
+  reason: StuckReason;
+  nextAction: string;
+}
+
+export interface DefaultRule {
+  thresholdDays: number;
+  reason: "Idle";
+  nextAction: string;
+}
+
+export interface ManagerJobs {
+  manager: string;
+  jobs: string[];
+}
+
+export type TemplateKey =
+  | "manager_summary"
+  | "candidate_not_called"
+  | "candidate_not_booked"
+  | "candidate_offer_not_answered"
+  | "candidate_idle";
+
+export interface EmailTemplate {
+  subject: string;
+  body: string;
+}
+
+export interface Settings {
+  columnMapping: ColumnMapping;
+  managers: ManagerJobs[];
+  stuckRules: StuckRule[];
+  defaultRule: DefaultRule;
+  /** Final statuses, never stuck. */
+  neverStuck: string[];
+  templates: Record<TemplateKey, EmailTemplate>;
+}
+
+export type SettingsSection = "columnMapping" | "managers" | "stuckRules" | "templates";
+
+export interface UploadSummary {
+  id: string;
+  fileName: string;
+  /** ISO timestamp. */
+  uploadedAt: string;
+  /** ISO date (YYYY-MM-DD). */
+  asOfDate: string;
+  dateFormat: DateFormat | null;
+  rowsRead: number;
+  duplicatesDropped: number;
+  applications: number;
+  /** Applications not in a final status. */
+  active: number;
+  /** Calculated with the current settings. */
+  stuck: number;
+  actionNeeded: number;
+}
+
+export type Question =
+  | { kind: "date_format"; example: string }
+  | { kind: "column_mapping"; missing: Field[]; headers: string[] };
+
+export interface CollectAnswers {
+  dateFormat?: DateFormat;
+  columnMapping?: ColumnMapping;
+  /** ISO date; defaults to the day of the Upload. */
+  asOfDate?: string;
+}
+
+export type CollectResult =
+  | { status: "saved"; upload: UploadSummary }
+  | { status: "needs_input"; questions: Question[] };
+
+export interface StuckResult {
+  applicationId: string;
+  candidateName: string;
+  email: string;
+  jobTitle: string;
+  status: string;
+  /** Resolved Hiring Manager, or NO_HIRING_MANAGER. */
+  manager: string;
+  /** Null when flagged. */
+  daysStuck: number | null;
+  threshold: number;
+  /** Days stuck minus threshold. Negative while on track; null when flagged. */
+  daysOverdue: number | null;
+  /** Null while on track or flagged. */
+  reason: StuckReason | null;
+  nextAction: string | null;
+  flags: Flag[];
+  rawStatusDate: string;
+  /** ISO date or null. */
+  statusDate: string | null;
+  assessmentScore: number | null;
+  /** For example "Also re-applied on 28 Nov 2026". */
+  note: string | null;
+  /**
+   * Position on the severity gradient, 0 to 3:
+   * 0 green (0 days) → 1 amber (80% of threshold) → 2 orange (at threshold) → 3 deep red (14+ days overdue).
+   * Null when flagged.
+   */
+  severity: number | null;
+}
+
+export interface ManagerGroup {
+  manager: string;
+  isNoHiringManager: boolean;
+  /** Most overdue first, then candidate name A–Z. */
+  stuck: StuckResult[];
+  actionNeeded: StuckResult[];
+  /** Only filled when requested. Least time left first. */
+  onTrack: StuckResult[];
+  /** Applications not in a final status. */
+  activeCount: number;
+}
+
+export interface ResultsFilter {
+  manager?: string;
+  flag?: Flag;
+  includeOnTrack?: boolean;
+}
+
+export interface ResultsView {
+  upload: UploadSummary;
+  /** Manager A–Z, NO_HIRING_MANAGER last. Groups with nothing stuck and nothing flagged are left out. */
+  groups: ManagerGroup[];
+}
+
+export type EmailRequest =
+  | { kind: "manager_summary"; manager?: string }
+  | { kind: "candidate"; applicationId: string };
+
+export interface EmailDraft {
+  kind: "manager_summary" | "candidate";
+  manager?: string;
+  applicationId?: string;
+  subject: string;
+  body: string;
+  /** RFC 5322 text with Subject and body, no recipient. */
+  eml: string;
+}
