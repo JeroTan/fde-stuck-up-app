@@ -1,0 +1,9 @@
+---
+import AppShell from "@/layouts/AppShell.astro";
+import ResultsPage from "@/features/results/components/ResultsPage";
+---
+
+<AppShell title="Results">
+  <h1 class="mb-6 text-[1.25rem] leading-7 font-semibold min-[900px]:text-page">Stuck candidates</h1>
+  <ResultsPage client:load />
+</AppShell>

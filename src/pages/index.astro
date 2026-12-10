@@ -1,7 +1,9 @@
 ---
 import AppShell from "@/layouts/AppShell.astro";
+import UploadPage from "@/features/upload/components/UploadPage";
 ---
 
 <AppShell title="Upload">
-  <h1 class="text-[1.25rem] leading-7 font-semibold min-[900px]:text-page">Upload</h1>
+  <h1 class="mb-6 text-[1.25rem] leading-7 font-semibold min-[900px]:text-page">Upload</h1>
+  <UploadPage client:load />
 </AppShell>
