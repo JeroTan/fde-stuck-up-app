@@ -68,6 +68,20 @@ The layout and every word on every screen. Visual tokens are in DESIGN.md, and b
   - **Helper text:** Days stuck are counted up to this date.
 - **Primary button:** **See stuck candidates**
 
+**Processing dialog** (opens as soon as a file is chosen or dropped)
+- **Title:** Processing {file name}
+- **Steps** (one line, the current step only, with a progress bar that moves step by step): Reading your file… · Matching columns… · Reading status words… · Saving…
+  - While Smart Upload is working, the step reads: Smart Upload is reading unfamiliar columns…
+- **Buttons:** **Keep working** (closes the dialog; processing continues) · ✕ does the same
+- **Quick uploads:** if processing finishes within about 1 second, the dialog closes straight into the result. It never flashes.
+
+**Processing notification** (bottom right, after the dialog is closed)
+- **Text:** Processing {file name} · {current step}
+- Stays on every page until processing ends. Clicking it reopens the dialog.
+- **Done:** becomes the "Upload organized" notification below.
+- **Needs an answer:** We need one answer to finish {file name}. **Answer now** → opens the question (Column mapping or date format).
+- **Problem:** We couldn't finish {file name}. {the same plain error the upload page shows} **Try again**
+
 **"Upload organized" notification** (bottom right, after every upload that needed matching)
 - **Text:** **Upload organized** · We matched {N} columns and {M} status words. **See what changed**
 - When everything matched exactly: **Upload organized** · Every column matched your saved names.
