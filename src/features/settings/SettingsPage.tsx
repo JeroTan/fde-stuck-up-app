@@ -10,7 +10,7 @@ import { Managers } from "./Managers";
 import { Rules } from "./Rules";
 
 const tabs = ["Managers and jobs", "Stuck rules", "Column mapping"];
-export default function SettingsPage({ defaultHeaders }: { defaultHeaders: string[] }) {
+export default function SettingsPage({ defaultHeaders, tab }: { defaultHeaders: string[]; tab: string | null }) {
   const { data, problem, reload, setData } = useSettingsData(true);
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
@@ -49,7 +49,7 @@ export default function SettingsPage({ defaultHeaders }: { defaultHeaders: strin
   }
   const save = async (patch: Partial<Settings>) => Boolean(await persist(() => api.saveSettings(patch)));
   return (
-    <Tabs defaultValue={tabs[0]} onValueChange={() => setStatus("")}>
+    <Tabs defaultValue={tab === "columns" ? tabs[2] : tab === "rules" ? tabs[1] : tabs[0]} onValueChange={() => setStatus("")}>
       <TabList name="Settings" labels={tabs} />
       <p role="status" className="mt-3 text-ink-muted">
         {status}

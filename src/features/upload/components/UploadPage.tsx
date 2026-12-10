@@ -1,3 +1,6 @@
+import { toast } from "sonner";
+import { Toaster } from "@/components/ui/sonner";
+import { MatchReportDialog } from "./MatchReportDialog";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { useCallback, useEffect, useId, useRef, useState, type DragEvent } from "react";
@@ -31,6 +34,7 @@ function isAccepted(file: File) {
 
 export default function UploadPage() {
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
+  const [reportUpload, setReportUpload] = useState<UploadSummary | null>(null);
   const [history, setHistory] = useState<UploadSummary[] | null>(null);
   const [historyProblem, setHistoryProblem] = useState<string | null>(null);
 
@@ -57,13 +61,18 @@ export default function UploadPage() {
       try {
         const result = await api.collectUpload(file, answers);
         if (result.status === "needs_input") {
-          const mapping = result.questions.some((question) => question.kind === "column_mapping")
-            ? (await api.getSettings()).columnMapping
-            : undefined;
-          setPhase({ kind: "question", file, questions: result.questions, answers: { columnMapping: mapping, ...answers } });
+          setPhase({ kind: "question", file, questions: result.questions, answers: answers ?? {} });
         } else {
           setPhase({ kind: "saved", upload: result.upload });
           void loadHistory();
+          const report = await api.getMatchReport(result.upload.id).catch(() => null);
+          const matched = report?.statuses.filter(s => s.method !== "default").length ?? 0;
+          toast("Upload organized", {
+            description: !report ? undefined : report.columns.length || report.statuses.length || report.otherColumns.length
+              ? `We matched ${plural(report.columns.length, "column", "columns")} and ${plural(matched, "status word", "status words")}.`
+              : "Every column matched your saved names.",
+            action: {label: "See what changed", onClick: () => setReportUpload(result.upload)},
+          });
         }
       } catch (e) {
         setPhase({
@@ -100,7 +109,9 @@ export default function UploadPage() {
           {phase.kind === "problem" ? <p className="font-medium text-ink">{phase.message}</p> : null}
         </div>
       </section>
-      <UploadHistory history={history} problem={historyProblem} onRetry={loadHistory} onRemoved={loadHistory} />
+      <Toaster />
+      {reportUpload && <MatchReportDialog key={reportUpload.id} upload={reportUpload} close={() => setReportUpload(null)} />}
+      <UploadHistory onReport={setReportUpload} history={history} problem={historyProblem} onRetry={loadHistory} onRemoved={loadHistory} />
     </div>
   );
 }
@@ -160,7 +171,7 @@ function QuestionStep({
   const mapping = phase.questions.find((q) => q.kind === "column_mapping");
   const date = phase.questions.find((q) => q.kind === "date_format");
   if (mapping && mapping.kind === "column_mapping") {
-    return <ColumnMappingForm initial={phase.answers.columnMapping} headers={mapping.headers} missing={mapping.missing} onSave={(m) => onAnswer({ ...phase.answers, columnMapping: m })} onCancel={onCancel} />;
+    return <ColumnMappingForm initial={phase.answers.columnMapping} headers={mapping.headers} missing={mapping.unsure} onSave={(m) => onAnswer({ ...phase.answers, columnMapping: { ...phase.answers.columnMapping, ...m } })} onCancel={onCancel} />;
   }
   if (date && date.kind === "date_format") {
     return <DateFormatQuestion example={date.example} onPick={(f) => onAnswer({ ...phase.answers, dateFormat: f })} onCancel={onCancel} />;
@@ -236,11 +247,13 @@ function UploadHistory({
   problem,
   onRetry,
   onRemoved,
+  onReport,
 }: {
   history: UploadSummary[] | null;
   problem: string | null;
   onRetry: () => void;
   onRemoved: () => void;
+  onReport: (u: UploadSummary) => void;
 }) {
   const [confirm, setConfirm] = useState<UploadSummary | null>(null);
   const [removeProblem, setRemoveProblem] = useState<string | null>(null);
@@ -268,7 +281,8 @@ function UploadHistory({
               <span className="text-label text-ink-muted tabular">
                 uploaded {formatDate(u.uploadedAt)} · as of {formatDate(u.asOfDate)} · {u.stuck} stuck
               </span>
-              <span className="flex gap-1">
+              <span className="flex flex-wrap gap-1">
+                <Button id={`report-${u.id}`} variant="quiet" onClick={() => onReport(u)}>How this file was read</Button>
                 <a href={`/results?upload=${encodeURIComponent(u.id)}`} className={buttonVariants({ variant: "quiet" })} aria-label={`Open ${u.fileName}`}>
                   Open
                 </a>

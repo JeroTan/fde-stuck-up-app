@@ -166,7 +166,7 @@ test("unreadable and future status dates need action and stay unranked", async (
 });
 test("a renamed required header asks for a column mapping and remembers the answer", async () => {
   const input = {
-    csvText: "Applicant,Job Title,Status\nPia,Plumber,Offer Sent",
+    csvText: "Roster ID,Job Title,Status\nPia,Plumber,Offer Sent",
   };
   expect(await services.collectUpload(input)).toEqual({
     status: "needs_input",
@@ -174,11 +174,12 @@ test("a renamed required header asks for a column mapping and remembers the answ
       {
         kind: "column_mapping",
         missing: ["candidateName"],
-        headers: ["Applicant", "Job Title", "Status"],
+        unsure: ["candidateName"],
+        headers: ["Roster ID", "Job Title", "Status"],
       },
     ],
   });
-  await collect(input, { columnMapping: { candidateName: "Applicant" } });
+  await collect(input, { columnMapping: { candidateName: "Roster ID" } });
   expect((await collect(input)).applications).toBe(1);
 });
 test("assigning Electrician to Dana Wu moves five stuck applications in the existing upload", async () => {
@@ -540,4 +541,269 @@ test("composing a preview renders its override without changing saved templates"
     });
     expect(services.composeEmails(upload.id, request)).toEqual(saved);
   }
+});
+
+test("aliases, fuzzy spelling and cells resolve an upload and become saved headers", async () => {
+  const input = {
+    csvText: "Full_names,Positio,Stage,Column 7\nPia,Plumber,Offer Sent,pia@example.com",
+  };
+  await collect(input);
+  expect(services.getSettings().columnMapping).toMatchObject({
+    candidateName: "Full_names",
+    jobTitle: "Positio",
+    status: "Stage",
+    email: "Column 7",
+  });
+  expect(services.getStuckResults("latest").groups[0].actionNeeded[0].email).toBe(
+    "pia@example.com",
+  );
+});
+
+test("Status aliases use live Stuck rules and preserve the Status as written", async () => {
+  await collect(
+    dates(
+      "Ana,Plumber,Offer Extended,2026-11-24",
+      "Pia,Plumber,Withdrawn,2026-10-31",
+      "Ren,Plumber,Screening,2026-11-01",
+    ),
+  );
+  const rows = () => services.getStuckResults("latest", { includeOnTrack: true }).groups[0];
+  expect(rows().stuck.map((r) => r.candidateName)).toEqual(["Ren", "Ana"]);
+  expect(rows().stuck[1]).toMatchObject({
+    status: "Offer Extended",
+    statusRead: "Offer Sent",
+    daysOverdue: 1,
+  });
+  expect(rows().stuck[0].nextAction).toBe("Update the candidate's status");
+  const { stuckRules } = services.getSettings();
+  expect(stuckRules.find((r) => r.status === "Offer Sent")?.alsoCalled).toContain("Offer Extended");
+  services.saveSettings({
+    stuckRules: stuckRules
+      .filter((r) => r.status !== "Offer Sent")
+      .map((r) => (r.status === "Interview Scheduled" ? { ...r, alsoCalled: ["Screening"] } : r)),
+  });
+  expect(rows().stuck[0]).toMatchObject({
+    statusRead: "Interview Scheduled",
+    nextAction: "Record the interview outcome",
+  });
+  expect(rows().onTrack[0].statusRead).toBeUndefined();
+});
+
+test("an Alias can belong to only one rule", () => {
+  const rules = services.getSettings().stuckRules.map((r) => ({ ...r, alsoCalled: ["Screening"] }));
+  expect(() => services.saveSettings({ stuckRules: rules })).toThrow(
+    '"Screening" is already used by Assessment Completed. Use each word once.',
+  );
+});
+
+test("Extra details survive reopening and reach only the Manager summary", async () => {
+  const upload = await collect({
+    csvText: "Name,Job,Stage,Date,Notes,Source\nRen,Plumber,Offer,2026-11-01,Called twice,LinkedIn",
+  });
+  services.close();
+  services = createServices({ dataDir });
+  const row = services.getStuckResults(upload.id).groups[0].stuck[0];
+  expect(row.extra).toEqual({ Notes: "Called twice", Source: "LinkedIn" });
+  expect(services.composeEmails(upload.id, { kind: "manager_summary" })[0].body).toContain(
+    "\n  Notes: Called twice · Source: LinkedIn",
+  );
+  const candidate = services.composeEmails(upload.id, {
+    kind: "candidate",
+    applicationId: row.applicationId,
+  })[0];
+  expect(candidate.eml).not.toMatch(/Called twice|LinkedIn/);
+});
+
+test("history keeps how each upload was read, even after another upload", async () => {
+  const input = {
+    csvText:
+      "Applicant,Positio,Stage,Contact info,Notes\nAna,Plumber,Offer Extended,ana@example.com,Internal",
+  };
+  const first = await collect(input);
+  const second = await collect(input);
+  expect(services.getMatchReport(first.id)).toMatchObject({
+    columns: expect.arrayContaining([
+      { field: "candidateName", header: "Applicant", method: "alias" },
+      { field: "jobTitle", header: "Positio", method: "fuzzy" },
+      { field: "email", header: "Contact info", method: "cells" },
+    ]),
+    statuses: [{ word: "Offer Extended", target: "Offer Sent", method: "alias" }],
+    otherColumns: ["Notes"],
+  });
+  expect(services.getMatchReport(second.id)?.columns).toEqual([]);
+});
+
+test.each([
+  ["Role,Stage\nPlumber,Applied"],
+  ["Name,Applicant,Role,Stage\nAna,Ren,Plumber,Applied"],
+])("asks only for the missing or tied Candidate name", async (csvText) => {
+  expect(await services.collectUpload({ csvText })).toMatchObject({
+    status: "needs_input",
+    questions: [{ kind: "column_mapping", unsure: ["candidateName"] }],
+  });
+});
+
+test("a saved custom mapping takes precedence over another field's built-in Alias", async () => {
+  services.saveSettings({ columnMapping: { candidateName: "Manager" } });
+  await collect({ csvText: "Manager,Role,Stage\nAna,Plumber,Applied" });
+  expect(services.getStuckResults("latest").groups[0].actionNeeded[0]).toMatchObject({
+    candidateName: "Ana",
+    manager: "No hiring manager",
+  });
+});
+
+test("the classifier sees only unsettled columns and Status words and requires 0.7 confidence", async () => {
+  services.close();
+  let confidence = 0.69;
+  services = createServices({
+    dataDir,
+    classifier: {
+      async classifyColumns(columns) {
+        expect(columns.map((c) => c.header)).toEqual(["Roster ID"]);
+        return [{ field: "candidateName", confidence }];
+      },
+      async classifyStatuses(words) {
+        expect(words).toEqual(["Phone Screen", "Sourced", "On Hold", "Paused"]);
+        return [
+          { status: "Interview Scheduled", confidence },
+          { status: "final", confidence: 1 },
+          { status: "Rejected", confidence: 1 },
+          { status: "Offer Sent", confidence: 0.69 },
+        ];
+      },
+    },
+  });
+  const input = {
+    csvText:
+      "Roster ID,Role,Stage,Updated\nPia,Plumber,Phone Screen,2026-11-01\nAna,Plumber,Sourced,2026-11-01\nRen,Plumber,On Hold,2026-11-01\nSam,Plumber,Paused,2026-11-01\nDee,Plumber,Offer,2026-11-01",
+  };
+  expect(await services.collectUpload(input)).toMatchObject({
+    status: "needs_input",
+    questions: [{ unsure: ["candidateName"] }],
+  });
+  confidence = 0.7;
+  const upload = await collect(input, { asOfDate: "2026-11-30" });
+  expect(upload.active).toBe(5);
+  const rows = services.getStuckResults(upload.id).groups[0].stuck;
+  expect(rows.find((r) => r.status === "Phone Screen")?.statusRead).toBe("Interview Scheduled");
+  for (const status of ["Sourced", "On Hold", "Paused"])
+    expect(rows.find((r) => r.status === status)?.nextAction).toBe("Update the candidate's status");
+  expect(services.getMatchReport(upload.id)).toMatchObject({
+    columns: expect.arrayContaining([
+      { header: "Roster ID", field: "candidateName", method: "smart" },
+    ]),
+    statuses: expect.arrayContaining([
+      { word: "Phone Screen", target: "Interview Scheduled", method: "smart" },
+    ]),
+  });
+});
+
+test("cells distinguish repeated managers and unique candidates while clear headers keep their meaning", async () => {
+  const input = {
+    csvText: [
+      "Roster,Owner id,Role,Column 4,,Points given,Email",
+      "Ana Yu,Sam Lee,Plumber,Applied,2026-11-01,89,Kai Kim",
+      "Bea Ho,Sam Lee,Plumber,Applied,2026-11-02,90,Leo Ray",
+      "Ren Wu,Sam Lee,Plumber,Offer Sent,2026-11-03,87,Pia Dao",
+    ].join("\n"),
+  };
+  const upload = await collect(input);
+  const [group] = services.getStuckResults(upload.id).groups;
+  expect(group.manager).toBe("Sam Lee");
+  expect(group.stuck.find((r) => r.candidateName === "Ana Yu")).toMatchObject({
+    email: "Kai Kim",
+    status: "Applied",
+    assessmentScore: 89,
+    statusDate: "2026-11-01",
+  });
+});
+
+test("an explicit column answer can reclaim a header used in a saved mapping", async () => {
+  services.saveSettings({
+    columnMapping: { email: "Roster ID", status: "Stage", jobTitle: "Role" },
+  });
+  const input = { csvText: "Roster ID,Role,Stage\nPia,Plumber,Applied" };
+  const upload = await collect(input, { columnMapping: { candidateName: "Roster ID" } });
+  expect(services.getStuckResults(upload.id).groups[0].actionNeeded[0]).toMatchObject({
+    candidateName: "Pia",
+    email: "",
+  });
+  expect((await collect(input)).applications).toBe(1);
+});
+
+test("the classifier can settle two tied headers without changing a clear header", async () => {
+  services.close();
+  services = createServices({
+    dataDir,
+    classifier: {
+      async classifyColumns(columns) {
+        expect(columns.map((c) => c.header)).toEqual(["Applicant", "Name"]);
+        return [
+          { field: "candidateName", confidence: 0.7 },
+          { field: "hiringManager", confidence: 0.9 },
+        ];
+      },
+      async classifyStatuses() {
+        return [];
+      },
+    },
+  });
+  await collect({ csvText: "Applicant,Name,Role,Stage\nPia,Ren,Plumber,Applied" });
+  expect(services.getStuckResults("latest").groups[0].actionNeeded[0]).toMatchObject({
+    candidateName: "Pia",
+    manager: "Ren",
+  });
+});
+
+test("a confident classifier answer breaks a tie when the other prediction is unsure", async () => {
+  services.close();
+  services = createServices({
+    dataDir,
+    classifier: {
+      async classifyColumns() {
+        return [
+          { field: "candidateName", confidence: 0.7 },
+          { field: "other", confidence: 0.2 },
+        ];
+      },
+      async classifyStatuses() {
+        return [];
+      },
+    },
+  });
+  await collect({ csvText: "Applicant,Name,Role,Stage\nPia,Ren,Plumber,Applied" });
+  expect(services.getStuckResults("latest").groups[0].actionNeeded[0].candidateName).toBe("Pia");
+});
+
+test("identically named columns can be disambiguated and remembered", async () => {
+  const input = { csvText: "Applicant,Applicant,Role,Stage\nPia,Ren,Plumber,Applied" };
+  const result = await services.collectUpload(input);
+  expect(result).toMatchObject({
+    status: "needs_input",
+    questions: [{ unsure: ["candidateName"] }],
+  });
+  if (result.status !== "needs_input" || result.questions[0].kind !== "column_mapping")
+    throw new Error("Expected mapping choices");
+  const second = result.questions[0].headers[1];
+  await collect(input, { columnMapping: { candidateName: second } });
+  await collect(input);
+  expect(services.getStuckResults("latest").groups[0].actionNeeded[0].candidateName).toBe("Ren");
+});
+
+test("a duplicate Alias names the existing owner even when the edited rule comes first", async () => {
+  await collect(dates("Ren,Plumber,Offer,2026-11-01"));
+  const rules = services.getSettings().stuckRules;
+  expect(() =>
+    services.saveSettings({
+      stuckRules: rules.map((r, i) => (i === 0 ? { ...r, alsoCalled: ["Offer"] } : r)),
+    }),
+  ).toThrow('"Offer" is already used by Offer Sent. Use each word once.');
+});
+
+test("a blank CSV header row keeps its data and asks only for the unresolved Job title", async () => {
+  const input = {csvText: ",,\nRen Lee,Plumber,Applied\nPia Kim,Welder,Applied"};
+  const result = await services.collectUpload(input);
+  expect(result).toMatchObject({status: "needs_input", questions: [{unsure: ["jobTitle"]}]});
+  const upload = await collect(input, {columnMapping: {jobTitle: "Column 2"}});
+  expect(upload.rowsRead).toBe(2);
 });

@@ -25,7 +25,32 @@ export const REQUIRED_FIELDS: Field[] = ["candidateName", "jobTitle", "status"];
 /** Field → the export header that holds it. */
 export type ColumnMapping = Partial<Record<Field, string>>;
 
+export interface ColumnMatch {
+  field: Field;
+  header: string;
+  method: "saved" | "alias" | "fuzzy" | "cells" | "smart";
+}
+
+export interface Classifier {
+  classifyColumns(columns: {header: string; samples: string[]}[]): Promise<{field: Field | "other"; confidence: number}[]>;
+  classifyStatuses(words: string[]): Promise<{status: string; confidence: number}[]>;
+}
+
+export interface MatchReport {
+  columns: ColumnMatch[];
+  statuses: StatusMatch[];
+  otherColumns: string[];
+  otherColumnCount: number;
+}
+
+export interface StatusMatch {
+  word: string;
+  target: string;
+  method: "saved" | "alias" | "smart" | "default";
+}
+
 export interface StuckRule {
+  alsoCalled?: string[];
   /** Matched against the export's status, ignoring case and surrounding spaces. */
   status: string;
   thresholdDays: number;
@@ -69,6 +94,7 @@ export interface Settings {
   defaultRule: DefaultRule;
   /** Final statuses, never stuck. */
   neverStuck: string[];
+  neverStuckAlsoCalled?: string[];
   templates: Record<TemplateKey, EmailTemplate>;
 }
 
@@ -94,7 +120,7 @@ export interface UploadSummary {
 
 export type Question =
   | { kind: "date_format"; example: string }
-  | { kind: "column_mapping"; missing: Field[]; headers: string[] };
+  | { kind: "column_mapping"; missing: Field[]; unsure: Field[]; headers: string[] };
 
 export interface CollectAnswers {
   dateFormat?: DateFormat;
@@ -108,6 +134,8 @@ export type CollectResult =
   | { status: "needs_input"; questions: Question[] };
 
 export interface StuckResult {
+  extra: Record<string, string>;
+  statusRead?: string;
   applicationId: string;
   candidateName: string;
   email: string;
@@ -183,6 +211,7 @@ export type UploadRecord = Omit<
 >;
 
 export interface Application {
+  extra: Record<string, string>;
   applicationId: string;
   candidateId: string;
   candidateName: string;

@@ -15,6 +15,7 @@ import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { TabList } from "@/components/TabList";
 import { ManagerCards } from "./ManagerCards";
 
+import { ApplicationDetails } from "./ApplicationDetails";
 import { BubblesView } from "./BubblesView";
 
 type Load =
@@ -29,6 +30,7 @@ export default function ResultsPage() {
   const [selected, setSelected] = useState<string | null>(null);
   const [load, setLoad] = useState<Load>({ kind: "loading" });
   const [draft, setDraft] = useState<DraftTarget | null>(null);
+  const [details, setDetails] = useState<StuckResult | null>(null);
   const [announce, setAnnounce] = useState("");
 
   const [mode, setMode] = useState("Table");
@@ -101,6 +103,7 @@ export default function ResultsPage() {
   }, [load, mode]);
 
   const handlers: RowHandlers = {
+    openDetails: setDetails,
     draftCandidate: (r: StuckResult) =>
       selected &&
       setDraft({
@@ -215,6 +218,7 @@ export default function ResultsPage() {
           )}
         </TabsContent>
       </Tabs>
+      {details && <ApplicationDetails row={details} close={() => setDetails(null)} />}
       <EmailDraftDialog target={draft} onClose={() => setDraft(null)} />
     </div>
   );

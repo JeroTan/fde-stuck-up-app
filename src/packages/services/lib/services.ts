@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { basename, extname } from "node:path";
 import { randomUUID } from "node:crypto";
 import {
+  predictStatuses, rememberStatuses, statusReader,
   candidateDraft,
   evaluate,
   fold,
@@ -16,6 +17,7 @@ import {
   results,
 } from "../../core";
 import type {
+  Classifier,
   CollectAnswers,
   CollectResult,
   EmailRequest,
@@ -26,6 +28,7 @@ import type {
   UploadInput,
   UploadRecord,
 } from "../../core/types";
+import { mergeMapping } from "../../core/columnMapping";
 import { openDatabase } from "../../storage";
 
 function checkDate(value: string) {
@@ -47,7 +50,7 @@ function localDate(now: Date) {
   ].join("-");
 }
 export function createServices(
-  options: { dataDir?: string; now?: () => Date } = {},
+  options: { dataDir?: string; classifier?: Classifier; now?: () => Date } = {},
 ) {
   const db = openDatabase(options.dataDir);
   const clock = options.now ?? (() => new Date());
@@ -104,14 +107,19 @@ export function createServices(
     const now = clock();
     const asOfDate = answers.asOfDate ?? localDate(now);
     checkDate(asOfDate);
-    const prepared = prepareUpload(
+    const settings = db.getSettings();
+    const prepared = await prepareUpload(
       table,
-      db.getSettings().columnMapping,
+      settings.columnMapping,
       answers,
+      new Set(statusReader(settings).keys()),
+      options.classifier,
     );
     if (prepared.question)
       return { status: "needs_input", questions: [prepared.question] };
     const { dateFormat, rowsRead, duplicatesDropped, applications } = prepared;
+    const words = [...new Map(applications.filter(a => a.status).map(a => [fold(a.status), a.status])).values()];
+    const predictions = await predictStatuses(words, settings, options.classifier);
     const upload: UploadRecord = {
       id: randomUUID(),
       fileName,
@@ -122,12 +130,16 @@ export function createServices(
       duplicatesDropped,
     };
     return db.write(now, () => {
-      db.insert(upload, applications);
-      if (answers.columnMapping)
-        db.saveSettings({
-          ...db.getSettings(),
-          columnMapping: prepared.mapping,
-        });
+      const current = db.getSettings();
+      const statuses = rememberStatuses(words, current, predictions);
+      const matchReport = {
+        columns: prepared.match.matches.filter(m => m.method !== "saved"),
+        statuses,
+        otherColumns: prepared.match.other.map(c => c.header),
+        otherColumnCount: prepared.match.other.length,
+      };
+      db.insert(upload, applications, matchReport);
+      db.saveSettings({ ...current, columnMapping: mergeMapping(current.columnMapping, prepared.mapping) });
       return {
         status: "saved" as const,
         upload: getStuckResults(upload.id).upload,
@@ -136,8 +148,9 @@ export function createServices(
   }
   function saveSettings(patch: Partial<Settings>) {
     return db.write(clock(), () => {
-      const next = { ...db.getSettings(), ...patch };
-      validateSettings(next);
+      const previous = db.getSettings();
+      const next = { ...previous, ...patch };
+      validateSettings(next, previous);
       db.saveSettings(next);
       return next;
     });
@@ -146,6 +159,7 @@ export function createServices(
     saveSettings,
     collectUpload,
     getStuckResults,
+    getMatchReport: (id: string) => db.matchReport(record(id).id),
     getUploadJobs(id: string): UploadJob[] {
       const jobs = new Map<string, UploadJob>();
       for (const row of db.applications(record(id).id)) {
@@ -184,9 +198,7 @@ export function createServices(
             "This application is unavailable. Choose one from the upload.",
           );
         const row = evaluate(app, settings, upload.asOfDate);
-        const final = settings.neverStuck.some(
-          (s) => fold(s) === fold(app.status),
-        );
+        const final = statusReader(settings).get(fold(app.status))?.target === null;
         if (request.template) {
           // This settings snapshot belongs to this render; candidateDraft selects the reason's template.
           for (const key of Object.keys(settings.templates) as (keyof typeof settings.templates)[]) {
@@ -237,6 +249,7 @@ export function createServices(
           ? {
               stuckRules: defaults.stuckRules,
               neverStuck: defaults.neverStuck,
+              neverStuckAlsoCalled: [],
               defaultRule: defaults.defaultRule,
             }
           : { [section]: defaults[section] };

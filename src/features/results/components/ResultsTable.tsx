@@ -6,7 +6,10 @@ import { Button } from "@/components/ui/button";
 import { RowContextMenu, RowMenuButton, type MenuAction } from "@/components/RowMenu";
 import { FlagLabel, OverdueValue } from "@/components/Severity";
 
+import { extraDetails } from "@/packages/core/extra";
+
 export interface RowHandlers {
+  openDetails: (r: StuckResult) => void;
   draftCandidate: (r: StuckResult) => void;
   copyDetails: (r: StuckResult) => void;
   showInList: (r: StuckResult) => void;
@@ -95,11 +98,17 @@ function Row({ r, handlers }: { r: StuckResult; handlers: RowHandlers }) {
   return (
     <RowContextMenu actions={actions}>
       <TableRow
+        onClick={e => {
+          if (e.currentTarget.contains(e.target as Node) && !(e.target as Element).closest("button, [role=menuitem]")) {
+            e.currentTarget.querySelector("button")?.focus();
+            handlers.openDetails(r);
+          }
+        }}
         data-testid="result-row"
         className="border-b border-line hover:bg-surface/60 max-[899px]:relative max-[899px]:block max-[899px]:rounded-card max-[899px]:border max-[899px]:p-4 max-[899px]:pr-14"
       >
         <TableHead scope="row" className={`${cell} font-semibold min-[900px]:pl-4 min-[900px]:whitespace-nowrap max-[899px]:text-section`}>
-          {r.candidateName}
+          <button className="text-left hover:underline" aria-haspopup="dialog" onClick={() => handlers.openDetails(r)}>{r.candidateName}</button>
         </TableHead>
         <TableCell className={cell}>
           {flagged ? (
@@ -148,5 +157,6 @@ function Row({ r, handlers }: { r: StuckResult; handlers: RowHandlers }) {
 export function detailsText(r: StuckResult) {
   const since = r.statusDate ? ` since ${formatDate(r.statusDate)}` : "";
   const overdue = r.daysOverdue !== null && r.daysOverdue > 0 ? ` · ${plural(r.daysOverdue, "day", "days")} overdue` : "";
-  return [r.candidateName, r.email, r.jobTitle].filter(Boolean).join(" · ") + ` · ${r.status}${since}${overdue}`;
+  const extra = extraDetails(r.extra);
+  return [r.candidateName, r.email, r.jobTitle].filter(Boolean).join(" · ") + ` · ${r.status}${since}${overdue}` + (extra ? "\n" + extra : "");
 }

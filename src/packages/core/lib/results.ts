@@ -9,6 +9,7 @@ import {
   type StuckResult,
   type UploadRecord,
 } from "../types";
+import { statusReader } from "./status";
 import { fold } from "./upload";
 import { displayDate } from "./dates";
 
@@ -30,9 +31,11 @@ export function evaluate(
   settings: Settings,
   asOfDate: string,
   newest?: string,
+  reader = statusReader(settings),
 ): StuckResult {
+  const read = reader.get(fold(a.status));
   const rule =
-    settings.stuckRules.find((r) => fold(r.status) === fold(a.status)) ??
+    settings.stuckRules.find((r) => r.status === read?.target) ??
     settings.defaultRule;
   const owners = settings.managers.filter((m) =>
     m.jobs.some((j) => fold(j) === fold(a.jobTitle)),
@@ -75,6 +78,7 @@ export function evaluate(
     assessmentScore,
   } = a;
   return {
+    extra: a.extra,
     applicationId,
     candidateName,
     email,
@@ -83,6 +87,7 @@ export function evaluate(
     rawStatusDate,
     statusDate,
     assessmentScore,
+    ...(read?.target && read.target !== status ? {statusRead: read.target} : {}),
     manager,
     daysStuck,
     threshold,
@@ -110,10 +115,12 @@ export function results(
   };
   const newest = newestDates(applications);
   const managers = new Map<string, ManagerGroup>();
+  const reader = statusReader(settings);
   for (const a of applications) {
-    if (settings.neverStuck.some((s) => fold(s) === fold(a.status))) continue;
+    const read = reader.get(fold(a.status));
+    if (read?.target === null) continue;
     upload.active++;
-    const r = evaluate(a, settings, record.asOfDate, newest.get(jobKey(a)));
+    const r = evaluate(a, settings, record.asOfDate, newest.get(jobKey(a)), reader);
     if (r.reason) upload.stuck++;
     if (r.flags.length) upload.actionNeeded++;
     if (filter.manager && filter.manager !== r.manager) continue;

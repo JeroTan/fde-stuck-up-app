@@ -1,12 +1,12 @@
 import Papa from "papaparse";
 import {
-  REQUIRED_FIELDS,
+  type Classifier,
   type CollectAnswers,
   type ColumnMapping,
   type Field,
   type Question,
 } from "../types";
-import { defaults } from "./defaults";
+import { matchColumns, mergeMapping } from "../columnMapping";
 import { chooseFormat, readDate } from "./dates";
 
 export class InputProblem extends Error {
@@ -25,50 +25,75 @@ export function unreadableFile() {
 }
 export const fold = (value: string) => value.trim().toLowerCase();
 export function readCsv(text: string) {
-  const parsed = Papa.parse<string[]>(text, { skipEmptyLines: "greedy" });
+  const parsed = Papa.parse<string[]>(text, { skipEmptyLines: true });
   if (parsed.errors.some((e) => e.type === "Quotes")) throw unreadableFile();
-  return parsed.data;
+  const first = parsed.data.findIndex((row) => row.length > 1 || row[0]?.trim());
+  if (first === -1) return [];
+  return [
+    parsed.data[first],
+    ...parsed.data.slice(first + 1).filter((row) => row.some((cell) => cell.trim())),
+  ];
 }
 
-function headerIndex(headers: string[], target?: string) {
-  if (!target?.trim()) return -1;
-  const exact = headers.findIndex((h) => fold(h) === fold(target));
-  if (exact >= 0) return exact;
-  const compact = (s: string) => fold(s).replace(/[\s_-]+/g, "");
-  const matches = headers.flatMap((h, i) =>
-    compact(h) === compact(target) ? [i] : [],
-  );
-  return matches.length === 1 ? matches[0] : -1;
+function distinctHeaders(original: string[], width: number) {
+  const reserved = new Set(original);
+  const counts = new Map<string, number>();
+  for (const header of original) counts.set(header, (counts.get(header) ?? 0) + 1);
+  return Array.from({ length: width }, (_, index) => {
+    const name = original[index]?.trim() ? original[index] : "";
+    if (name && counts.get(name) === 1) return name;
+    const base = name || `Column ${index + 1}`;
+    let suffix = 1,
+      label = base;
+    while (reserved.has(label)) label = `${base} (${suffix++})`;
+    reserved.add(label);
+    return label;
+  });
 }
 
-export function prepareUpload(
+export async function prepareUpload(
   table: string[][],
   preset: ColumnMapping,
   answers: CollectAnswers,
+  known: Set<string>,
+  classifier?: Classifier,
 ) {
-  const [headers = [], ...rows] = table;
+  const [original = [], ...rows] = table;
+  const width = rows.reduce((max, row) => Math.max(max, row.length), original.length);
+  const headers = distinctHeaders(original, width);
   if (!rows.length)
     throw new InputProblem(
       "no_rows",
       "We couldn't find any rows in this file. Check that it's the applicant export and try again.",
     );
-  const mapping = { ...preset, ...answers.columnMapping };
-  const fields = Object.keys(defaults.columnMapping) as Field[];
-  const positions = new Map(
-    fields.map((field) => [field, headerIndex(headers, mapping[field])]),
-  );
-  const missing = REQUIRED_FIELDS.filter((f) => positions.get(f)! < 0);
-  if (missing.length)
+  const saved = mergeMapping(preset, answers.columnMapping ?? {});
+  const options = { saved, rows, known, original };
+  let match = matchColumns(headers, options);
+  if (classifier && match.other.length && !match.complete) {
+    const predictions = await classifier.classifyColumns(match.other);
+    const smart = new Map<string, Field | "other">();
+    match.other.forEach(({ header }, i) => {
+      const answer = predictions[i];
+      if (answer?.confidence >= 0.7 && (answer.field === "other" || !match.mapping[answer.field]))
+        smart.set(header, answer.field);
+    });
+    if (smart.size) match = matchColumns(headers, { ...options, smart, settled: match.matches });
+  }
+  const { mapping, unsure } = match;
+  if (unsure.length)
     return {
-      question: { kind: "column_mapping", headers, missing } satisfies Question,
+      question: { kind: "column_mapping", headers, missing: unsure, unsure } satisfies Question,
     };
+  const positions = new Map(
+    Object.entries(mapping).map(([field, header]) => [field, headers.indexOf(header)]),
+  );
   const raw = (row: string[], field: Field) => row[positions.get(field)!] ?? "";
   const dateFormat = chooseFormat(
     rows.map((r) => raw(r, "statusDate")),
     answers.dateFormat,
   );
-  if (dateFormat && typeof dateFormat === "object")
-    return { question: dateFormat };
+  if (dateFormat && typeof dateFormat === "object") return { question: dateFormat };
+  const other = match.other.map(({ header }) => [header, headers.indexOf(header)] as const);
   const seen = new Set<string>();
   const applications = rows.flatMap((row, index) => {
     const key = JSON.stringify(row.map((cell) => cell.trim()));
@@ -80,9 +105,8 @@ export function prepareUpload(
     const score = value("assessmentScore");
     return [
       {
-        candidateId: email
-          ? "email:" + fold(email)
-          : "name:" + fold(candidateName),
+        extra: Object.fromEntries(other.map(([header, i]) => [header, row[i] ?? ""])),
+        candidateId: email ? "email:" + fold(email) : "name:" + fold(candidateName),
         candidateName,
         email,
         rowNumber: index + 2,
@@ -97,6 +121,7 @@ export function prepareUpload(
   });
   return {
     applications,
+    match,
     mapping,
     dateFormat,
     rowsRead: rows.length,

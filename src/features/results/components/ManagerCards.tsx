@@ -47,7 +47,7 @@ function PanelRow({ row, handlers, max }: { row: StuckResult; handlers: RowHandl
   return (
     <RowContextMenu actions={actions}>
       <li className="flex items-center gap-2 border-b border-line py-2">
-        <div className="min-w-0 flex-1 break-words">
+        <button className="min-h-11 min-w-0 flex-1 text-left break-words" aria-haspopup="dialog" onClick={() => handlers.openDetails(row)}>
           {row.candidateName} · {row.jobTitle}
           {row.reason && " · " + plural(row.daysOverdue!, "day", "days") + " overdue"}
           {row.reason && (
@@ -58,11 +58,11 @@ function PanelRow({ row, handlers, max }: { row: StuckResult; handlers: RowHandl
             />
           )}
           {row.flags.map((flag) => (
-            <div key={flag}>
+            <span className="block" key={flag}>
               <FlagLabel flag={flag} raw={row.rawStatusDate} />
-            </div>
+            </span>
           ))}
-        </div>
+        </button>
         <RowMenuButton label={`More actions for ${row.candidateName}`} actions={actions} />
       </li>
     </RowContextMenu>

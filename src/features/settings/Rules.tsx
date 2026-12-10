@@ -12,9 +12,18 @@ import { plural } from "@/lib/format";
 const columns = ["Status", "Stuck after (days)", "Stuck reason", "Next action", "Remove"];
 const reasons = ["Not called", "Not booked", "Offer not answered", "Idle"];
 const fold = (s: string) => s.trim().toLowerCase();
-type EditableRule = StuckRule & { id: number };
-const editable = (settings: Settings) => settings.stuckRules.map((r, id) => ({ ...r, id }));
+type EditableRule = StuckRule & { id: number; aliases: string };
+const editable = (settings: Settings) => settings.stuckRules.map((r, id) => ({ ...r, id, aliases: (r.alsoCalled ?? []).join(", ") }));
 
+const splitWords = (s: string) => s.split(",").map(word => word.trim()).filter(Boolean);
+
+function AlsoCalled({id, value, change}: {id: string; value: string; change: (text: string) => void}) {
+  return <div className="mb-3 max-w-xl space-y-1">
+    <Label htmlFor={id}>Also called</Label>
+    <Input id={id} value={value} onChange={e => change(e.target.value)} aria-describedby={id + "-help"} />
+    <p id={id + "-help"} className="text-label text-ink-muted">Other words your exports use for this status, separated by commas.</p>
+  </div>;
+}
 // table-fixed splits space evenly; Next action holds the longest text, so it gets the rest.
 const COL_WIDTH = ["w-[19%]", "w-24", "w-[22%]", "", "w-24"];
 
@@ -32,11 +41,12 @@ export function Rules({
   const [rules, setRules] = useState<EditableRule[]>(() => editable(settings));
   const [fallback, setFallback] = useState<DefaultRule>(settings.defaultRule);
   const [never, setNever] = useState(settings.neverStuck.join(", "));
+  const [neverAliases, setNeverAliases] = useState((settings.neverStuckAlsoCalled ?? []).join(", "));
   const [editNever, setEditNever] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const [problem, setProblem] = useState("");
   const all = [...rules, { ...fallback, status: "Any other status", id: -1 }];
-  function update(id: number, patch: Partial<StuckRule>) {
+  function update(id: number, patch: Partial<EditableRule>) {
     if (id === -1) setFallback({ ...fallback, ...patch, reason: "Idle" });
     else setRules(rules.map((r) => (r.id === id ? { ...r, ...patch } : r)));
     setProblem("");
@@ -53,8 +63,9 @@ export function Rules({
     setProblem("");
     if (
       await save({
-        stuckRules: rules.map(({ id, ...r }) => r),
+        stuckRules: rules.map(({ id, aliases, ...r }) => ({...r, alsoCalled: splitWords(aliases)})),
         defaultRule: fallback,
+        neverStuckAlsoCalled: splitWords(neverAliases),
         neverStuck: never
           .split(",")
           .map((s) => s.trim())
@@ -99,8 +110,8 @@ export function Rules({
                 (a) =>
                   a.daysStuck !== null &&
                   (isDefault
-                    ? !rules.some((rule) => fold(rule.status) === fold(a.status))
-                    : fold(r.status) === fold(a.status)),
+                    ? !rules.some((rule) => fold(rule.status) === fold(a.statusRead ?? a.status))
+                    : fold(r.status) === fold(a.statusRead ?? a.status)),
               );
               const label = (i: number) => (
                 <span className="block text-label text-ink-muted min-[1100px]:hidden">{columns[i]}</span>
@@ -173,6 +184,7 @@ export function Rules({
                   </TableRow>
                   <TableRow className="border-b border-line max-[1099px]:block">
                     <TableCell colSpan={5} className="px-2 pb-3 max-[1099px]:block">
+                      {"aliases" in r && <AlsoCalled id={`also-called-${r.id}`} value={r.aliases} change={aliases => update(r.id, {aliases})} />}
                       <div className="flex flex-wrap gap-x-3 gap-y-1 text-label text-ink-muted">
                         {matches.length ? (
                           Array.from(new Set(matches.map((a) => a.daysStuck!)))
@@ -214,6 +226,7 @@ export function Rules({
               ...rules,
               {
                 id: Math.max(-1, ...rules.map((r) => r.id)) + 1,
+                aliases: "",
                 status: "",
                 thresholdDays: 7,
                 reason: "Idle",
@@ -239,6 +252,7 @@ export function Rules({
             </p>
           )}
         </div>
+        <AlsoCalled id="never-also-called" value={neverAliases} change={setNeverAliases} />
         {problem && <p role="alert">{problem}</p>}
         <div className="flex flex-wrap gap-2">
           <Button type="submit" variant="primary">
@@ -264,6 +278,7 @@ export function Rules({
                   setRules(editable(s));
                   setFallback(s.defaultRule);
                   setNever(s.neverStuck.join(", "));
+                  setNeverAliases((s.neverStuckAlsoCalled ?? []).join(", "));
                   setEditNever(false);
                   setProblem("");
                 }
