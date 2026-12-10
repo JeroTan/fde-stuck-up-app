@@ -24,6 +24,20 @@ For development: `npm run dev` (it also installs on first run). The app always u
 
 Your data is stored in `data/` on this computer and is never committed.
 
+## How uploads are read
+
+The app matches columns automatically by checking saved names, everyday names like `name`, `position` and `status date`, and what's in the cells. It can handle small typos.
+It asks you to pick a column only if Candidate name, Job title or Status is still unclear, and remembers your choice.
+
+The app matches status words too. "Offer Extended" follows the Offer Sent rule, and "Withdrawn" is never stuck. Words without a match use the default rule.
+Add words under Settings > Stuck rules > Also called.
+
+The app keeps the columns it doesn't use and shows them in each application's details.
+
+Smart Upload is optional. It helps match unfamiliar column names and status words after a one-time download of about 1.7 GB from Hugging Face.
+It runs on this computer without a network connection and uses about 2 GB of memory while an upload needs it.
+You can turn it off or uninstall it in Settings > Smart Upload. The model files stay in `data/`, which Git ignores. Smart Upload is untested on Windows.
+
 ## Checks
 
 ```sh
