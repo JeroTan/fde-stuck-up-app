@@ -1,0 +1,321 @@
+name,position,manager,status,status date
+Avery Bennett,Software Engineer,Jordan Lee,Interviewing,2026-01-05
+Blake Bennett,Product Manager,Morgan Chen,Screening,2026-01-06
+Casey Bennett,Data Analyst,Taylor Brooks,Offer,2026-01-07
+Dakota Bennett,UX Designer,Alex Rivera,Applied,2026-01-08
+Elliot Bennett,Marketing Manager,Jamie Patel,Rejected,2026-01-09
+Finley Bennett,Sales Representative,Jordan Lee,Interviewing,2026-01-10
+Gray Bennett,Project Manager,Morgan Chen,Screening,2026-01-11
+Harper Bennett,DevOps Engineer,Taylor Brooks,Offer,2026-01-12
+Indigo Bennett,Recruiter,Alex Rivera,Applied,2026-01-13
+Jules Bennett,Financial Analyst,Jamie Patel,Rejected,2026-01-14
+Kai Bennett,Customer Success Manager,Jordan Lee,Interviewing,2026-01-15
+Logan Bennett,QA Engineer,Morgan Chen,Screening,2026-01-16
+Micah Bennett,Content Strategist,Taylor Brooks,Offer,2026-01-17
+Noel Bennett,Operations Coordinator,Alex Rivera,Applied,2026-01-18
+Oakley Bennett,Security Engineer,Jamie Patel,Rejected,2026-01-19
+Parker Bennett,Software Engineer,Jordan Lee,Interviewing,2026-01-20
+Quinn Bennett,Product Manager,Morgan Chen,Screening,2026-01-21
+Reese Bennett,Data Analyst,Taylor Brooks,Offer,2026-01-22
+Sawyer Bennett,UX Designer,Alex Rivera,Applied,2026-01-23
+Tatum Bennett,Marketing Manager,Jamie Patel,Rejected,2026-01-24
+Avery Carter,Sales Representative,Jordan Lee,Interviewing,2026-01-25
+Blake Carter,Project Manager,Morgan Chen,Screening,2026-01-26
+Casey Carter,DevOps Engineer,Taylor Brooks,Offer,2026-01-27
+Dakota Carter,Recruiter,Alex Rivera,Applied,2026-01-28
+Elliot Carter,Financial Analyst,Jamie Patel,Rejected,2026-01-29
+Finley Carter,Customer Success Manager,Jordan Lee,Interviewing,2026-01-30
+Gray Carter,QA Engineer,Morgan Chen,Screening,2026-01-31
+Harper Carter,Content Strategist,Taylor Brooks,Offer,2026-02-01
+Indigo Carter,Operations Coordinator,Alex Rivera,Applied,2026-02-02
+Jules Carter,Security Engineer,Jamie Patel,Rejected,2026-02-03
+Kai Carter,Software Engineer,Jordan Lee,Interviewing,2026-02-04
+Logan Carter,Product Manager,Morgan Chen,Screening,2026-02-05
+Micah Carter,Data Analyst,Taylor Brooks,Offer,2026-02-06
+Noel Carter,UX Designer,Alex Rivera,Applied,2026-02-07
+Oakley Carter,Marketing Manager,Jamie Patel,Rejected,2026-02-08
+Parker Carter,Sales Representative,Jordan Lee,Interviewing,2026-02-09
+Quinn Carter,Project Manager,Morgan Chen,Screening,2026-02-10
+Reese Carter,DevOps Engineer,Taylor Brooks,Offer,2026-02-11
+Sawyer Carter,Recruiter,Alex Rivera,Applied,2026-02-12
+Tatum Carter,Financial Analyst,Jamie Patel,Rejected,2026-02-13
+Avery Diaz,Customer Success Manager,Jordan Lee,Interviewing,2026-02-14
+Blake Diaz,QA Engineer,Morgan Chen,Screening,2026-02-15
+Casey Diaz,Content Strategist,Taylor Brooks,Offer,2026-02-16
+Dakota Diaz,Operations Coordinator,Alex Rivera,Applied,2026-02-17
+Elliot Diaz,Security Engineer,Jamie Patel,Rejected,2026-02-18
+Finley Diaz,Software Engineer,Jordan Lee,Interviewing,2026-02-19
+Gray Diaz,Product Manager,Morgan Chen,Screening,2026-02-20
+Harper Diaz,Data Analyst,Taylor Brooks,Offer,2026-02-21
+Indigo Diaz,UX Designer,Alex Rivera,Applied,2026-02-22
+Jules Diaz,Marketing Manager,Jamie Patel,Rejected,2026-02-23
+Kai Diaz,Sales Representative,Jordan Lee,Interviewing,2026-02-24
+Logan Diaz,Project Manager,Morgan Chen,Screening,2026-02-25
+Micah Diaz,DevOps Engineer,Taylor Brooks,Offer,2026-02-26
+Noel Diaz,Recruiter,Alex Rivera,Applied,2026-02-27
+Oakley Diaz,Financial Analyst,Jamie Patel,Rejected,2026-02-28
+Parker Diaz,Customer Success Manager,Jordan Lee,Interviewing,2026-03-01
+Quinn Diaz,QA Engineer,Morgan Chen,Screening,2026-03-02
+Reese Diaz,Content Strategist,Taylor Brooks,Offer,2026-03-03
+Sawyer Diaz,Operations Coordinator,Alex Rivera,Applied,2026-03-04
+Tatum Diaz,Security Engineer,Jamie Patel,Rejected,2026-03-05
+Avery Evans,Software Engineer,Jordan Lee,Interviewing,2026-03-06
+Blake Evans,Product Manager,Morgan Chen,Screening,2026-03-07
+Casey Evans,Data Analyst,Taylor Brooks,Offer,2026-03-08
+Dakota Evans,UX Designer,Alex Rivera,Applied,2026-03-09
+Elliot Evans,Marketing Manager,Jamie Patel,Rejected,2026-03-10
+Finley Evans,Sales Representative,Jordan Lee,Interviewing,2026-03-11
+Gray Evans,Project Manager,Morgan Chen,Screening,2026-03-12
+Harper Evans,DevOps Engineer,Taylor Brooks,Offer,2026-03-13
+Indigo Evans,Recruiter,Alex Rivera,Applied,2026-03-14
+Jules Evans,Financial Analyst,Jamie Patel,Rejected,2026-03-15
+Kai Evans,Customer Success Manager,Jordan Lee,Interviewing,2026-03-16
+Logan Evans,QA Engineer,Morgan Chen,Screening,2026-03-17
+Micah Evans,Content Strategist,Taylor Brooks,Offer,2026-03-18
+Noel Evans,Operations Coordinator,Alex Rivera,Applied,2026-03-19
+Oakley Evans,Security Engineer,Jamie Patel,Rejected,2026-03-20
+Parker Evans,Software Engineer,Jordan Lee,Interviewing,2026-03-21
+Quinn Evans,Product Manager,Morgan Chen,Screening,2026-03-22
+Reese Evans,Data Analyst,Taylor Brooks,Offer,2026-03-23
+Sawyer Evans,UX Designer,Alex Rivera,Applied,2026-03-24
+Tatum Evans,Marketing Manager,Jamie Patel,Rejected,2026-03-25
+Avery Foster,Sales Representative,Jordan Lee,Interviewing,2026-03-26
+Blake Foster,Project Manager,Morgan Chen,Screening,2026-03-27
+Casey Foster,DevOps Engineer,Taylor Brooks,Offer,2026-03-28
+Dakota Foster,Recruiter,Alex Rivera,Applied,2026-03-29
+Elliot Foster,Financial Analyst,Jamie Patel,Rejected,2026-03-30
+Finley Foster,Customer Success Manager,Jordan Lee,Interviewing,2026-03-31
+Gray Foster,QA Engineer,Morgan Chen,Screening,2026-04-01
+Harper Foster,Content Strategist,Taylor Brooks,Offer,2026-04-02
+Indigo Foster,Operations Coordinator,Alex Rivera,Applied,2026-04-03
+Jules Foster,Security Engineer,Jamie Patel,Rejected,2026-04-04
+Kai Foster,Software Engineer,Jordan Lee,Interviewing,2026-04-05
+Logan Foster,Product Manager,Morgan Chen,Screening,2026-04-06
+Micah Foster,Data Analyst,Taylor Brooks,Offer,2026-04-07
+Noel Foster,UX Designer,Alex Rivera,Applied,2026-04-08
+Oakley Foster,Marketing Manager,Jamie Patel,Rejected,2026-04-09
+Parker Foster,Sales Representative,Jordan Lee,Interviewing,2026-04-10
+Quinn Foster,Project Manager,Morgan Chen,Screening,2026-04-11
+Reese Foster,DevOps Engineer,Taylor Brooks,Offer,2026-04-12
+Sawyer Foster,Recruiter,Alex Rivera,Applied,2026-04-13
+Tatum Foster,Financial Analyst,Jamie Patel,Rejected,2026-04-14
+Avery Garcia,Customer Success Manager,Jordan Lee,Interviewing,2026-04-15
+Blake Garcia,QA Engineer,Morgan Chen,Screening,2026-04-16
+Casey Garcia,Content Strategist,Taylor Brooks,Offer,2026-04-17
+Dakota Garcia,Operations Coordinator,Alex Rivera,Applied,2026-04-18
+Elliot Garcia,Security Engineer,Jamie Patel,Rejected,2026-04-19
+Finley Garcia,Software Engineer,Jordan Lee,Interviewing,2026-04-20
+Gray Garcia,Product Manager,Morgan Chen,Screening,2026-04-21
+Harper Garcia,Data Analyst,Taylor Brooks,Offer,2026-04-22
+Indigo Garcia,UX Designer,Alex Rivera,Applied,2026-04-23
+Jules Garcia,Marketing Manager,Jamie Patel,Rejected,2026-04-24
+Kai Garcia,Sales Representative,Jordan Lee,Interviewing,2026-04-25
+Logan Garcia,Project Manager,Morgan Chen,Screening,2026-04-26
+Micah Garcia,DevOps Engineer,Taylor Brooks,Offer,2026-04-27
+Noel Garcia,Recruiter,Alex Rivera,Applied,2026-04-28
+Oakley Garcia,Financial Analyst,Jamie Patel,Rejected,2026-04-29
+Parker Garcia,Customer Success Manager,Jordan Lee,Interviewing,2026-04-30
+Quinn Garcia,QA Engineer,Morgan Chen,Screening,2026-05-01
+Reese Garcia,Content Strategist,Taylor Brooks,Offer,2026-05-02
+Sawyer Garcia,Operations Coordinator,Alex Rivera,Applied,2026-05-03
+Tatum Garcia,Security Engineer,Jamie Patel,Rejected,2026-05-04
+Avery Hayes,Software Engineer,Jordan Lee,Interviewing,2026-05-05
+Blake Hayes,Product Manager,Morgan Chen,Screening,2026-05-06
+Casey Hayes,Data Analyst,Taylor Brooks,Offer,2026-05-07
+Dakota Hayes,UX Designer,Alex Rivera,Applied,2026-05-08
+Elliot Hayes,Marketing Manager,Jamie Patel,Rejected,2026-05-09
+Finley Hayes,Sales Representative,Jordan Lee,Interviewing,2026-05-10
+Gray Hayes,Project Manager,Morgan Chen,Screening,2026-05-11
+Harper Hayes,DevOps Engineer,Taylor Brooks,Offer,2026-05-12
+Indigo Hayes,Recruiter,Alex Rivera,Applied,2026-05-13
+Jules Hayes,Financial Analyst,Jamie Patel,Rejected,2026-05-14
+Kai Hayes,Customer Success Manager,Jordan Lee,Interviewing,2026-05-15
+Logan Hayes,QA Engineer,Morgan Chen,Screening,2026-05-16
+Micah Hayes,Content Strategist,Taylor Brooks,Offer,2026-05-17
+Noel Hayes,Operations Coordinator,Alex Rivera,Applied,2026-05-18
+Oakley Hayes,Security Engineer,Jamie Patel,Rejected,2026-05-19
+Parker Hayes,Software Engineer,Jordan Lee,Interviewing,2026-05-20
+Quinn Hayes,Product Manager,Morgan Chen,Screening,2026-05-21
+Reese Hayes,Data Analyst,Taylor Brooks,Offer,2026-05-22
+Sawyer Hayes,UX Designer,Alex Rivera,Applied,2026-05-23
+Tatum Hayes,Marketing Manager,Jamie Patel,Rejected,2026-05-24
+Avery Ibrahim,Sales Representative,Jordan Lee,Interviewing,2026-05-25
+Blake Ibrahim,Project Manager,Morgan Chen,Screening,2026-05-26
+Casey Ibrahim,DevOps Engineer,Taylor Brooks,Offer,2026-05-27
+Dakota Ibrahim,Recruiter,Alex Rivera,Applied,2026-05-28
+Elliot Ibrahim,Financial Analyst,Jamie Patel,Rejected,2026-05-29
+Finley Ibrahim,Customer Success Manager,Jordan Lee,Interviewing,2026-05-30
+Gray Ibrahim,QA Engineer,Morgan Chen,Screening,2026-05-31
+Harper Ibrahim,Content Strategist,Taylor Brooks,Offer,2026-06-01
+Indigo Ibrahim,Operations Coordinator,Alex Rivera,Applied,2026-06-02
+Jules Ibrahim,Security Engineer,Jamie Patel,Rejected,2026-06-03
+Kai Ibrahim,Software Engineer,Jordan Lee,Interviewing,2026-06-04
+Logan Ibrahim,Product Manager,Morgan Chen,Screening,2026-06-05
+Micah Ibrahim,Data Analyst,Taylor Brooks,Offer,2026-06-06
+Noel Ibrahim,UX Designer,Alex Rivera,Applied,2026-06-07
+Oakley Ibrahim,Marketing Manager,Jamie Patel,Rejected,2026-06-08
+Parker Ibrahim,Sales Representative,Jordan Lee,Interviewing,2026-06-09
+Quinn Ibrahim,Project Manager,Morgan Chen,Screening,2026-06-10
+Reese Ibrahim,DevOps Engineer,Taylor Brooks,Offer,2026-06-11
+Sawyer Ibrahim,Recruiter,Alex Rivera,Applied,2026-06-12
+Tatum Ibrahim,Financial Analyst,Jamie Patel,Rejected,2026-06-13
+Avery Johnson,Customer Success Manager,Jordan Lee,Interviewing,2026-06-14
+Blake Johnson,QA Engineer,Morgan Chen,Screening,2026-06-15
+Casey Johnson,Content Strategist,Taylor Brooks,Offer,2026-06-16
+Dakota Johnson,Operations Coordinator,Alex Rivera,Applied,2026-06-17
+Elliot Johnson,Security Engineer,Jamie Patel,Rejected,2026-06-18
+Finley Johnson,Software Engineer,Jordan Lee,Interviewing,2026-06-19
+Gray Johnson,Product Manager,Morgan Chen,Screening,2026-06-20
+Harper Johnson,Data Analyst,Taylor Brooks,Offer,2026-06-21
+Indigo Johnson,UX Designer,Alex Rivera,Applied,2026-06-22
+Jules Johnson,Marketing Manager,Jamie Patel,Rejected,2026-06-23
+Kai Johnson,Sales Representative,Jordan Lee,Interviewing,2026-06-24
+Logan Johnson,Project Manager,Morgan Chen,Screening,2026-06-25
+Micah Johnson,DevOps Engineer,Taylor Brooks,Offer,2026-06-26
+Noel Johnson,Recruiter,Alex Rivera,Applied,2026-06-27
+Oakley Johnson,Financial Analyst,Jamie Patel,Rejected,2026-06-28
+Parker Johnson,Customer Success Manager,Jordan Lee,Interviewing,2026-06-29
+Quinn Johnson,QA Engineer,Morgan Chen,Screening,2026-06-30
+Reese Johnson,Content Strategist,Taylor Brooks,Offer,2026-07-01
+Sawyer Johnson,Operations Coordinator,Alex Rivera,Applied,2026-07-02
+Tatum Johnson,Security Engineer,Jamie Patel,Rejected,2026-07-03
+Avery Kim,Software Engineer,Jordan Lee,Interviewing,2026-07-04
+Blake Kim,Product Manager,Morgan Chen,Screening,2026-07-05
+Casey Kim,Data Analyst,Taylor Brooks,Offer,2026-07-06
+Dakota Kim,UX Designer,Alex Rivera,Applied,2026-07-07
+Elliot Kim,Marketing Manager,Jamie Patel,Rejected,2026-07-08
+Finley Kim,Sales Representative,Jordan Lee,Interviewing,2026-07-09
+Gray Kim,Project Manager,Morgan Chen,Screening,2026-07-10
+Harper Kim,DevOps Engineer,Taylor Brooks,Offer,2026-07-11
+Indigo Kim,Recruiter,Alex Rivera,Applied,2026-07-12
+Jules Kim,Financial Analyst,Jamie Patel,Rejected,2026-07-13
+Kai Kim,Customer Success Manager,Jordan Lee,Interviewing,2026-07-14
+Logan Kim,QA Engineer,Morgan Chen,Screening,2026-07-15
+Micah Kim,Content Strategist,Taylor Brooks,Offer,2026-07-16
+Noel Kim,Operations Coordinator,Alex Rivera,Applied,2026-07-17
+Oakley Kim,Security Engineer,Jamie Patel,Rejected,2026-07-18
+Parker Kim,Software Engineer,Jordan Lee,Interviewing,2026-07-19
+Quinn Kim,Product Manager,Morgan Chen,Screening,2026-07-20
+Reese Kim,Data Analyst,Taylor Brooks,Offer,2026-07-21
+Sawyer Kim,UX Designer,Alex Rivera,Applied,2026-07-22
+Tatum Kim,Marketing Manager,Jamie Patel,Rejected,2026-07-23
+Avery Lopez,Sales Representative,Jordan Lee,Interviewing,2026-07-24
+Blake Lopez,Project Manager,Morgan Chen,Screening,2026-07-25
+Casey Lopez,DevOps Engineer,Taylor Brooks,Offer,2026-07-26
+Dakota Lopez,Recruiter,Alex Rivera,Applied,2026-07-27
+Elliot Lopez,Financial Analyst,Jamie Patel,Rejected,2026-07-28
+Finley Lopez,Customer Success Manager,Jordan Lee,Interviewing,2026-07-29
+Gray Lopez,QA Engineer,Morgan Chen,Screening,2026-07-30
+Harper Lopez,Content Strategist,Taylor Brooks,Offer,2026-07-31
+Indigo Lopez,Operations Coordinator,Alex Rivera,Applied,2026-08-01
+Jules Lopez,Security Engineer,Jamie Patel,Rejected,2026-08-02
+Kai Lopez,Software Engineer,Jordan Lee,Interviewing,2026-08-03
+Logan Lopez,Product Manager,Morgan Chen,Screening,2026-08-04
+Micah Lopez,Data Analyst,Taylor Brooks,Offer,2026-08-05
+Noel Lopez,UX Designer,Alex Rivera,Applied,2026-08-06
+Oakley Lopez,Marketing Manager,Jamie Patel,Rejected,2026-08-07
+Parker Lopez,Sales Representative,Jordan Lee,Interviewing,2026-08-08
+Quinn Lopez,Project Manager,Morgan Chen,Screening,2026-08-09
+Reese Lopez,DevOps Engineer,Taylor Brooks,Offer,2026-08-10
+Sawyer Lopez,Recruiter,Alex Rivera,Applied,2026-08-11
+Tatum Lopez,Financial Analyst,Jamie Patel,Rejected,2026-08-12
+Avery Martin,Customer Success Manager,Jordan Lee,Interviewing,2026-08-13
+Blake Martin,QA Engineer,Morgan Chen,Screening,2026-08-14
+Casey Martin,Content Strategist,Taylor Brooks,Offer,2026-08-15
+Dakota Martin,Operations Coordinator,Alex Rivera,Applied,2026-08-16
+Elliot Martin,Security Engineer,Jamie Patel,Rejected,2026-08-17
+Finley Martin,Software Engineer,Jordan Lee,Interviewing,2026-08-18
+Gray Martin,Product Manager,Morgan Chen,Screening,2026-08-19
+Harper Martin,Data Analyst,Taylor Brooks,Offer,2026-08-20
+Indigo Martin,UX Designer,Alex Rivera,Applied,2026-08-21
+Jules Martin,Marketing Manager,Jamie Patel,Rejected,2026-08-22
+Kai Martin,Sales Representative,Jordan Lee,Interviewing,2026-08-23
+Logan Martin,Project Manager,Morgan Chen,Screening,2026-08-24
+Micah Martin,DevOps Engineer,Taylor Brooks,Offer,2026-08-25
+Noel Martin,Recruiter,Alex Rivera,Applied,2026-08-26
+Oakley Martin,Financial Analyst,Jamie Patel,Rejected,2026-08-27
+Parker Martin,Customer Success Manager,Jordan Lee,Interviewing,2026-08-28
+Quinn Martin,QA Engineer,Morgan Chen,Screening,2026-08-29
+Reese Martin,Content Strategist,Taylor Brooks,Offer,2026-08-30
+Sawyer Martin,Operations Coordinator,Alex Rivera,Applied,2026-08-31
+Tatum Martin,Security Engineer,Jamie Patel,Rejected,2026-09-01
+Avery Nguyen,Software Engineer,Jordan Lee,Interviewing,2026-09-02
+Blake Nguyen,Product Manager,Morgan Chen,Screening,2026-09-03
+Casey Nguyen,Data Analyst,Taylor Brooks,Offer,2026-09-04
+Dakota Nguyen,UX Designer,Alex Rivera,Applied,2026-09-05
+Elliot Nguyen,Marketing Manager,Jamie Patel,Rejected,2026-09-06
+Finley Nguyen,Sales Representative,Jordan Lee,Interviewing,2026-09-07
+Gray Nguyen,Project Manager,Morgan Chen,Screening,2026-09-08
+Harper Nguyen,DevOps Engineer,Taylor Brooks,Offer,2026-09-09
+Indigo Nguyen,Recruiter,Alex Rivera,Applied,2026-09-10
+Jules Nguyen,Financial Analyst,Jamie Patel,Rejected,2026-09-11
+Kai Nguyen,Customer Success Manager,Jordan Lee,Interviewing,2026-09-12
+Logan Nguyen,QA Engineer,Morgan Chen,Screening,2026-09-13
+Micah Nguyen,Content Strategist,Taylor Brooks,Offer,2026-09-14
+Noel Nguyen,Operations Coordinator,Alex Rivera,Applied,2026-09-15
+Oakley Nguyen,Security Engineer,Jamie Patel,Rejected,2026-09-16
+Parker Nguyen,Software Engineer,Jordan Lee,Interviewing,2026-09-17
+Quinn Nguyen,Product Manager,Morgan Chen,Screening,2026-09-18
+Reese Nguyen,Data Analyst,Taylor Brooks,Offer,2026-09-19
+Sawyer Nguyen,UX Designer,Alex Rivera,Applied,2026-09-20
+Tatum Nguyen,Marketing Manager,Jamie Patel,Rejected,2026-09-21
+Avery Ortiz,Sales Representative,Jordan Lee,Interviewing,2026-09-22
+Blake Ortiz,Project Manager,Morgan Chen,Screening,2026-09-23
+Casey Ortiz,DevOps Engineer,Taylor Brooks,Offer,2026-09-24
+Dakota Ortiz,Recruiter,Alex Rivera,Applied,2026-09-25
+Elliot Ortiz,Financial Analyst,Jamie Patel,Rejected,2026-09-26
+Finley Ortiz,Customer Success Manager,Jordan Lee,Interviewing,2026-09-27
+Gray Ortiz,QA Engineer,Morgan Chen,Screening,2026-09-28
+Harper Ortiz,Content Strategist,Taylor Brooks,Offer,2026-09-29
+Indigo Ortiz,Operations Coordinator,Alex Rivera,Applied,2026-09-30
+Jules Ortiz,Security Engineer,Jamie Patel,Rejected,2026-10-01
+Kai Ortiz,Software Engineer,Jordan Lee,Interviewing,2026-10-02
+Logan Ortiz,Product Manager,Morgan Chen,Screening,2026-10-03
+Micah Ortiz,Data Analyst,Taylor Brooks,Offer,2026-10-04
+Noel Ortiz,UX Designer,Alex Rivera,Applied,2026-10-05
+Oakley Ortiz,Marketing Manager,Jamie Patel,Rejected,2026-10-06
+Parker Ortiz,Sales Representative,Jordan Lee,Interviewing,2026-10-07
+Quinn Ortiz,Project Manager,Morgan Chen,Screening,2026-10-08
+Reese Ortiz,DevOps Engineer,Taylor Brooks,Offer,2026-10-09
+Sawyer Ortiz,Recruiter,Alex Rivera,Applied,2026-10-10
+Tatum Ortiz,Financial Analyst,Jamie Patel,Rejected,2026-10-11
+Avery Patel,Customer Success Manager,Jordan Lee,Interviewing,2026-10-12
+Blake Patel,QA Engineer,Morgan Chen,Screening,2026-10-13
+Casey Patel,Content Strategist,Taylor Brooks,Offer,2026-10-14
+Dakota Patel,Operations Coordinator,Alex Rivera,Applied,2026-10-15
+Elliot Patel,Security Engineer,Jamie Patel,Rejected,2026-10-16
+Finley Patel,Software Engineer,Jordan Lee,Interviewing,2026-10-17
+Gray Patel,Product Manager,Morgan Chen,Screening,2026-10-18
+Harper Patel,Data Analyst,Taylor Brooks,Offer,2026-10-19
+Indigo Patel,UX Designer,Alex Rivera,Applied,2026-10-20
+Jules Patel,Marketing Manager,Jamie Patel,Rejected,2026-10-21
+Kai Patel,Sales Representative,Jordan Lee,Interviewing,2026-10-22
+Logan Patel,Project Manager,Morgan Chen,Screening,2026-10-23
+Micah Patel,DevOps Engineer,Taylor Brooks,Offer,2026-10-24
+Noel Patel,Recruiter,Alex Rivera,Applied,2026-10-25
+Oakley Patel,Financial Analyst,Jamie Patel,Rejected,2026-10-26
+Parker Patel,Customer Success Manager,Jordan Lee,Interviewing,2026-10-27
+Quinn Patel,QA Engineer,Morgan Chen,Screening,2026-10-28
+Reese Patel,Content Strategist,Taylor Brooks,Offer,2026-10-29
+Sawyer Patel,Operations Coordinator,Alex Rivera,Applied,2026-10-30
+Tatum Patel,Security Engineer,Jamie Patel,Rejected,2026-10-31
+Avery Reed,Software Engineer,Jordan Lee,Interviewing,2026-11-01
+Blake Reed,Product Manager,Morgan Chen,Screening,2026-11-02
+Casey Reed,Data Analyst,Taylor Brooks,Offer,2026-11-03
+Dakota Reed,UX Designer,Alex Rivera,Applied,2026-11-04
+Elliot Reed,Marketing Manager,Jamie Patel,Rejected,2026-11-05
+Finley Reed,Sales Representative,Jordan Lee,Interviewing,2026-11-06
+Gray Reed,Project Manager,Morgan Chen,Screening,2026-11-07
+Harper Reed,DevOps Engineer,Taylor Brooks,Offer,2026-11-08
+Indigo Reed,Recruiter,Alex Rivera,Applied,2026-11-09
+Jules Reed,Financial Analyst,Jamie Patel,Rejected,2026-11-10
+Kai Reed,Customer Success Manager,Jordan Lee,Interviewing,2026-11-11
+Logan Reed,QA Engineer,Morgan Chen,Screening,2026-11-12
+Micah Reed,Content Strategist,Taylor Brooks,Offer,2026-11-13
+Noel Reed,Operations Coordinator,Alex Rivera,Applied,2026-11-14
+Oakley Reed,Security Engineer,Jamie Patel,Rejected,2026-11-15
+Parker Reed,Software Engineer,Jordan Lee,Interviewing,2026-11-16
+Quinn Reed,Product Manager,Morgan Chen,Screening,2026-11-17
+Reese Reed,Data Analyst,Taylor Brooks,Offer,2026-11-18
+Sawyer Reed,UX Designer,Alex Rivera,Applied,2026-11-19
+Tatum Reed,Marketing Manager,Jamie Patel,Rejected,2026-11-20

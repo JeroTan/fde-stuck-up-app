@@ -1,0 +1,208 @@
+name,position,manager,status,status date
+Ava Martinez,Software Engineer,Jordan Lee,Interview,2026-01-05
+Liam Chen,Product Manager,Morgan Patel,Screening,2026-01-06
+Noah Johnson,Data Analyst,Taylor Kim,Offer,2026-01-07
+Emma Wilson,UX Designer,Casey Brown,Applied,2026-01-08
+Olivia Garcia,Marketing Manager,Riley Davis,Rejected,2026-01-09
+Ethan Miller,Sales Representative,Alex Nguyen,Hired,2026-01-10
+Sophia Davis,Recruiter,Jamie Wilson,Interview,2026-01-11
+Lucas Rodriguez,Customer Success Manager,Sam Taylor,Screening,2026-01-12
+Isabella Martinez,Financial Analyst,Drew Anderson,Offer,2026-01-13
+Mason Anderson,Operations Coordinator,Quinn Thomas,Applied,2026-01-14
+Mia Thomas,Software Engineer,Jordan Lee,Rejected,2026-01-15
+James Taylor,Product Manager,Morgan Patel,Hired,2026-01-16
+Charlotte Moore,Data Analyst,Taylor Kim,Interview,2026-01-17
+Benjamin Jackson,UX Designer,Casey Brown,Screening,2026-01-18
+Amelia Martin,Marketing Manager,Riley Davis,Offer,2026-01-19
+Elijah Thompson,Sales Representative,Alex Nguyen,Applied,2026-01-20
+Harper White,Recruiter,Jamie Wilson,Rejected,2026-01-21
+Henry Lopez,Customer Success Manager,Sam Taylor,Hired,2026-01-22
+Evelyn Lee,Financial Analyst,Drew Anderson,Interview,2026-01-23
+Alexander Scott,Operations Coordinator,Quinn Thomas,Screening,2026-01-24
+Abigail Green,Software Engineer,Jordan Lee,Offer,2026-01-25
+Daniel Adams,Product Manager,Morgan Patel,Applied,2026-01-26
+Emily Baker,Data Analyst,Taylor Kim,Rejected,2026-01-27
+Michael Gonzalez,UX Designer,Casey Brown,Hired,2026-01-28
+Elizabeth Nelson,Marketing Manager,Riley Davis,Interview,2026-01-29
+Sebastian Carter,Sales Representative,Alex Nguyen,Screening,2026-01-30
+Sofia Mitchell,Recruiter,Jamie Wilson,Offer,2026-01-31
+Matthew Perez,Customer Success Manager,Sam Taylor,Applied,2026-02-01
+Avery Roberts,Financial Analyst,Drew Anderson,Rejected,2026-02-02
+Jackson Turner,Operations Coordinator,Quinn Thomas,Hired,2026-02-03
+Ella Phillips,Software Engineer,Jordan Lee,Interview,2026-02-04
+David Campbell,Product Manager,Morgan Patel,Screening,2026-02-05
+Scarlett Parker,Data Analyst,Taylor Kim,Offer,2026-02-06
+Joseph Evans,UX Designer,Casey Brown,Applied,2026-02-07
+Grace Edwards,Marketing Manager,Riley Davis,Rejected,2026-02-08
+Samuel Collins,Sales Representative,Alex Nguyen,Hired,2026-02-09
+Chloe Stewart,Recruiter,Jamie Wilson,Interview,2026-02-10
+Owen Sanchez,Customer Success Manager,Sam Taylor,Screening,2026-02-11
+Victoria Morris,Financial Analyst,Drew Anderson,Offer,2026-02-12
+Gabriel Rogers,Operations Coordinator,Quinn Thomas,Applied,2026-02-13
+Riley Reed,Software Engineer,Jordan Lee,Rejected,2026-02-14
+Anthony Cook,Product Manager,Morgan Patel,Hired,2026-02-15
+Lily Morgan,Data Analyst,Taylor Kim,Interview,2026-02-16
+Wyatt Bell,UX Designer,Casey Brown,Screening,2026-02-17
+Aria Murphy,Marketing Manager,Riley Davis,Offer,2026-02-18
+John Bailey,Sales Representative,Alex Nguyen,Applied,2026-02-19
+Nora Rivera,Recruiter,Jamie Wilson,Rejected,2026-02-20
+Luke Cooper,Customer Success Manager,Sam Taylor,Hired,2026-02-21
+Zoey Richardson,Financial Analyst,Drew Anderson,Interview,2026-02-22
+Dylan Cox,Operations Coordinator,Quinn Thomas,Screening,2026-02-23
+Hannah Howard,Software Engineer,Jordan Lee,Offer,2026-02-24
+Levi Ward,Product Manager,Morgan Patel,Applied,2026-02-25
+Addison Torres,Data Analyst,Taylor Kim,Rejected,2026-02-26
+Isaac Peterson,UX Designer,Casey Brown,Hired,2026-02-27
+Layla Gray,Marketing Manager,Riley Davis,Interview,2026-02-28
+Julian Ramirez,Sales Representative,Alex Nguyen,Screening,2026-03-01
+Stella James,Recruiter,Jamie Wilson,Offer,2026-03-02
+Grayson Watson,Customer Success Manager,Sam Taylor,Applied,2026-03-03
+Natalie Brooks,Financial Analyst,Drew Anderson,Rejected,2026-03-04
+Christopher Kelly,Operations Coordinator,Quinn Thomas,Hired,2026-03-05
+Zoe Sanders,Software Engineer,Jordan Lee,Interview,2026-03-06
+Andrew Price,Product Manager,Morgan Patel,Screening,2026-03-07
+Leah Bennett,Data Analyst,Taylor Kim,Offer,2026-03-08
+Joshua Wood,UX Designer,Casey Brown,Applied,2026-03-09
+Audrey Barnes,Marketing Manager,Riley Davis,Rejected,2026-03-10
+Nathan Ross,Sales Representative,Alex Nguyen,Hired,2026-03-11
+Violet Henderson,Recruiter,Jamie Wilson,Interview,2026-03-12
+Caleb Coleman,Customer Success Manager,Sam Taylor,Screening,2026-03-13
+Claire Jenkins,Financial Analyst,Drew Anderson,Offer,2026-03-14
+Ryan Perry,Operations Coordinator,Quinn Thomas,Applied,2026-03-15
+Lucy Powell,Software Engineer,Jordan Lee,Rejected,2026-03-16
+Jonathan Long,Product Manager,Morgan Patel,Hired,2026-03-17
+Paisley Patterson,Data Analyst,Taylor Kim,Interview,2026-03-18
+Aaron Hughes,UX Designer,Casey Brown,Screening,2026-03-19
+Anna Flores,Marketing Manager,Riley Davis,Offer,2026-03-20
+Charles Washington,Sales Representative,Alex Nguyen,Applied,2026-03-21
+Caroline Butler,Recruiter,Jamie Wilson,Rejected,2026-03-22
+Thomas Simmons,Customer Success Manager,Sam Taylor,Hired,2026-03-23
+Genesis Foster,Financial Analyst,Drew Anderson,Interview,2026-03-24
+Christian Gonzales,Operations Coordinator,Quinn Thomas,Screening,2026-03-25
+Samantha Bryant,Software Engineer,Jordan Lee,Offer,2026-03-26
+Hunter Alexander,Product Manager,Morgan Patel,Applied,2026-03-27
+Kennedy Russell,Data Analyst,Taylor Kim,Rejected,2026-03-28
+Jonathan Griffin,UX Designer,Casey Brown,Hired,2026-03-29
+Sarah Diaz,Marketing Manager,Riley Davis,Interview,2026-03-30
+Eli Hayes,Sales Representative,Alex Nguyen,Screening,2026-03-31
+Madelyn Myers,Recruiter,Jamie Wilson,Offer,2026-04-01
+Nicholas Ford,Customer Success Manager,Sam Taylor,Applied,2026-04-02
+Elena Hamilton,Financial Analyst,Drew Anderson,Rejected,2026-04-03
+Jeremiah Graham,Operations Coordinator,Quinn Thomas,Hired,2026-04-04
+Naomi Sullivan,Software Engineer,Jordan Lee,Interview,2026-04-05
+Ezra Wallace,Product Manager,Morgan Patel,Screening,2026-04-06
+Alice Woods,Data Analyst,Taylor Kim,Offer,2026-04-07
+Connor Cole,UX Designer,Casey Brown,Applied,2026-04-08
+Autumn West,Marketing Manager,Riley Davis,Rejected,2026-04-09
+Robert Jordan,Sales Representative,Alex Nguyen,Hired,2026-04-10
+Ivy Owens,Recruiter,Jamie Wilson,Interview,2026-04-11
+Landon Reynolds,Customer Success Manager,Sam Taylor,Screening,2026-04-12
+Sarah Fisher,Financial Analyst,Drew Anderson,Offer,2026-04-13
+Adrian Ellis,Operations Coordinator,Quinn Thomas,Applied,2026-04-14
+Piper Harrison,Software Engineer,Jordan Lee,Rejected,2026-04-15
+Dominic Gibson,Product Manager,Morgan Patel,Hired,2026-04-16
+Emilia McDonald,Data Analyst,Taylor Kim,Interview,2026-04-17
+Austin Cruz,UX Designer,Casey Brown,Screening,2026-04-18
+Ruby Marshall,Marketing Manager,Riley Davis,Offer,2026-04-19
+Ian Ortiz,Sales Representative,Alex Nguyen,Applied,2026-04-20
+Quinn Gomez,Recruiter,Jamie Wilson,Rejected,2026-04-21
+Elias Murray,Customer Success Manager,Sam Taylor,Hired,2026-04-22
+Willow Freeman,Financial Analyst,Drew Anderson,Interview,2026-04-23
+Miles Wells,Operations Coordinator,Quinn Thomas,Screening,2026-04-24
+Eva Webb,Software Engineer,Jordan Lee,Offer,2026-04-25
+Jordan Simpson,Product Manager,Morgan Patel,Applied,2026-04-26
+Sadie Stevens,Data Analyst,Taylor Kim,Rejected,2026-04-27
+Colton Tucker,UX Designer,Casey Brown,Hired,2026-04-28
+Delilah Porter,Marketing Manager,Riley Davis,Interview,2026-04-29
+Xavier Hunter,Sales Representative,Alex Nguyen,Screening,2026-04-30
+Jade Hicks,Recruiter,Jamie Wilson,Offer,2026-05-01
+Ezekiel Crawford,Customer Success Manager,Sam Taylor,Applied,2026-05-02
+Melanie Henry,Financial Analyst,Drew Anderson,Rejected,2026-05-03
+Parker Boyd,Operations Coordinator,Quinn Thomas,Hired,2026-05-04
+Sophie Mason,Software Engineer,Jordan Lee,Interview,2026-05-05
+Kayden Kennedy,Product Manager,Morgan Patel,Screening,2026-05-06
+Eliana Warren,Data Analyst,Taylor Kim,Offer,2026-05-07
+Blake Dixon,UX Designer,Casey Brown,Applied,2026-05-08
+Josephine Ramos,Marketing Manager,Riley Davis,Rejected,2026-05-09
+Micah Reyes,Sales Representative,Alex Nguyen,Hired,2026-05-10
+Lydia Burns,Recruiter,Jamie Wilson,Interview,2026-05-11
+Beau Gordon,Customer Success Manager,Sam Taylor,Screening,2026-05-12
+Maya Shaw,Financial Analyst,Drew Anderson,Offer,2026-05-13
+Sawyer Holmes,Operations Coordinator,Quinn Thomas,Applied,2026-05-14
+Eliza Rice,Software Engineer,Jordan Lee,Rejected,2026-05-15
+Ryder Robertson,Product Manager,Morgan Patel,Hired,2026-05-16
+Margot Hunt,Data Analyst,Taylor Kim,Interview,2026-05-17
+Finn Black,UX Designer,Casey Brown,Screening,2026-05-18
+Freya Daniels,Marketing Manager,Riley Davis,Offer,2026-05-19
+Elliot Palmer,Sales Representative,Alex Nguyen,Applied,2026-05-20
+Thea Mills,Recruiter,Jamie Wilson,Rejected,2026-05-21
+Jasper Nichols,Customer Success Manager,Sam Taylor,Hired,2026-05-22
+Rose Grant,Financial Analyst,Drew Anderson,Interview,2026-05-23
+Theo Knight,Operations Coordinator,Quinn Thomas,Screening,2026-05-24
+Molly Ferguson,Software Engineer,Jordan Lee,Offer,2026-05-25
+Axel Rose,Product Manager,Morgan Patel,Applied,2026-05-26
+Lena Stone,Data Analyst,Taylor Kim,Rejected,2026-05-27
+Emmett Hawkins,UX Designer,Casey Brown,Hired,2026-05-28
+Isla Dunn,Marketing Manager,Riley Davis,Interview,2026-05-29
+August Perkins,Sales Representative,Alex Nguyen,Screening,2026-05-30
+Esme Hudson,Recruiter,Jamie Wilson,Offer,2026-05-31
+Felix Spencer,Customer Success Manager,Sam Taylor,Applied,2026-06-01
+Wren Gardner,Financial Analyst,Drew Anderson,Rejected,2026-06-02
+Silas Stephens,Operations Coordinator,Quinn Thomas,Hired,2026-06-03
+Nina Payne,Software Engineer,Jordan Lee,Interview,2026-06-04
+Oscar Pierce,Product Manager,Morgan Patel,Screening,2026-06-05
+Iris Berry,Data Analyst,Taylor Kim,Offer,2026-06-06
+Maxwell Matthews,UX Designer,Casey Brown,Applied,2026-06-07
+Ada Arnold,Marketing Manager,Riley Davis,Rejected,2026-06-08
+Leo Wagner,Sales Representative,Alex Nguyen,Hired,2026-06-09
+Juniper Willis,Recruiter,Jamie Wilson,Interview,2026-06-10
+Arthur Ray,Customer Success Manager,Sam Taylor,Screening,2026-06-11
+Clara Watkins,Financial Analyst,Drew Anderson,Offer,2026-06-12
+Milo Olson,Operations Coordinator,Quinn Thomas,Applied,2026-06-13
+Margaret Carroll,Software Engineer,Jordan Lee,Rejected,2026-06-14
+Leonardo Duncan,Product Manager,Morgan Patel,Hired,2026-06-15
+Eloise Snyder,Data Analyst,Taylor Kim,Interview,2026-06-16
+Kai Hart,UX Designer,Casey Brown,Screening,2026-06-17
+Georgia Cunningham,Marketing Manager,Riley Davis,Offer,2026-06-18
+Jude Bradley,Sales Representative,Alex Nguyen,Applied,2026-06-19
+Vera Lane,Recruiter,Jamie Wilson,Rejected,2026-06-20
+Ronan Andrews,Customer Success Manager,Sam Taylor,Hired,2026-06-21
+Phoebe Ruiz,Financial Analyst,Drew Anderson,Interview,2026-06-22
+Beckett Harper,Operations Coordinator,Quinn Thomas,Screening,2026-06-23
+Margot Fox,Software Engineer,Jordan Lee,Offer,2026-06-24
+Tobias Riley,Product Manager,Morgan Patel,Applied,2026-06-25
+Anya Armstrong,Data Analyst,Taylor Kim,Rejected,2026-06-26
+Simon Carpenter,UX Designer,Casey Brown,Hired,2026-06-27
+Camilla Weaver,Marketing Manager,Riley Davis,Interview,2026-06-28
+Gideon Greene,Sales Representative,Alex Nguyen,Screening,2026-06-29
+Esther Lawrence,Recruiter,Jamie Wilson,Offer,2026-06-30
+Remy Elliott,Customer Success Manager,Sam Taylor,Applied,2026-07-01
+Celeste Chavez,Financial Analyst,Drew Anderson,Rejected,2026-07-02
+Kieran Sims,Operations Coordinator,Quinn Thomas,Hired,2026-07-03
+Opal Austin,Software Engineer,Jordan Lee,Interview,2026-07-04
+Wesley Peters,Product Manager,Morgan Patel,Screening,2026-07-05
+Marina Kelley,Data Analyst,Taylor Kim,Offer,2026-07-06
+Dean Franklin,UX Designer,Casey Brown,Applied,2026-07-07
+Bianca Lawson,Marketing Manager,Riley Davis,Rejected,2026-07-08
+Franklin Fields,Sales Representative,Alex Nguyen,Hired,2026-07-09
+Tessa Gutierrez,Recruiter,Jamie Wilson,Interview,2026-07-10
+Nico Ryan,Customer Success Manager,Sam Taylor,Screening,2026-07-11
+Selah Schmidt,Financial Analyst,Drew Anderson,Offer,2026-07-12
+Callum Carr,Operations Coordinator,Quinn Thomas,Applied,2026-07-13
+Mira Vasquez,Software Engineer,Jordan Lee,Rejected,2026-07-14
+Otto Castillo,Product Manager,Morgan Patel,Hired,2026-07-15
+Heidi Wheeler,Data Analyst,Taylor Kim,Interview,2026-07-16
+Rafael Chapman,UX Designer,Casey Brown,Screening,2026-07-17
+Anika Oliver,Marketing Manager,Riley Davis,Offer,2026-07-18
+Zane Montgomery,Sales Representative,Alex Nguyen,Applied,2026-07-19
+Simone Richards,Recruiter,Jamie Wilson,Rejected,2026-07-20
+Luca Williamson,Customer Success Manager,Sam Taylor,Hired,2026-07-21
+Fiona Johnston,Financial Analyst,Drew Anderson,Interview,2026-07-22
+Dante Banks,Operations Coordinator,Quinn Thomas,Screening,2026-07-23
+Noelle Meyer,Software Engineer,Jordan Lee,Offer,2026-07-24
+Arlo Bishop,Product Manager,Morgan Patel,Applied,2026-07-25
+Marisol McCoy,Data Analyst,Taylor Kim,Rejected,2026-07-26
+Everett Howell,UX Designer,Casey Brown,Hired,2026-07-27
+Liana Alvarez,Marketing Manager,Riley Davis,Interview,2026-07-28
+Sterling Morrison,Sales Representative,Alex Nguyen,Screening,2026-07-29
+Kira Hansen,Recruiter,Jamie Wilson,Offer,2026-07-30

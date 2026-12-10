@@ -1,0 +1,501 @@
+name,position,manager,status,status date
+Ava Adams,Data Analyst,Maya Chen,Applied,2026-11-02
+Ben Adams,Software Engineer,Leo Park,Screening,2026-11-03
+Clara Adams,Designer,Nora Bell,Interview,2026-11-04
+Diego Adams,Accountant,Ian Ford,Offer,2026-11-05
+Ella Adams,Recruiter,Ruby Lane,Hired,2026-11-06
+Finn Adams,Copywriter,Nora Bell,Applied,2026-11-09
+Grace Adams,QA Engineer,Leo Park,Screening,2026-11-10
+Hugo Adams,Data Analyst,Maya Chen,Interview,2026-11-11
+Iris Adams,Accountant,Ian Ford,Declined,2026-11-12
+Jules Adams,Recruiter,Ruby Lane,Withdrawn,2026-11-13
+Kai Adams,Software Engineer,Leo Park,Applied,2026-11-16
+Lena Adams,Designer,Nora Bell,Screening,2026-11-17
+Milo Adams,Data Analyst,Maya Chen,Offer,2026-11-18
+Nina Adams,Recruiter,Ruby Lane,Interview,2026-11-19
+Omar Adams,Accountant,Ian Ford,Hired,2026-11-20
+Pia Adams,QA Engineer,Leo Park,Applied,2026-11-23
+Quinn Adams,Copywriter,Nora Bell,Interview,2026-11-24
+Rosa Adams,Data Analyst,Maya Chen,Screening,2026-11-25
+Sam Adams,Accountant,Ian Ford,Offer,2026-12-01
+Tess Adams,Recruiter,Ruby Lane,Applied,2026-12-02
+Ava Baker,QA Engineer,Leo Park,Offer,2026-11-02
+Ben Baker,Copywriter,Nora Bell,Interview,2026-11-03
+Clara Baker,Recruiter,Ruby Lane,Screening,2026-11-04
+Diego Baker,Data Analyst,Maya Chen,Applied,2026-11-05
+Ella Baker,Accountant,Ian Ford,Interview,2026-11-06
+Finn Baker,Software Engineer,Leo Park,Hired,2026-11-09
+Grace Baker,Designer,Nora Bell,Applied,2026-11-10
+Hugo Baker,Recruiter,Ruby Lane,Offer,2026-11-11
+Iris Baker,Data Analyst,Maya Chen,Screening,2026-11-12
+Jules Baker,Accountant,Ian Ford,Applied,2026-11-13
+Kai Baker,QA Engineer,Leo Park,Interview,2026-11-16
+Lena Baker,Copywriter,Nora Bell,Withdrawn,2026-11-17
+Milo Baker,Recruiter,Ruby Lane,Applied,2026-11-18
+Nina Baker,Data Analyst,Maya Chen,Hired,2026-11-19
+Omar Baker,Accountant,Ian Ford,Screening,2026-11-20
+Pia Baker,Software Engineer,Leo Park,Declined,2026-11-23
+Quinn Baker,Designer,Nora Bell,Offer,2026-11-24
+Rosa Baker,Recruiter,Ruby Lane,Interview,2026-11-25
+Sam Baker,Data Analyst,Maya Chen,Applied,2026-12-01
+Tess Baker,Accountant,Ian Ford,Screening,2026-12-02
+Ava Cruz,Recruiter,Ruby Lane,Applied,2026-12-01
+Ben Cruz,Accountant,Ian Ford,Interview,2026-12-02
+Clara Cruz,Data Analyst,Maya Chen,Screening,2026-12-03
+Diego Cruz,Designer,Nora Bell,Offer,2026-12-04
+Ella Cruz,QA Engineer,Leo Park,Hired,2026-12-07
+Finn Cruz,Recruiter,Ruby Lane,Interview,2026-12-08
+Grace Cruz,Accountant,Ian Ford,Applied,2026-12-09
+Hugo Cruz,Data Analyst,Maya Chen,Offer,2026-12-10
+Iris Cruz,Copywriter,Nora Bell,Screening,2026-12-01
+Jules Cruz,Software Engineer,Leo Park,Applied,2026-12-02
+Kai Cruz,Recruiter,Ruby Lane,Withdrawn,2026-12-03
+Lena Cruz,Accountant,Ian Ford,Screening,2026-12-04
+Milo Cruz,Data Analyst,Maya Chen,Interview,2026-12-07
+Nina Cruz,Designer,Nora Bell,Applied,2026-12-08
+Omar Cruz,QA Engineer,Leo Park,Offer,2026-12-09
+Pia Cruz,Recruiter,Ruby Lane,Hired,2026-12-10
+Quinn Cruz,Accountant,Ian Ford,Declined,2026-12-01
+Rosa Cruz,Data Analyst,Maya Chen,Applied,2026-12-02
+Sam Cruz,Copywriter,Nora Bell,Interview,2026-12-03
+Tess Cruz,Software Engineer,Leo Park,Screening,2026-12-04
+Ava Diaz,Designer,Nora Bell,Applied,2026-10-05
+Ben Diaz,Recruiter,Ruby Lane,Offer,2026-10-06
+Clara Diaz,Accountant,Ian Ford,Hired,2026-10-07
+Diego Diaz,Software Engineer,Leo Park,Interview,2026-10-08
+Ella Diaz,Data Analyst,Maya Chen,Screening,2026-10-09
+Finn Diaz,Copywriter,Nora Bell,Withdrawn,2026-10-12
+Grace Diaz,Recruiter,Ruby Lane,Interview,2026-10-13
+Hugo Diaz,Accountant,Ian Ford,Applied,2026-10-14
+Iris Diaz,QA Engineer,Leo Park,Offer,2026-10-15
+Jules Diaz,Data Analyst,Maya Chen,Applied,2026-10-16
+Kai Diaz,Designer,Nora Bell,Interview,2026-10-19
+Lena Diaz,Recruiter,Ruby Lane,Screening,2026-10-20
+Milo Diaz,Accountant,Ian Ford,Declined,2026-10-21
+Nina Diaz,Software Engineer,Leo Park,Applied,2026-10-22
+Omar Diaz,Data Analyst,Maya Chen,Offer,2026-10-23
+Pia Diaz,Copywriter,Nora Bell,Hired,2026-10-26
+Quinn Diaz,Recruiter,Ruby Lane,Applied,2026-10-27
+Rosa Diaz,Accountant,Ian Ford,Interview,2026-10-28
+Sam Diaz,QA Engineer,Leo Park,Screening,2026-10-29
+Tess Diaz,Data Analyst,Maya Chen,Interview,2026-10-30
+Ava Ellis,Accountant,Ian Ford,Applied,2026-11-02
+Ben Ellis,Data Analyst,Maya Chen,Interview,2026-11-03
+Clara Ellis,Software Engineer,Leo Park,Offer,2026-11-04
+Diego Ellis,Recruiter,Ruby Lane,Screening,2026-11-05
+Ella Ellis,Designer,Nora Bell,Hired,2026-11-06
+Finn Ellis,Accountant,Ian Ford,Screening,2026-11-09
+Grace Ellis,Data Analyst,Maya Chen,Applied,2026-11-10
+Hugo Ellis,QA Engineer,Leo Park,Interview,2026-11-11
+Iris Ellis,Recruiter,Ruby Lane,Withdrawn,2026-11-12
+Jules Ellis,Copywriter,Nora Bell,Offer,2026-11-13
+Kai Ellis,Accountant,Ian Ford,Hired,2026-11-16
+Lena Ellis,Data Analyst,Maya Chen,Screening,2026-11-17
+Milo Ellis,Software Engineer,Leo Park,Applied,2026-11-18
+Nina Ellis,Recruiter,Ruby Lane,Interview,2026-11-19
+Omar Ellis,Designer,Nora Bell,Declined,2026-11-20
+Pia Ellis,Accountant,Ian Ford,Offer,2026-11-23
+Quinn Ellis,Data Analyst,Maya Chen,Interview,2026-11-24
+Rosa Ellis,QA Engineer,Leo Park,Applied,2026-11-25
+Sam Ellis,Recruiter,Ruby Lane,Screening,2026-12-01
+Tess Ellis,Copywriter,Nora Bell,Applied,2026-12-02
+Ava Flores,Data Analyst,Maya Chen,Applied,2026-11-02
+Ben Flores,Software Engineer,Leo Park,Screening,2026-11-03
+Clara Flores,Designer,Nora Bell,Interview,2026-11-04
+Diego Flores,Accountant,Ian Ford,Offer,2026-11-05
+Ella Flores,Recruiter,Ruby Lane,Hired,2026-11-06
+Finn Flores,Copywriter,Nora Bell,Applied,2026-11-09
+Grace Flores,QA Engineer,Leo Park,Screening,2026-11-10
+Hugo Flores,Data Analyst,Maya Chen,Interview,2026-11-11
+Iris Flores,Accountant,Ian Ford,Declined,2026-11-12
+Jules Flores,Recruiter,Ruby Lane,Withdrawn,2026-11-13
+Kai Flores,Software Engineer,Leo Park,Applied,2026-11-16
+Lena Flores,Designer,Nora Bell,Screening,2026-11-17
+Milo Flores,Data Analyst,Maya Chen,Offer,2026-11-18
+Nina Flores,Recruiter,Ruby Lane,Interview,2026-11-19
+Omar Flores,Accountant,Ian Ford,Hired,2026-11-20
+Pia Flores,QA Engineer,Leo Park,Applied,2026-11-23
+Quinn Flores,Copywriter,Nora Bell,Interview,2026-11-24
+Rosa Flores,Data Analyst,Maya Chen,Screening,2026-11-25
+Sam Flores,Accountant,Ian Ford,Offer,2026-12-01
+Tess Flores,Recruiter,Ruby Lane,Applied,2026-12-02
+Ava Gupta,QA Engineer,Leo Park,Offer,2026-11-02
+Ben Gupta,Copywriter,Nora Bell,Interview,2026-11-03
+Clara Gupta,Recruiter,Ruby Lane,Screening,2026-11-04
+Diego Gupta,Data Analyst,Maya Chen,Applied,2026-11-05
+Ella Gupta,Accountant,Ian Ford,Interview,2026-11-06
+Finn Gupta,Software Engineer,Leo Park,Hired,2026-11-09
+Grace Gupta,Designer,Nora Bell,Applied,2026-11-10
+Hugo Gupta,Recruiter,Ruby Lane,Offer,2026-11-11
+Iris Gupta,Data Analyst,Maya Chen,Screening,2026-11-12
+Jules Gupta,Accountant,Ian Ford,Applied,2026-11-13
+Kai Gupta,QA Engineer,Leo Park,Interview,2026-11-16
+Lena Gupta,Copywriter,Nora Bell,Withdrawn,2026-11-17
+Milo Gupta,Recruiter,Ruby Lane,Applied,2026-11-18
+Nina Gupta,Data Analyst,Maya Chen,Hired,2026-11-19
+Omar Gupta,Accountant,Ian Ford,Screening,2026-11-20
+Pia Gupta,Software Engineer,Leo Park,Declined,2026-11-23
+Quinn Gupta,Designer,Nora Bell,Offer,2026-11-24
+Rosa Gupta,Recruiter,Ruby Lane,Interview,2026-11-25
+Sam Gupta,Data Analyst,Maya Chen,Applied,2026-12-01
+Tess Gupta,Accountant,Ian Ford,Screening,2026-12-02
+Ava Hill,Recruiter,Ruby Lane,Applied,2026-12-01
+Ben Hill,Accountant,Ian Ford,Interview,2026-12-02
+Clara Hill,Data Analyst,Maya Chen,Screening,2026-12-03
+Diego Hill,Designer,Nora Bell,Offer,2026-12-04
+Ella Hill,QA Engineer,Leo Park,Hired,2026-12-07
+Finn Hill,Recruiter,Ruby Lane,Interview,2026-12-08
+Grace Hill,Accountant,Ian Ford,Applied,2026-12-09
+Hugo Hill,Data Analyst,Maya Chen,Offer,2026-12-10
+Iris Hill,Copywriter,Nora Bell,Screening,2026-12-01
+Jules Hill,Software Engineer,Leo Park,Applied,2026-12-02
+Kai Hill,Recruiter,Ruby Lane,Withdrawn,2026-12-03
+Lena Hill,Accountant,Ian Ford,Screening,2026-12-04
+Milo Hill,Data Analyst,Maya Chen,Interview,2026-12-07
+Nina Hill,Designer,Nora Bell,Applied,2026-12-08
+Omar Hill,QA Engineer,Leo Park,Offer,2026-12-09
+Pia Hill,Recruiter,Ruby Lane,Hired,2026-12-10
+Quinn Hill,Accountant,Ian Ford,Declined,2026-12-01
+Rosa Hill,Data Analyst,Maya Chen,Applied,2026-12-02
+Sam Hill,Copywriter,Nora Bell,Interview,2026-12-03
+Tess Hill,Software Engineer,Leo Park,Screening,2026-12-04
+Ava Ito,Designer,Nora Bell,Applied,2026-10-05
+Ben Ito,Recruiter,Ruby Lane,Offer,2026-10-06
+Clara Ito,Accountant,Ian Ford,Hired,2026-10-07
+Diego Ito,Software Engineer,Leo Park,Interview,2026-10-08
+Ella Ito,Data Analyst,Maya Chen,Screening,2026-10-09
+Finn Ito,Copywriter,Nora Bell,Withdrawn,2026-10-12
+Grace Ito,Recruiter,Ruby Lane,Interview,2026-10-13
+Hugo Ito,Accountant,Ian Ford,Applied,2026-10-14
+Iris Ito,QA Engineer,Leo Park,Offer,2026-10-15
+Jules Ito,Data Analyst,Maya Chen,Applied,2026-10-16
+Kai Ito,Designer,Nora Bell,Interview,2026-10-19
+Lena Ito,Recruiter,Ruby Lane,Screening,2026-10-20
+Milo Ito,Accountant,Ian Ford,Declined,2026-10-21
+Nina Ito,Software Engineer,Leo Park,Applied,2026-10-22
+Omar Ito,Data Analyst,Maya Chen,Offer,2026-10-23
+Pia Ito,Copywriter,Nora Bell,Hired,2026-10-26
+Quinn Ito,Recruiter,Ruby Lane,Applied,2026-10-27
+Rosa Ito,Accountant,Ian Ford,Interview,2026-10-28
+Sam Ito,QA Engineer,Leo Park,Screening,2026-10-29
+Tess Ito,Data Analyst,Maya Chen,Interview,2026-10-30
+Ava Jones,Accountant,Ian Ford,Applied,2026-11-02
+Ben Jones,Data Analyst,Maya Chen,Interview,2026-11-03
+Clara Jones,Software Engineer,Leo Park,Offer,2026-11-04
+Diego Jones,Recruiter,Ruby Lane,Screening,2026-11-05
+Ella Jones,Designer,Nora Bell,Hired,2026-11-06
+Finn Jones,Accountant,Ian Ford,Screening,2026-11-09
+Grace Jones,Data Analyst,Maya Chen,Applied,2026-11-10
+Hugo Jones,QA Engineer,Leo Park,Interview,2026-11-11
+Iris Jones,Recruiter,Ruby Lane,Withdrawn,2026-11-12
+Jules Jones,Copywriter,Nora Bell,Offer,2026-11-13
+Kai Jones,Accountant,Ian Ford,Hired,2026-11-16
+Lena Jones,Data Analyst,Maya Chen,Screening,2026-11-17
+Milo Jones,Software Engineer,Leo Park,Applied,2026-11-18
+Nina Jones,Recruiter,Ruby Lane,Interview,2026-11-19
+Omar Jones,Designer,Nora Bell,Declined,2026-11-20
+Pia Jones,Accountant,Ian Ford,Offer,2026-11-23
+Quinn Jones,Data Analyst,Maya Chen,Interview,2026-11-24
+Rosa Jones,QA Engineer,Leo Park,Applied,2026-11-25
+Sam Jones,Recruiter,Ruby Lane,Screening,2026-12-01
+Tess Jones,Copywriter,Nora Bell,Applied,2026-12-02
+Ava Kim,Data Analyst,Maya Chen,Applied,2026-11-02
+Ben Kim,Software Engineer,Leo Park,Screening,2026-11-03
+Clara Kim,Designer,Nora Bell,Interview,2026-11-04
+Diego Kim,Accountant,Ian Ford,Offer,2026-11-05
+Ella Kim,Recruiter,Ruby Lane,Hired,2026-11-06
+Finn Kim,Copywriter,Nora Bell,Applied,2026-11-09
+Grace Kim,QA Engineer,Leo Park,Screening,2026-11-10
+Hugo Kim,Data Analyst,Maya Chen,Interview,2026-11-11
+Iris Kim,Accountant,Ian Ford,Declined,2026-11-12
+Jules Kim,Recruiter,Ruby Lane,Withdrawn,2026-11-13
+Kai Kim,Software Engineer,Leo Park,Applied,2026-11-16
+Lena Kim,Designer,Nora Bell,Screening,2026-11-17
+Milo Kim,Data Analyst,Maya Chen,Offer,2026-11-18
+Nina Kim,Recruiter,Ruby Lane,Interview,2026-11-19
+Omar Kim,Accountant,Ian Ford,Hired,2026-11-20
+Pia Kim,QA Engineer,Leo Park,Applied,2026-11-23
+Quinn Kim,Copywriter,Nora Bell,Interview,2026-11-24
+Rosa Kim,Data Analyst,Maya Chen,Screening,2026-11-25
+Sam Kim,Accountant,Ian Ford,Offer,2026-12-01
+Tess Kim,Recruiter,Ruby Lane,Applied,2026-12-02
+Ava Lin,QA Engineer,Leo Park,Offer,2026-11-02
+Ben Lin,Copywriter,Nora Bell,Interview,2026-11-03
+Clara Lin,Recruiter,Ruby Lane,Screening,2026-11-04
+Diego Lin,Data Analyst,Maya Chen,Applied,2026-11-05
+Ella Lin,Accountant,Ian Ford,Interview,2026-11-06
+Finn Lin,Software Engineer,Leo Park,Hired,2026-11-09
+Grace Lin,Designer,Nora Bell,Applied,2026-11-10
+Hugo Lin,Recruiter,Ruby Lane,Offer,2026-11-11
+Iris Lin,Data Analyst,Maya Chen,Screening,2026-11-12
+Jules Lin,Accountant,Ian Ford,Applied,2026-11-13
+Kai Lin,QA Engineer,Leo Park,Interview,2026-11-16
+Lena Lin,Copywriter,Nora Bell,Withdrawn,2026-11-17
+Milo Lin,Recruiter,Ruby Lane,Applied,2026-11-18
+Nina Lin,Data Analyst,Maya Chen,Hired,2026-11-19
+Omar Lin,Accountant,Ian Ford,Screening,2026-11-20
+Pia Lin,Software Engineer,Leo Park,Declined,2026-11-23
+Quinn Lin,Designer,Nora Bell,Offer,2026-11-24
+Rosa Lin,Recruiter,Ruby Lane,Interview,2026-11-25
+Sam Lin,Data Analyst,Maya Chen,Applied,2026-12-01
+Tess Lin,Accountant,Ian Ford,Screening,2026-12-02
+Ava Moss,Recruiter,Ruby Lane,Applied,2026-12-01
+Ben Moss,Accountant,Ian Ford,Interview,2026-12-02
+Clara Moss,Data Analyst,Maya Chen,Screening,2026-12-03
+Diego Moss,Designer,Nora Bell,Offer,2026-12-04
+Ella Moss,QA Engineer,Leo Park,Hired,2026-12-07
+Finn Moss,Recruiter,Ruby Lane,Interview,2026-12-08
+Grace Moss,Accountant,Ian Ford,Applied,2026-12-09
+Hugo Moss,Data Analyst,Maya Chen,Offer,2026-12-10
+Iris Moss,Copywriter,Nora Bell,Screening,2026-12-01
+Jules Moss,Software Engineer,Leo Park,Applied,2026-12-02
+Kai Moss,Recruiter,Ruby Lane,Withdrawn,2026-12-03
+Lena Moss,Accountant,Ian Ford,Screening,2026-12-04
+Milo Moss,Data Analyst,Maya Chen,Interview,2026-12-07
+Nina Moss,Designer,Nora Bell,Applied,2026-12-08
+Omar Moss,QA Engineer,Leo Park,Offer,2026-12-09
+Pia Moss,Recruiter,Ruby Lane,Hired,2026-12-10
+Quinn Moss,Accountant,Ian Ford,Declined,2026-12-01
+Rosa Moss,Data Analyst,Maya Chen,Applied,2026-12-02
+Sam Moss,Copywriter,Nora Bell,Interview,2026-12-03
+Tess Moss,Software Engineer,Leo Park,Screening,2026-12-04
+Ava Nash,Designer,Nora Bell,Applied,2026-10-05
+Ben Nash,Recruiter,Ruby Lane,Offer,2026-10-06
+Clara Nash,Accountant,Ian Ford,Hired,2026-10-07
+Diego Nash,Software Engineer,Leo Park,Interview,2026-10-08
+Ella Nash,Data Analyst,Maya Chen,Screening,2026-10-09
+Finn Nash,Copywriter,Nora Bell,Withdrawn,2026-10-12
+Grace Nash,Recruiter,Ruby Lane,Interview,2026-10-13
+Hugo Nash,Accountant,Ian Ford,Applied,2026-10-14
+Iris Nash,QA Engineer,Leo Park,Offer,2026-10-15
+Jules Nash,Data Analyst,Maya Chen,Applied,2026-10-16
+Kai Nash,Designer,Nora Bell,Interview,2026-10-19
+Lena Nash,Recruiter,Ruby Lane,Screening,2026-10-20
+Milo Nash,Accountant,Ian Ford,Declined,2026-10-21
+Nina Nash,Software Engineer,Leo Park,Applied,2026-10-22
+Omar Nash,Data Analyst,Maya Chen,Offer,2026-10-23
+Pia Nash,Copywriter,Nora Bell,Hired,2026-10-26
+Quinn Nash,Recruiter,Ruby Lane,Applied,2026-10-27
+Rosa Nash,Accountant,Ian Ford,Interview,2026-10-28
+Sam Nash,QA Engineer,Leo Park,Screening,2026-10-29
+Tess Nash,Data Analyst,Maya Chen,Interview,2026-10-30
+Ava Ortiz,Accountant,Ian Ford,Applied,2026-11-02
+Ben Ortiz,Data Analyst,Maya Chen,Interview,2026-11-03
+Clara Ortiz,Software Engineer,Leo Park,Offer,2026-11-04
+Diego Ortiz,Recruiter,Ruby Lane,Screening,2026-11-05
+Ella Ortiz,Designer,Nora Bell,Hired,2026-11-06
+Finn Ortiz,Accountant,Ian Ford,Screening,2026-11-09
+Grace Ortiz,Data Analyst,Maya Chen,Applied,2026-11-10
+Hugo Ortiz,QA Engineer,Leo Park,Interview,2026-11-11
+Iris Ortiz,Recruiter,Ruby Lane,Withdrawn,2026-11-12
+Jules Ortiz,Copywriter,Nora Bell,Offer,2026-11-13
+Kai Ortiz,Accountant,Ian Ford,Hired,2026-11-16
+Lena Ortiz,Data Analyst,Maya Chen,Screening,2026-11-17
+Milo Ortiz,Software Engineer,Leo Park,Applied,2026-11-18
+Nina Ortiz,Recruiter,Ruby Lane,Interview,2026-11-19
+Omar Ortiz,Designer,Nora Bell,Declined,2026-11-20
+Pia Ortiz,Accountant,Ian Ford,Offer,2026-11-23
+Quinn Ortiz,Data Analyst,Maya Chen,Interview,2026-11-24
+Rosa Ortiz,QA Engineer,Leo Park,Applied,2026-11-25
+Sam Ortiz,Recruiter,Ruby Lane,Screening,2026-12-01
+Tess Ortiz,Copywriter,Nora Bell,Applied,2026-12-02
+Ava Patel,Data Analyst,Maya Chen,Applied,2026-11-02
+Ben Patel,Software Engineer,Leo Park,Screening,2026-11-03
+Clara Patel,Designer,Nora Bell,Interview,2026-11-04
+Diego Patel,Accountant,Ian Ford,Offer,2026-11-05
+Ella Patel,Recruiter,Ruby Lane,Hired,2026-11-06
+Finn Patel,Copywriter,Nora Bell,Applied,2026-11-09
+Grace Patel,QA Engineer,Leo Park,Screening,2026-11-10
+Hugo Patel,Data Analyst,Maya Chen,Interview,2026-11-11
+Iris Patel,Accountant,Ian Ford,Declined,2026-11-12
+Jules Patel,Recruiter,Ruby Lane,Withdrawn,2026-11-13
+Kai Patel,Software Engineer,Leo Park,Applied,2026-11-16
+Lena Patel,Designer,Nora Bell,Screening,2026-11-17
+Milo Patel,Data Analyst,Maya Chen,Offer,2026-11-18
+Nina Patel,Recruiter,Ruby Lane,Interview,2026-11-19
+Omar Patel,Accountant,Ian Ford,Hired,2026-11-20
+Pia Patel,QA Engineer,Leo Park,Applied,2026-11-23
+Quinn Patel,Copywriter,Nora Bell,Interview,2026-11-24
+Rosa Patel,Data Analyst,Maya Chen,Screening,2026-11-25
+Sam Patel,Accountant,Ian Ford,Offer,2026-12-01
+Tess Patel,Recruiter,Ruby Lane,Applied,2026-12-02
+Ava Quade,QA Engineer,Leo Park,Offer,2026-11-02
+Ben Quade,Copywriter,Nora Bell,Interview,2026-11-03
+Clara Quade,Recruiter,Ruby Lane,Screening,2026-11-04
+Diego Quade,Data Analyst,Maya Chen,Applied,2026-11-05
+Ella Quade,Accountant,Ian Ford,Interview,2026-11-06
+Finn Quade,Software Engineer,Leo Park,Hired,2026-11-09
+Grace Quade,Designer,Nora Bell,Applied,2026-11-10
+Hugo Quade,Recruiter,Ruby Lane,Offer,2026-11-11
+Iris Quade,Data Analyst,Maya Chen,Screening,2026-11-12
+Jules Quade,Accountant,Ian Ford,Applied,2026-11-13
+Kai Quade,QA Engineer,Leo Park,Interview,2026-11-16
+Lena Quade,Copywriter,Nora Bell,Withdrawn,2026-11-17
+Milo Quade,Recruiter,Ruby Lane,Applied,2026-11-18
+Nina Quade,Data Analyst,Maya Chen,Hired,2026-11-19
+Omar Quade,Accountant,Ian Ford,Screening,2026-11-20
+Pia Quade,Software Engineer,Leo Park,Declined,2026-11-23
+Quinn Quade,Designer,Nora Bell,Offer,2026-11-24
+Rosa Quade,Recruiter,Ruby Lane,Interview,2026-11-25
+Sam Quade,Data Analyst,Maya Chen,Applied,2026-12-01
+Tess Quade,Accountant,Ian Ford,Screening,2026-12-02
+Ava Reed,Recruiter,Ruby Lane,Applied,2026-12-01
+Ben Reed,Accountant,Ian Ford,Interview,2026-12-02
+Clara Reed,Data Analyst,Maya Chen,Screening,2026-12-03
+Diego Reed,Designer,Nora Bell,Offer,2026-12-04
+Ella Reed,QA Engineer,Leo Park,Hired,2026-12-07
+Finn Reed,Recruiter,Ruby Lane,Interview,2026-12-08
+Grace Reed,Accountant,Ian Ford,Applied,2026-12-09
+Hugo Reed,Data Analyst,Maya Chen,Offer,2026-12-10
+Iris Reed,Copywriter,Nora Bell,Screening,2026-12-01
+Jules Reed,Software Engineer,Leo Park,Applied,2026-12-02
+Kai Reed,Recruiter,Ruby Lane,Withdrawn,2026-12-03
+Lena Reed,Accountant,Ian Ford,Screening,2026-12-04
+Milo Reed,Data Analyst,Maya Chen,Interview,2026-12-07
+Nina Reed,Designer,Nora Bell,Applied,2026-12-08
+Omar Reed,QA Engineer,Leo Park,Offer,2026-12-09
+Pia Reed,Recruiter,Ruby Lane,Hired,2026-12-10
+Quinn Reed,Accountant,Ian Ford,Declined,2026-12-01
+Rosa Reed,Data Analyst,Maya Chen,Applied,2026-12-02
+Sam Reed,Copywriter,Nora Bell,Interview,2026-12-03
+Tess Reed,Software Engineer,Leo Park,Screening,2026-12-04
+Ava Shah,Designer,Nora Bell,Applied,2026-10-05
+Ben Shah,Recruiter,Ruby Lane,Offer,2026-10-06
+Clara Shah,Accountant,Ian Ford,Hired,2026-10-07
+Diego Shah,Software Engineer,Leo Park,Interview,2026-10-08
+Ella Shah,Data Analyst,Maya Chen,Screening,2026-10-09
+Finn Shah,Copywriter,Nora Bell,Withdrawn,2026-10-12
+Grace Shah,Recruiter,Ruby Lane,Interview,2026-10-13
+Hugo Shah,Accountant,Ian Ford,Applied,2026-10-14
+Iris Shah,QA Engineer,Leo Park,Offer,2026-10-15
+Jules Shah,Data Analyst,Maya Chen,Applied,2026-10-16
+Kai Shah,Designer,Nora Bell,Interview,2026-10-19
+Lena Shah,Recruiter,Ruby Lane,Screening,2026-10-20
+Milo Shah,Accountant,Ian Ford,Declined,2026-10-21
+Nina Shah,Software Engineer,Leo Park,Applied,2026-10-22
+Omar Shah,Data Analyst,Maya Chen,Offer,2026-10-23
+Pia Shah,Copywriter,Nora Bell,Hired,2026-10-26
+Quinn Shah,Recruiter,Ruby Lane,Applied,2026-10-27
+Rosa Shah,Accountant,Ian Ford,Interview,2026-10-28
+Sam Shah,QA Engineer,Leo Park,Screening,2026-10-29
+Tess Shah,Data Analyst,Maya Chen,Interview,2026-10-30
+Ava Tran,Accountant,Ian Ford,Applied,2026-11-02
+Ben Tran,Data Analyst,Maya Chen,Interview,2026-11-03
+Clara Tran,Software Engineer,Leo Park,Offer,2026-11-04
+Diego Tran,Recruiter,Ruby Lane,Screening,2026-11-05
+Ella Tran,Designer,Nora Bell,Hired,2026-11-06
+Finn Tran,Accountant,Ian Ford,Screening,2026-11-09
+Grace Tran,Data Analyst,Maya Chen,Applied,2026-11-10
+Hugo Tran,QA Engineer,Leo Park,Interview,2026-11-11
+Iris Tran,Recruiter,Ruby Lane,Withdrawn,2026-11-12
+Jules Tran,Copywriter,Nora Bell,Offer,2026-11-13
+Kai Tran,Accountant,Ian Ford,Hired,2026-11-16
+Lena Tran,Data Analyst,Maya Chen,Screening,2026-11-17
+Milo Tran,Software Engineer,Leo Park,Applied,2026-11-18
+Nina Tran,Recruiter,Ruby Lane,Interview,2026-11-19
+Omar Tran,Designer,Nora Bell,Declined,2026-11-20
+Pia Tran,Accountant,Ian Ford,Offer,2026-11-23
+Quinn Tran,Data Analyst,Maya Chen,Interview,2026-11-24
+Rosa Tran,QA Engineer,Leo Park,Applied,2026-11-25
+Sam Tran,Recruiter,Ruby Lane,Screening,2026-12-01
+Tess Tran,Copywriter,Nora Bell,Applied,2026-12-02
+Ava Ueda,Data Analyst,Maya Chen,Applied,2026-11-02
+Ben Ueda,Software Engineer,Leo Park,Screening,2026-11-03
+Clara Ueda,Designer,Nora Bell,Interview,2026-11-04
+Diego Ueda,Accountant,Ian Ford,Offer,2026-11-05
+Ella Ueda,Recruiter,Ruby Lane,Hired,2026-11-06
+Finn Ueda,Copywriter,Nora Bell,Applied,2026-11-09
+Grace Ueda,QA Engineer,Leo Park,Screening,2026-11-10
+Hugo Ueda,Data Analyst,Maya Chen,Interview,2026-11-11
+Iris Ueda,Accountant,Ian Ford,Declined,2026-11-12
+Jules Ueda,Recruiter,Ruby Lane,Withdrawn,2026-11-13
+Kai Ueda,Software Engineer,Leo Park,Applied,2026-11-16
+Lena Ueda,Designer,Nora Bell,Screening,2026-11-17
+Milo Ueda,Data Analyst,Maya Chen,Offer,2026-11-18
+Nina Ueda,Recruiter,Ruby Lane,Interview,2026-11-19
+Omar Ueda,Accountant,Ian Ford,Hired,2026-11-20
+Pia Ueda,QA Engineer,Leo Park,Applied,2026-11-23
+Quinn Ueda,Copywriter,Nora Bell,Interview,2026-11-24
+Rosa Ueda,Data Analyst,Maya Chen,Screening,2026-11-25
+Sam Ueda,Accountant,Ian Ford,Offer,2026-12-01
+Tess Ueda,Recruiter,Ruby Lane,Applied,2026-12-02
+Ava Vega,QA Engineer,Leo Park,Offer,2026-11-02
+Ben Vega,Copywriter,Nora Bell,Interview,2026-11-03
+Clara Vega,Recruiter,Ruby Lane,Screening,2026-11-04
+Diego Vega,Data Analyst,Maya Chen,Applied,2026-11-05
+Ella Vega,Accountant,Ian Ford,Interview,2026-11-06
+Finn Vega,Software Engineer,Leo Park,Hired,2026-11-09
+Grace Vega,Designer,Nora Bell,Applied,2026-11-10
+Hugo Vega,Recruiter,Ruby Lane,Offer,2026-11-11
+Iris Vega,Data Analyst,Maya Chen,Screening,2026-11-12
+Jules Vega,Accountant,Ian Ford,Applied,2026-11-13
+Kai Vega,QA Engineer,Leo Park,Interview,2026-11-16
+Lena Vega,Copywriter,Nora Bell,Withdrawn,2026-11-17
+Milo Vega,Recruiter,Ruby Lane,Applied,2026-11-18
+Nina Vega,Data Analyst,Maya Chen,Hired,2026-11-19
+Omar Vega,Accountant,Ian Ford,Screening,2026-11-20
+Pia Vega,Software Engineer,Leo Park,Declined,2026-11-23
+Quinn Vega,Designer,Nora Bell,Offer,2026-11-24
+Rosa Vega,Recruiter,Ruby Lane,Interview,2026-11-25
+Sam Vega,Data Analyst,Maya Chen,Applied,2026-12-01
+Tess Vega,Accountant,Ian Ford,Screening,2026-12-02
+Ava West,Recruiter,Ruby Lane,Applied,2026-12-01
+Ben West,Accountant,Ian Ford,Interview,2026-12-02
+Clara West,Data Analyst,Maya Chen,Screening,2026-12-03
+Diego West,Designer,Nora Bell,Offer,2026-12-04
+Ella West,QA Engineer,Leo Park,Hired,2026-12-07
+Finn West,Recruiter,Ruby Lane,Interview,2026-12-08
+Grace West,Accountant,Ian Ford,Applied,2026-12-09
+Hugo West,Data Analyst,Maya Chen,Offer,2026-12-10
+Iris West,Copywriter,Nora Bell,Screening,2026-12-01
+Jules West,Software Engineer,Leo Park,Applied,2026-12-02
+Kai West,Recruiter,Ruby Lane,Withdrawn,2026-12-03
+Lena West,Accountant,Ian Ford,Screening,2026-12-04
+Milo West,Data Analyst,Maya Chen,Interview,2026-12-07
+Nina West,Designer,Nora Bell,Applied,2026-12-08
+Omar West,QA Engineer,Leo Park,Offer,2026-12-09
+Pia West,Recruiter,Ruby Lane,Hired,2026-12-10
+Quinn West,Accountant,Ian Ford,Declined,2026-12-01
+Rosa West,Data Analyst,Maya Chen,Applied,2026-12-02
+Sam West,Copywriter,Nora Bell,Interview,2026-12-03
+Tess West,Software Engineer,Leo Park,Screening,2026-12-04
+Ava Xu,Designer,Nora Bell,Applied,2026-10-05
+Ben Xu,Recruiter,Ruby Lane,Offer,2026-10-06
+Clara Xu,Accountant,Ian Ford,Hired,2026-10-07
+Diego Xu,Software Engineer,Leo Park,Interview,2026-10-08
+Ella Xu,Data Analyst,Maya Chen,Screening,2026-10-09
+Finn Xu,Copywriter,Nora Bell,Withdrawn,2026-10-12
+Grace Xu,Recruiter,Ruby Lane,Interview,2026-10-13
+Hugo Xu,Accountant,Ian Ford,Applied,2026-10-14
+Iris Xu,QA Engineer,Leo Park,Offer,2026-10-15
+Jules Xu,Data Analyst,Maya Chen,Applied,2026-10-16
+Kai Xu,Designer,Nora Bell,Interview,2026-10-19
+Lena Xu,Recruiter,Ruby Lane,Screening,2026-10-20
+Milo Xu,Accountant,Ian Ford,Declined,2026-10-21
+Nina Xu,Software Engineer,Leo Park,Applied,2026-10-22
+Omar Xu,Data Analyst,Maya Chen,Offer,2026-10-23
+Pia Xu,Copywriter,Nora Bell,Hired,2026-10-26
+Quinn Xu,Recruiter,Ruby Lane,Applied,2026-10-27
+Rosa Xu,Accountant,Ian Ford,Interview,2026-10-28
+Sam Xu,QA Engineer,Leo Park,Screening,2026-10-29
+Tess Xu,Data Analyst,Maya Chen,Interview,2026-10-30
+Ava Young,Accountant,Ian Ford,Applied,2026-11-02
+Ben Young,Data Analyst,Maya Chen,Interview,2026-11-03
+Clara Young,Software Engineer,Leo Park,Offer,2026-11-04
+Diego Young,Recruiter,Ruby Lane,Screening,2026-11-05
+Ella Young,Designer,Nora Bell,Hired,2026-11-06
+Finn Young,Accountant,Ian Ford,Screening,2026-11-09
+Grace Young,Data Analyst,Maya Chen,Applied,2026-11-10
+Hugo Young,QA Engineer,Leo Park,Interview,2026-11-11
+Iris Young,Recruiter,Ruby Lane,Withdrawn,2026-11-12
+Jules Young,Copywriter,Nora Bell,Offer,2026-11-13
+Kai Young,Accountant,Ian Ford,Hired,2026-11-16
+Lena Young,Data Analyst,Maya Chen,Screening,2026-11-17
+Milo Young,Software Engineer,Leo Park,Applied,2026-11-18
+Nina Young,Recruiter,Ruby Lane,Interview,2026-11-19
+Omar Young,Designer,Nora Bell,Declined,2026-11-20
+Pia Young,Accountant,Ian Ford,Offer,2026-11-23
+Quinn Young,Data Analyst,Maya Chen,Interview,2026-11-24
+Rosa Young,QA Engineer,Leo Park,Applied,2026-11-25
+Sam Young,Recruiter,Ruby Lane,Screening,2026-12-01
+Tess Young,Copywriter,Nora Bell,Applied,2026-12-02

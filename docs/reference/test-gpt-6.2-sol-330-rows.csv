@@ -1,0 +1,331 @@
+Name,Position,Manager,Status,Status Date
+Amelia Hart,Software Engineer,Maya Chen,Applied,2026-10-01
+Benjamin Cole,Software Engineer,Maya Chen,Screening,2026-10-02
+Chloe Bennett,Software Engineer,Maya Chen,Interviewing,2026-10-05
+Daniel Price,Software Engineer,Maya Chen,Offer Extended,2026-10-06
+Ella Brooks,Software Engineer,Maya Chen,Hired,2026-10-07
+Felix Morgan,Software Engineer,Maya Chen,Rejected,2026-10-08
+Grace Reed,Software Engineer,Maya Chen,Withdrawn,2026-10-09
+Henry Lane,Software Engineer,Maya Chen,Applied,2026-10-12
+Isabel Hayes,Software Engineer,Maya Chen,Screening,2026-10-13
+Jack Foster,Software Engineer,Maya Chen,Interviewing,2026-10-14
+Kira James,Software Engineer,Maya Chen,Offer Extended,2026-10-15
+Liam Wells,Software Engineer,Maya Chen,Hired,2026-10-16
+Mila West,Software Engineer,Maya Chen,Rejected,2026-10-19
+Noah King,Software Engineer,Maya Chen,Withdrawn,2026-10-20
+Olivia Shaw,Software Engineer,Maya Chen,Applied,2026-10-21
+Parker Flynn,Software Engineer,Maya Chen,Screening,2026-10-22
+Quinn Blake,Software Engineer,Maya Chen,Interviewing,2026-10-23
+Ruby Scott,Software Engineer,Maya Chen,Offer Extended,2026-10-26
+Samuel Gray,Software Engineer,Maya Chen,Hired,2026-10-27
+Tessa Dean,Software Engineer,Maya Chen,Rejected,2026-10-28
+Uma Patel,Software Engineer,Maya Chen,Withdrawn,2026-10-29
+Victor Grant,Software Engineer,Maya Chen,Applied,2026-10-30
+Willow Stone,Software Engineer,Maya Chen,Screening,2026-11-02
+Xavier Shaw,Software Engineer,Maya Chen,Interviewing,2026-11-03
+Yara Lin,Software Engineer,Maya Chen,Offer Extended,2026-11-04
+Zane Hicks,Software Engineer,Maya Chen,Hired,2026-11-05
+Ada Lewis,Software Engineer,Maya Chen,Rejected,2026-11-06
+Caleb Ross,Software Engineer,Maya Chen,Withdrawn,2026-11-09
+Diana Wu,Software Engineer,Maya Chen,Applied,2026-11-10
+Ethan Boyd,Software Engineer,Maya Chen,Screening,2026-11-11
+Aaron Ellis,Data Analyst,Jordan Brooks,Applied,2026-10-01
+Beatrice Ward,Data Analyst,Jordan Brooks,Interviewing,2026-10-02
+Cameron Hale,Data Analyst,Jordan Brooks,Screening,2026-10-05
+Dahlia Cruz,Data Analyst,Jordan Brooks,Rejected,2026-10-06
+Elias Wood,Data Analyst,Jordan Brooks,Withdrawn,2026-10-07
+Freya Park,Data Analyst,Jordan Brooks,Hired,2026-10-08
+Gabriel Nash,Data Analyst,Jordan Brooks,Offer Extended,2026-10-09
+Hannah Moon,Data Analyst,Jordan Brooks,Applied,2026-10-12
+Isaac Vale,Data Analyst,Jordan Brooks,Interviewing,2026-10-13
+Jade Ortiz,Data Analyst,Jordan Brooks,Screening,2026-10-14
+Kai Nguyen,Data Analyst,Jordan Brooks,Rejected,2026-10-15
+Lena Moss,Data Analyst,Jordan Brooks,Withdrawn,2026-10-16
+Mason Bell,Data Analyst,Jordan Brooks,Hired,2026-10-19
+Nina Ahmed,Data Analyst,Jordan Brooks,Offer Extended,2026-10-20
+Owen Hughes,Data Analyst,Jordan Brooks,Applied,2026-10-21
+Priya Rao,Data Analyst,Jordan Brooks,Interviewing,2026-10-22
+Reed Lawson,Data Analyst,Jordan Brooks,Screening,2026-10-23
+Sasha Kerr,Data Analyst,Jordan Brooks,Rejected,2026-10-26
+Theo Maxwell,Data Analyst,Jordan Brooks,Withdrawn,2026-10-27
+Ursula Hart,Data Analyst,Jordan Brooks,Hired,2026-10-28
+Vera Cho,Data Analyst,Jordan Brooks,Offer Extended,2026-10-29
+Wesley Ford,Data Analyst,Jordan Brooks,Applied,2026-10-30
+Yasmin Haddad,Data Analyst,Jordan Brooks,Interviewing,2026-11-02
+Zoe Clark,Data Analyst,Jordan Brooks,Screening,2026-11-03
+Asher Reed,Data Analyst,Jordan Brooks,Rejected,2026-11-04
+Bianca Soto,Data Analyst,Jordan Brooks,Withdrawn,2026-11-05
+Cleo Rhodes,Data Analyst,Jordan Brooks,Hired,2026-11-06
+Diego Ramos,Data Analyst,Jordan Brooks,Offer Extended,2026-11-09
+Elena Novak,Data Analyst,Jordan Brooks,Applied,2026-11-10
+Finn Walsh,Data Analyst,Jordan Brooks,Interviewing,2026-11-11
+Adrian Costa,Product Designer,Sofia Rivera,Screening,2026-10-01
+Brooke Chan,Product Designer,Sofia Rivera,Applied,2026-10-02
+Cyrus Black,Product Designer,Sofia Rivera,Interviewing,2026-10-05
+Daphne Hill,Product Designer,Sofia Rivera,Withdrawn,2026-10-06
+Emmett Reid,Product Designer,Sofia Rivera,Offer Extended,2026-10-07
+Flora Bell,Product Designer,Sofia Rivera,Rejected,2026-10-08
+Gavin Cross,Product Designer,Sofia Rivera,Hired,2026-10-09
+Hazel West,Product Designer,Sofia Rivera,Screening,2026-10-12
+Iris Liu,Product Designer,Sofia Rivera,Applied,2026-10-13
+Jonah Booth,Product Designer,Sofia Rivera,Interviewing,2026-10-14
+Keira Burke,Product Designer,Sofia Rivera,Withdrawn,2026-10-15
+Leon Boyd,Product Designer,Sofia Rivera,Offer Extended,2026-10-16
+Mae Turner,Product Designer,Sofia Rivera,Rejected,2026-10-19
+Nico Vega,Product Designer,Sofia Rivera,Hired,2026-10-20
+Opal Fields,Product Designer,Sofia Rivera,Screening,2026-10-21
+Peter Bell,Product Designer,Sofia Rivera,Applied,2026-10-22
+Reina Mori,Product Designer,Sofia Rivera,Interviewing,2026-10-23
+Silas Holt,Product Designer,Sofia Rivera,Withdrawn,2026-10-26
+Talia Green,Product Designer,Sofia Rivera,Offer Extended,2026-10-27
+Uri Klein,Product Designer,Sofia Rivera,Rejected,2026-10-28
+Vivian Luo,Product Designer,Sofia Rivera,Hired,2026-10-29
+Wyatt Rice,Product Designer,Sofia Rivera,Screening,2026-10-30
+Yvonne Tran,Product Designer,Sofia Rivera,Applied,2026-11-02
+Zachary Tate,Product Designer,Sofia Rivera,Interviewing,2026-11-03
+Anika Shah,Product Designer,Sofia Rivera,Withdrawn,2026-11-04
+Bruno Silva,Product Designer,Sofia Rivera,Offer Extended,2026-11-05
+Clara Dunn,Product Designer,Sofia Rivera,Rejected,2026-11-06
+Damon Pope,Product Designer,Sofia Rivera,Hired,2026-11-09
+Evie Cook,Product Designer,Sofia Rivera,Screening,2026-11-10
+Fiona Page,Product Designer,Sofia Rivera,Applied,2026-11-11
+Abel Park,Account Executive,Marcus Hill,Interviewing,2026-10-01
+Bella Dunn,Account Executive,Marcus Hill,Applied,2026-10-02
+Colin Burke,Account Executive,Marcus Hill,Offer Extended,2026-10-05
+Daisy Fox,Account Executive,Marcus Hill,Screening,2026-10-06
+Eddie Blake,Account Executive,Marcus Hill,Rejected,2026-10-07
+Farah Ali,Account Executive,Marcus Hill,Hired,2026-10-08
+Graham Sims,Account Executive,Marcus Hill,Withdrawn,2026-10-09
+Hope Reed,Account Executive,Marcus Hill,Interviewing,2026-10-12
+Ivan Reyes,Account Executive,Marcus Hill,Applied,2026-10-13
+Julia Fong,Account Executive,Marcus Hill,Offer Extended,2026-10-14
+Kian Shah,Account Executive,Marcus Hill,Screening,2026-10-15
+Lola Hart,Account Executive,Marcus Hill,Rejected,2026-10-16
+Micah Banks,Account Executive,Marcus Hill,Hired,2026-10-19
+Naomi Kent,Account Executive,Marcus Hill,Withdrawn,2026-10-20
+Oscar Hale,Account Executive,Marcus Hill,Interviewing,2026-10-21
+Pia Santos,Account Executive,Marcus Hill,Applied,2026-10-22
+Rafael Costa,Account Executive,Marcus Hill,Offer Extended,2026-10-23
+Sienna Ray,Account Executive,Marcus Hill,Screening,2026-10-26
+Tyler Cole,Account Executive,Marcus Hill,Rejected,2026-10-27
+Valerie Long,Account Executive,Marcus Hill,Hired,2026-10-28
+Wade Mills,Account Executive,Marcus Hill,Withdrawn,2026-10-29
+Ximena Solis,Account Executive,Marcus Hill,Interviewing,2026-10-30
+Yusuf Khan,Account Executive,Marcus Hill,Applied,2026-11-02
+Zelda Young,Account Executive,Marcus Hill,Offer Extended,2026-11-03
+Alina Petrov,Account Executive,Marcus Hill,Screening,2026-11-04
+Blake Hart,Account Executive,Marcus Hill,Rejected,2026-11-05
+Casey Snow,Account Executive,Marcus Hill,Hired,2026-11-06
+Dara Lim,Account Executive,Marcus Hill,Withdrawn,2026-11-09
+Enzo Voss,Account Executive,Marcus Hill,Interviewing,2026-11-10
+Faith Lane,Account Executive,Marcus Hill,Applied,2026-11-11
+Aisha Malik,Marketing Specialist,Natalie James,Applied,2026-10-01
+Bennett Day,Marketing Specialist,Natalie James,Screening,2026-10-02
+Celia Quinn,Marketing Specialist,Natalie James,Rejected,2026-10-05
+Dean Ward,Marketing Specialist,Natalie James,Interviewing,2026-10-06
+Esme Owen,Marketing Specialist,Natalie James,Hired,2026-10-07
+Fabian Cruz,Marketing Specialist,Natalie James,Withdrawn,2026-10-08
+Gia Russo,Marketing Specialist,Natalie James,Offer Extended,2026-10-09
+Hugo Klein,Marketing Specialist,Natalie James,Applied,2026-10-12
+Imani Scott,Marketing Specialist,Natalie James,Screening,2026-10-13
+Jasper Miles,Marketing Specialist,Natalie James,Rejected,2026-10-14
+Kelsey Rush,Marketing Specialist,Natalie James,Interviewing,2026-10-15
+Luca Hayes,Marketing Specialist,Natalie James,Hired,2026-10-16
+Mina Choi,Marketing Specialist,Natalie James,Withdrawn,2026-10-19
+Nathan Frost,Marketing Specialist,Natalie James,Offer Extended,2026-10-20
+Orla Finch,Marketing Specialist,Natalie James,Applied,2026-10-21
+Paolo Greco,Marketing Specialist,Natalie James,Screening,2026-10-22
+Rhea Sethi,Marketing Specialist,Natalie James,Rejected,2026-10-23
+Seth Walsh,Marketing Specialist,Natalie James,Interviewing,2026-10-26
+Tara Locke,Marketing Specialist,Natalie James,Hired,2026-10-27
+Vikram Joshi,Marketing Specialist,Natalie James,Withdrawn,2026-10-28
+Willa Gage,Marketing Specialist,Natalie James,Offer Extended,2026-10-29
+Yuki Sato,Marketing Specialist,Natalie James,Applied,2026-10-30
+Zora Davis,Marketing Specialist,Natalie James,Screening,2026-11-02
+Arman Noor,Marketing Specialist,Natalie James,Rejected,2026-11-03
+Briar Flynn,Marketing Specialist,Natalie James,Interviewing,2026-11-04
+Cara Lu,Marketing Specialist,Natalie James,Hired,2026-11-05
+Drew Cole,Marketing Specialist,Natalie James,Withdrawn,2026-11-06
+Esther Kim,Marketing Specialist,Natalie James,Offer Extended,2026-11-09
+Faris Saleh,Marketing Specialist,Natalie James,Applied,2026-11-10
+Gwen Chase,Marketing Specialist,Natalie James,Screening,2026-11-11
+Alma Reed,Operations Coordinator,Devon Carter,Screening,2026-10-01
+Bryce Quinn,Operations Coordinator,Devon Carter,Interviewing,2026-10-02
+Cassia Ford,Operations Coordinator,Devon Carter,Applied,2026-10-05
+Dario Vega,Operations Coordinator,Devon Carter,Hired,2026-10-06
+Eden Kline,Operations Coordinator,Devon Carter,Offer Extended,2026-10-07
+Frankie Webb,Operations Coordinator,Devon Carter,Withdrawn,2026-10-08
+Gideon Snow,Operations Coordinator,Devon Carter,Rejected,2026-10-09
+Holly Finch,Operations Coordinator,Devon Carter,Screening,2026-10-12
+Inez Mora,Operations Coordinator,Devon Carter,Interviewing,2026-10-13
+Joel Burns,Operations Coordinator,Devon Carter,Applied,2026-10-14
+Kara Noel,Operations Coordinator,Devon Carter,Hired,2026-10-15
+Leo Pham,Operations Coordinator,Devon Carter,Offer Extended,2026-10-16
+Marta Diaz,Operations Coordinator,Devon Carter,Withdrawn,2026-10-19
+Nolan Beck,Operations Coordinator,Devon Carter,Rejected,2026-10-20
+Oriana Vale,Operations Coordinator,Devon Carter,Screening,2026-10-21
+Phoebe Nash,Operations Coordinator,Devon Carter,Interviewing,2026-10-22
+Rami Abbas,Operations Coordinator,Devon Carter,Applied,2026-10-23
+Skye Cohen,Operations Coordinator,Devon Carter,Hired,2026-10-26
+Tobin West,Operations Coordinator,Devon Carter,Offer Extended,2026-10-27
+Umar Saeed,Operations Coordinator,Devon Carter,Withdrawn,2026-10-28
+Violet Fox,Operations Coordinator,Devon Carter,Rejected,2026-10-29
+Warren Lowe,Operations Coordinator,Devon Carter,Screening,2026-10-30
+Yvette Ames,Operations Coordinator,Devon Carter,Interviewing,2026-11-02
+Zain Nasser,Operations Coordinator,Devon Carter,Applied,2026-11-03
+Annika Beck,Operations Coordinator,Devon Carter,Hired,2026-11-04
+Basil Dunn,Operations Coordinator,Devon Carter,Offer Extended,2026-11-05
+Cora Ray,Operations Coordinator,Devon Carter,Withdrawn,2026-11-06
+Dominic Lee,Operations Coordinator,Devon Carter,Rejected,2026-11-09
+Eva Mills,Operations Coordinator,Devon Carter,Screening,2026-11-10
+Frida Olsen,Operations Coordinator,Devon Carter,Interviewing,2026-11-11
+Aiden Lowe,Customer Success Manager,Leila Hassan,Applied,2026-10-01
+Bess Lin,Customer Success Manager,Leila Hassan,Interviewing,2026-10-02
+Callum Crane,Customer Success Manager,Leila Hassan,Withdrawn,2026-10-05
+Delia Kane,Customer Success Manager,Leila Hassan,Screening,2026-10-06
+Evan Pierce,Customer Success Manager,Leila Hassan,Hired,2026-10-07
+Fern Sloan,Customer Success Manager,Leila Hassan,Offer Extended,2026-10-08
+Greta Rice,Customer Success Manager,Leila Hassan,Rejected,2026-10-09
+Heath Locke,Customer Success Manager,Leila Hassan,Applied,2026-10-12
+Ines Vidal,Customer Success Manager,Leila Hassan,Interviewing,2026-10-13
+Jamal Reed,Customer Success Manager,Leila Hassan,Withdrawn,2026-10-14
+Kaya Brooks,Customer Success Manager,Leila Hassan,Screening,2026-10-15
+Linus Wong,Customer Success Manager,Leila Hassan,Hired,2026-10-16
+Mara Stone,Customer Success Manager,Leila Hassan,Offer Extended,2026-10-19
+Nadia Salem,Customer Success Manager,Leila Hassan,Rejected,2026-10-20
+Omar Aziz,Customer Success Manager,Leila Hassan,Applied,2026-10-21
+Polly Dean,Customer Success Manager,Leila Hassan,Interviewing,2026-10-22
+Remy Chen,Customer Success Manager,Leila Hassan,Withdrawn,2026-10-23
+Sabine Vogel,Customer Success Manager,Leila Hassan,Screening,2026-10-26
+Tomas Ibarra,Customer Success Manager,Leila Hassan,Hired,2026-10-27
+Una Flynn,Customer Success Manager,Leila Hassan,Offer Extended,2026-10-28
+Vincent Ho,Customer Success Manager,Leila Hassan,Rejected,2026-10-29
+Wendy Bell,Customer Success Manager,Leila Hassan,Applied,2026-10-30
+Xander Shaw,Customer Success Manager,Leila Hassan,Interviewing,2026-11-02
+Yana Popov,Customer Success Manager,Leila Hassan,Withdrawn,2026-11-03
+Zuri Maxwell,Customer Success Manager,Leila Hassan,Screening,2026-11-04
+Arlo Page,Customer Success Manager,Leila Hassan,Hired,2026-11-05
+Bina Das,Customer Success Manager,Leila Hassan,Offer Extended,2026-11-06
+Conrad Hope,Customer Success Manager,Leila Hassan,Rejected,2026-11-09
+Demi Knox,Customer Success Manager,Leila Hassan,Applied,2026-11-10
+Ellis Wade,Customer Success Manager,Leila Hassan,Interviewing,2026-11-11
+Agnes Frost,Financial Analyst,Anthony Reed,Screening,2026-10-01
+Brent Nash,Financial Analyst,Anthony Reed,Applied,2026-10-02
+Camila Reyes,Financial Analyst,Anthony Reed,Offer Extended,2026-10-05
+Dennis Liu,Financial Analyst,Anthony Reed,Interviewing,2026-10-06
+Elsa Berg,Financial Analyst,Anthony Reed,Rejected,2026-10-07
+Floyd Sloan,Financial Analyst,Anthony Reed,Withdrawn,2026-10-08
+Giselle Soto,Financial Analyst,Anthony Reed,Hired,2026-10-09
+Hector Ramos,Financial Analyst,Anthony Reed,Screening,2026-10-12
+Ida Roy,Financial Analyst,Anthony Reed,Applied,2026-10-13
+Jeremy Holt,Financial Analyst,Anthony Reed,Offer Extended,2026-10-14
+Kemi Adeyemi,Financial Analyst,Anthony Reed,Interviewing,2026-10-15
+Laurie Dean,Financial Analyst,Anthony Reed,Rejected,2026-10-16
+Marcel Kane,Financial Analyst,Anthony Reed,Withdrawn,2026-10-19
+Nell Brooks,Financial Analyst,Anthony Reed,Hired,2026-10-20
+Otis Fields,Financial Analyst,Anthony Reed,Screening,2026-10-21
+Paloma Leon,Financial Analyst,Anthony Reed,Applied,2026-10-22
+Ronan Fox,Financial Analyst,Anthony Reed,Offer Extended,2026-10-23
+Sara Lim,Financial Analyst,Anthony Reed,Interviewing,2026-10-26
+Trevor Ford,Financial Analyst,Anthony Reed,Rejected,2026-10-27
+Valentin Moreau,Financial Analyst,Anthony Reed,Withdrawn,2026-10-28
+Winnie Grant,Financial Analyst,Anthony Reed,Hired,2026-10-29
+Xenia Haas,Financial Analyst,Anthony Reed,Screening,2026-10-30
+Yosef Adler,Financial Analyst,Anthony Reed,Applied,2026-11-02
+Zara Blake,Financial Analyst,Anthony Reed,Offer Extended,2026-11-03
+Alan Roy,Financial Analyst,Anthony Reed,Interviewing,2026-11-04
+Brynn Kent,Financial Analyst,Anthony Reed,Rejected,2026-11-05
+Chiara Conti,Financial Analyst,Anthony Reed,Withdrawn,2026-11-06
+Dexter Cook,Financial Analyst,Anthony Reed,Hired,2026-11-09
+Erin Burke,Financial Analyst,Anthony Reed,Screening,2026-11-10
+Faye Cruz,Financial Analyst,Anthony Reed,Applied,2026-11-11
+Adele Price,HR Generalist,Renee Walker,Interviewing,2026-10-01
+Beau Reed,HR Generalist,Renee Walker,Applied,2026-10-02
+Carmen Ruiz,HR Generalist,Renee Walker,Screening,2026-10-05
+Desmond Pope,HR Generalist,Renee Walker,Hired,2026-10-06
+Edith Snow,HR Generalist,Renee Walker,Withdrawn,2026-10-07
+Femi Bello,HR Generalist,Renee Walker,Rejected,2026-10-08
+Gemma Knox,HR Generalist,Renee Walker,Offer Extended,2026-10-09
+Harlan Ross,HR Generalist,Renee Walker,Interviewing,2026-10-12
+Ilana Stern,HR Generalist,Renee Walker,Applied,2026-10-13
+Jolie Tran,HR Generalist,Renee Walker,Screening,2026-10-14
+Kenji Ito,HR Generalist,Renee Walker,Hired,2026-10-15
+Leona Moss,HR Generalist,Renee Walker,Withdrawn,2026-10-16
+Mabel Voss,HR Generalist,Renee Walker,Rejected,2026-10-19
+Nash Miller,HR Generalist,Renee Walker,Offer Extended,2026-10-20
+Odette Shaw,HR Generalist,Renee Walker,Interviewing,2026-10-21
+Perry Holt,HR Generalist,Renee Walker,Applied,2026-10-22
+Rosa Chen,HR Generalist,Renee Walker,Screening,2026-10-23
+Soren Dahl,HR Generalist,Renee Walker,Hired,2026-10-26
+Tia Green,HR Generalist,Renee Walker,Withdrawn,2026-10-27
+Usha Menon,HR Generalist,Renee Walker,Rejected,2026-10-28
+Vince Ward,HR Generalist,Renee Walker,Offer Extended,2026-10-29
+Wren Hughes,HR Generalist,Renee Walker,Interviewing,2026-10-30
+Yelena Park,HR Generalist,Renee Walker,Applied,2026-11-02
+Zeke Lane,HR Generalist,Renee Walker,Screening,2026-11-03
+Amir Nouri,HR Generalist,Renee Walker,Hired,2026-11-04
+Bonnie Shaw,HR Generalist,Renee Walker,Withdrawn,2026-11-05
+Cedric Boyd,HR Generalist,Renee Walker,Rejected,2026-11-06
+Dina Saleh,HR Generalist,Renee Walker,Offer Extended,2026-11-09
+Eli Grant,HR Generalist,Renee Walker,Interviewing,2026-11-10
+Frances Yu,HR Generalist,Renee Walker,Applied,2026-11-11
+Akira Tan,IT Support Specialist,Samir Desai,Applied,2026-10-01
+Blair Webb,IT Support Specialist,Samir Desai,Rejected,2026-10-02
+Celine Ho,IT Support Specialist,Samir Desai,Screening,2026-10-05
+Declan King,IT Support Specialist,Samir Desai,Interviewing,2026-10-06
+Elise Neal,IT Support Specialist,Samir Desai,Offer Extended,2026-10-07
+Fabio Rios,IT Support Specialist,Samir Desai,Hired,2026-10-08
+Gina Yoon,IT Support Specialist,Samir Desai,Withdrawn,2026-10-09
+Holden Wells,IT Support Specialist,Samir Desai,Applied,2026-10-12
+Ilya Antonov,IT Support Specialist,Samir Desai,Rejected,2026-10-13
+Juno Page,IT Support Specialist,Samir Desai,Screening,2026-10-14
+Kofi Mensah,IT Support Specialist,Samir Desai,Interviewing,2026-10-15
+Lydia Park,IT Support Specialist,Samir Desai,Offer Extended,2026-10-16
+Malik Owens,IT Support Specialist,Samir Desai,Hired,2026-10-19
+Nora Price,IT Support Specialist,Samir Desai,Withdrawn,2026-10-20
+Orion Knox,IT Support Specialist,Samir Desai,Applied,2026-10-21
+Pavel Marin,IT Support Specialist,Samir Desai,Rejected,2026-10-22
+Rina Okada,IT Support Specialist,Samir Desai,Screening,2026-10-23
+Simon Cole,IT Support Specialist,Samir Desai,Interviewing,2026-10-26
+Tori Stone,IT Support Specialist,Samir Desai,Offer Extended,2026-10-27
+Ugo Ricci,IT Support Specialist,Samir Desai,Hired,2026-10-28
+Veda Iyer,IT Support Specialist,Samir Desai,Withdrawn,2026-10-29
+Will Shaw,IT Support Specialist,Samir Desai,Applied,2026-10-30
+Xia Huang,IT Support Specialist,Samir Desai,Rejected,2026-11-02
+Yuri Levin,IT Support Specialist,Samir Desai,Screening,2026-11-03
+Zola Baker,IT Support Specialist,Samir Desai,Interviewing,2026-11-04
+Anya Fox,IT Support Specialist,Samir Desai,Offer Extended,2026-11-05
+Bodie Hale,IT Support Specialist,Samir Desai,Hired,2026-11-06
+Celine Marks,IT Support Specialist,Samir Desai,Withdrawn,2026-11-09
+Dax Field,IT Support Specialist,Samir Desai,Applied,2026-11-10
+Eve Fong,IT Support Specialist,Samir Desai,Rejected,2026-11-11
+Alba Flores,Project Manager,Erica Moore,Applied,2026-10-01
+Boris Tan,Project Manager,Erica Moore,Screening,2026-10-02
+Corinne Tate,Project Manager,Erica Moore,Interviewing,2026-10-05
+Dorian Miles,Project Manager,Erica Moore,Rejected,2026-10-06
+Etta Clark,Project Manager,Erica Moore,Offer Extended,2026-10-07
+Fletcher Reid,Project Manager,Erica Moore,Withdrawn,2026-10-08
+Gita Rao,Project Manager,Erica Moore,Hired,2026-10-09
+Harris Gray,Project Manager,Erica Moore,Applied,2026-10-12
+Iona Boyd,Project Manager,Erica Moore,Screening,2026-10-13
+Jules Flynn,Project Manager,Erica Moore,Interviewing,2026-10-14
+Katia Lopes,Project Manager,Erica Moore,Rejected,2026-10-15
+Lars Berg,Project Manager,Erica Moore,Offer Extended,2026-10-16
+Maya Holt,Project Manager,Erica Moore,Withdrawn,2026-10-19
+Niall Walsh,Project Manager,Erica Moore,Hired,2026-10-20
+Olive Cross,Project Manager,Erica Moore,Applied,2026-10-21
+Penn Adams,Project Manager,Erica Moore,Screening,2026-10-22
+Reva Patel,Project Manager,Erica Moore,Interviewing,2026-10-23
+Sol Navarro,Project Manager,Erica Moore,Rejected,2026-10-26
+Tariq Farouk,Project Manager,Erica Moore,Offer Extended,2026-10-27
+Ulla Lind,Project Manager,Erica Moore,Withdrawn,2026-10-28
+Vaughn Bell,Project Manager,Erica Moore,Hired,2026-10-29
+Willa Chen,Project Manager,Erica Moore,Applied,2026-10-30
+Xiomara Vega,Project Manager,Erica Moore,Screening,2026-11-02
+Yvonne Wade,Project Manager,Erica Moore,Interviewing,2026-11-03
+Zev Adler,Project Manager,Erica Moore,Rejected,2026-11-04
+Amara Jones,Project Manager,Erica Moore,Offer Extended,2026-11-05
+Brooks Ford,Project Manager,Erica Moore,Withdrawn,2026-11-06
+Cosima Hart,Project Manager,Erica Moore,Hired,2026-11-09
+Dante Russo,Project Manager,Erica Moore,Applied,2026-11-10
+Elodie Laurent,Project Manager,Erica Moore,Screening,2026-11-11

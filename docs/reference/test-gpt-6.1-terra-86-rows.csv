@@ -1,0 +1,87 @@
+candidate_name,position,manager,status,status_date
+Olivia Bennett,Software Engineer,Avery Morgan,Applied,2026-11-02
+Liam Carter,Software Engineer,Avery Morgan,Screening,2026-11-03
+Emma Foster,Software Engineer,Avery Morgan,Interview,2026-11-04
+Noah Brooks,Software Engineer,Avery Morgan,Offer,2026-11-05
+Ava Mitchell,Software Engineer,Avery Morgan,Hired,2026-11-06
+Ethan Parker,Software Engineer,Avery Morgan,Rejected,2026-11-09
+Sophia Reed,Software Engineer,Avery Morgan,Screening,2026-11-10
+Mason Cooper,Software Engineer,Avery Morgan,Interview,2026-11-11
+Isabella Hayes,Software Engineer,Avery Morgan,Applied,2026-11-12
+Lucas Ward,Software Engineer,Avery Morgan,Withdrawn,2026-11-13
+Mia Sullivan,Software Engineer,Avery Morgan,Interview,2026-11-16
+James Powell,Software Engineer,Avery Morgan,Screening,2026-11-17
+Charlotte Hughes,Software Engineer,Avery Morgan,Offer,2026-11-18
+Benjamin Ross,Software Engineer,Avery Morgan,Applied,2026-11-19
+Amelia Perry,Software Engineer,Avery Morgan,Rejected,2026-11-20
+Elijah Coleman,Product Manager,Jordan Lee,Applied,2026-11-02
+Harper Foster,Product Manager,Jordan Lee,Screening,2026-11-03
+Alexander Gray,Product Manager,Jordan Lee,Interview,2026-11-04
+Evelyn Sanders,Product Manager,Jordan Lee,Offer,2026-11-05
+Daniel Price,Product Manager,Jordan Lee,Hired,2026-11-06
+Abigail Barnes,Product Manager,Jordan Lee,Rejected,2026-11-09
+Henry Butler,Product Manager,Jordan Lee,Screening,2026-11-10
+Emily Henderson,Product Manager,Jordan Lee,Interview,2026-11-11
+Sebastian Kelly,Product Manager,Jordan Lee,Applied,2026-11-12
+Elizabeth Bryant,Product Manager,Jordan Lee,Withdrawn,2026-11-13
+Jack Patterson,Product Manager,Jordan Lee,Interview,2026-11-16
+Sofia Murphy,Product Manager,Jordan Lee,Screening,2026-11-17
+Owen Simmons,Data Analyst,Taylor Kim,Applied,2026-11-02
+Avery Long,Data Analyst,Taylor Kim,Screening,2026-11-03
+Samuel Jenkins,Data Analyst,Taylor Kim,Interview,2026-11-04
+Ella Russell,Data Analyst,Taylor Kim,Offer,2026-11-05
+David Griffin,Data Analyst,Taylor Kim,Hired,2026-11-06
+Scarlett Diaz,Data Analyst,Taylor Kim,Rejected,2026-11-09
+Joseph Hayes,Data Analyst,Taylor Kim,Screening,2026-11-10
+Grace Fisher,Data Analyst,Taylor Kim,Interview,2026-11-11
+John Howard,Data Analyst,Taylor Kim,Applied,2026-11-12
+Chloe Ellis,Data Analyst,Taylor Kim,Withdrawn,2026-11-13
+Wyatt Morris,Data Analyst,Taylor Kim,Interview,2026-11-16
+Victoria Cook,Data Analyst,Taylor Kim,Screening,2026-11-17
+Matthew Rogers,UX Designer,Casey Patel,Applied,2026-11-02
+Riley Bailey,UX Designer,Casey Patel,Screening,2026-11-03
+Luke Rivera,UX Designer,Casey Patel,Interview,2026-11-04
+Aria Peterson,UX Designer,Casey Patel,Offer,2026-11-05
+Gabriel Cooper,UX Designer,Casey Patel,Hired,2026-11-06
+Lily Richardson,UX Designer,Casey Patel,Rejected,2026-11-09
+Julian Cox,UX Designer,Casey Patel,Screening,2026-11-10
+Hannah Morgan,UX Designer,Casey Patel,Interview,2026-11-11
+Anthony Bell,UX Designer,Casey Patel,Applied,2026-11-12
+Zoey Wood,UX Designer,Casey Patel,Withdrawn,2026-11-13
+Isaac Watson,Marketing Specialist,Riley Chen,Applied,2026-11-02
+Nora Brooks,Marketing Specialist,Riley Chen,Screening,2026-11-03
+Dylan Bennett,Marketing Specialist,Riley Chen,Interview,2026-11-04
+Lillian Torres,Marketing Specialist,Riley Chen,Offer,2026-11-05
+Nathan Gray,Marketing Specialist,Riley Chen,Hired,2026-11-06
+Addison James,Marketing Specialist,Riley Chen,Rejected,2026-11-09
+Caleb Wright,Marketing Specialist,Riley Chen,Screening,2026-11-10
+Eleanor Scott,Marketing Specialist,Riley Chen,Interview,2026-11-11
+Ryan Green,Marketing Specialist,Riley Chen,Applied,2026-11-12
+Natalie Adams,Marketing Specialist,Riley Chen,Withdrawn,2026-11-13
+Aaron Baker,Sales Representative,Morgan Davis,Applied,2026-11-02
+Leah Nelson,Sales Representative,Morgan Davis,Screening,2026-11-03
+Isaiah Hill,Sales Representative,Morgan Davis,Interview,2026-11-04
+Hazel Mitchell,Sales Representative,Morgan Davis,Offer,2026-11-05
+Thomas Campbell,Sales Representative,Morgan Davis,Hired,2026-11-06
+Violet Roberts,Sales Representative,Morgan Davis,Rejected,2026-11-09
+Charles Turner,Sales Representative,Morgan Davis,Screening,2026-11-10
+Aurora Phillips,Sales Representative,Morgan Davis,Interview,2026-11-11
+Christopher Evans,Sales Representative,Morgan Davis,Applied,2026-11-12
+Savannah Edwards,Sales Representative,Morgan Davis,Withdrawn,2026-11-13
+Andrew Collins,Customer Support Specialist,Alex Rivera,Applied,2026-11-02
+Audrey Stewart,Customer Support Specialist,Alex Rivera,Screening,2026-11-03
+Joshua Sanchez,Customer Support Specialist,Alex Rivera,Interview,2026-11-04
+Brooklyn Morris,Customer Support Specialist,Alex Rivera,Offer,2026-11-05
+Nathaniel Reed,Customer Support Specialist,Alex Rivera,Hired,2026-11-06
+Bella Cook,Customer Support Specialist,Alex Rivera,Rejected,2026-11-09
+Adrian Bailey,Customer Support Specialist,Alex Rivera,Screening,2026-11-10
+Claire Foster,Customer Support Specialist,Alex Rivera,Interview,2026-11-11
+Jonathan Peterson,Customer Support Specialist,Alex Rivera,Applied,2026-11-12
+Lucy Ramirez,Customer Support Specialist,Alex Rivera,Withdrawn,2026-11-13
+Robert Cooper,Operations Coordinator,Jamie Brooks,Applied,2026-11-02
+Anna Murphy,Operations Coordinator,Jamie Brooks,Screening,2026-11-03
+Christian Ward,Operations Coordinator,Jamie Brooks,Interview,2026-11-04
+Caroline Price,Operations Coordinator,Jamie Brooks,Offer,2026-11-05
+Hunter Bennett,Operations Coordinator,Jamie Brooks,Hired,2026-11-06
+Genesis Powell,Operations Coordinator,Jamie Brooks,Rejected,2026-11-09
+Evan Hughes,Operations Coordinator,Jamie Brooks,Screening,2026-11-10

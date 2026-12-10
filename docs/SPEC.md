@@ -39,19 +39,36 @@ L1: Upload page (home)
     L3: List of past Uploads (file name, uploaded at, as-of date, stuck count) → open / remove
       L4: Newest first. Remove asks to confirm.
         L5: Reads Uploads from storage.
+    L3: Each Upload → "How this file was read" → Node 4/L2 details dialog
+Node 1.1: Smart Upload isn't installed yet
+> The first time, and every time after, until she installs it or opts out.
+L1: Smart Upload dialog (opens at the very start of the app)
+  L2: Title "Smart Upload" · one line on what it does · download size
+    L3: "Download" · "Not now" · checkbox "Don't show this again" (then only in Settings → Flow 5 / Node 5)
+      L4: Download → progress bar in the dialog. Closing the dialog moves the progress to a notification at the bottom left.
+        L4: The app stays fully usable meanwhile and matches with word lists, fuzzy spelling and cell clues only.
+          L5: All-or-nothing install: downloads to a temporary folder, verifies every file, then moves it into the data folder in one step. A failed or stopped download leaves nothing behind and the notification offers Retry.
 Node 2: Uploads the export
 > She drops the file in.
 L1: Upload processing
-  L2: Read file → detect headers → parse rows
-Node 2.1: Headers match the saved Column mapping
-> Every normal Monday.
+  L2: Read file → match columns → parse rows → match status words
+    L3: Columns are matched in four ways, each only for what the earlier ways left unsure:
+      L4: 1. Saved Column mapping and word lists (Aliases), ignoring case, spaces, "_", "-" and plurals
+      L4: 2. Fuzzy spelling: 1 typo in words of 4–7 letters, 2 in longer words
+      L4: 3. Cell clues: "@" → Email · mostly dates → Status date · numbers 0–100 → Assessment score · a few repeated status words → Status · a few repeated person names → Hiring manager · a mostly unique name → Candidate name. Clues confirm, break ties or fill gaps; they never override a clear header match.
+      L4: 4. Smart Upload (when installed and on): every column, as header plus sample values, gets assigned a field. Applies at 70% confidence or more.
+        L5: No field ranks above another. "Required" only decides whether Node 2.2 appears.
+    L3: Columns that fit no field are kept as extra details on each Application.
+    L3: Every decided answer is saved as an Alias: headers into the Column mapping, status words into that rule's "Also called" list. The same file matches exactly next time.
+Node 2.1: Every required field is settled
+> Every normal Monday, and most files from other systems.
   L3: No mapping step. Goes straight to Node 3.
-Node 2.2: A header is missing or renamed
-> The export changed, or it came from another system.
-L1: Column mapping step
-  L2: One row per field (Candidate name, Email, Job title, Hiring manager, Status, Status date, Assessment score)
-    L3: Field → dropdown of file headers. Required: Candidate name, Status, Job title. Others optional.
-      L4: Pre-selects close matches. "Save and continue" stores it as the Column mapping preset.
+Node 2.2: A required field is still unsure after all four ways
+> No column looks like a name, or two columns are equally likely.
+L1: Column mapping step, for the unsure fields only
+  L2: One row per unsure field (Candidate name, Job title, Status)
+    L3: Field → dropdown of file headers, with the other answers already applied.
+      L4: "Save and continue" stores the answer in the Column mapping.
         L5: Writes the Column mapping to settings.
 Node 3: Date format check
 Node 3.1: The file shows its date format
@@ -68,6 +85,10 @@ L1: Summary panel
   L2: Rows read · Applications · Duplicates dropped · Action needed count · As-of date (editable)
     L3: "See results" → Flow 2 / Node 1
       L5: Upload + Applications + Candidates saved. Results are calculated on read.
+  L2: "Upload organized" notification, bottom right
+    L3: Fades after 10 seconds, stays while hovered. Click → details dialog.
+      L4: Details dialog: columns matched by another name · status words read as which Status · a "Smart Upload" tag on model answers · how many other columns were kept · links to Settings.
+        L5: The match report is stored on the Upload so the dialog can reopen from the Upload history.
 
 # Flow 2: Review stuck results
 Node 1: Results, Table view
@@ -76,6 +97,7 @@ L1: Results page
   L2: Header: Upload picker · As-of date · View tabs (Table | Cards) · Severity legend
   L2: Table, grouped by Hiring Manager (A–Z, "No hiring manager" last)
     L3: Group header: manager name · stuck count · Action needed count · "Draft summary" → Flow 3
+    L3: Click a row → Application details panel (Node 5)
     L3: Row: Candidate · Job title · Status · Days stuck · Days overdue (severity color + number) · Stuck reason · Next action · Assessment score · Note · "⋯" menu → Node 3
       L4: Order: Action needed flags first, then Days overdue (high to low), then candidate name A–Z. Shows stuck Applications only.
         L5: Stuck engine on read (current Stuck rules + Managers & jobs).
@@ -92,6 +114,12 @@ L1: "⋯" button (also opens on right-click)
 Node 4: Changes the as-of date
 > She reopens an old Upload or fixes the date.
   L3: The date control on the Upload saves and recalculates.
+Node 5: Application details panel
+> She wants the whole row, including what the app doesn't use.
+L1: Right-side panel (Sheet), opened by clicking an Application in Table, Cards or Bubbles
+  L2: Candidate · Email · Job title · Hiring manager · Status as written in the file + the Status it was read as · status date · Days stuck · Days overdue · Stuck reason · Next action · flags · note
+  L2: "Other columns from the file": every column that fit no field, with its header and value
+    L4: Esc or ✕ closes it. The same extra details appear in "Copy candidate details", in MCP reads and in the Manager summary, never in a Candidate email.
 
 # Flow 3: Send manager summaries
 Node 1: Opens a manager's draft
@@ -100,7 +128,7 @@ L1: Email draft dialog (Manager summary)
   L2: Subject (read-only preview) · Body (read-only preview)
     L3: Copy subject · Copy body · Download .eml · "Next manager" →
       L4: Copy confirms inline ("Copied"). The .eml has the subject and body filled in and no recipient.
-        L5: Email composer using the Manager summary template.
+        L5: Email composer using the Manager summary template. Each Application lists its other columns under its line.
 
 # Flow 4: Candidate email
 Node 1: Drafts an email to one candidate
@@ -118,9 +146,16 @@ L1: Settings > Managers & jobs
 Node 2: Stuck rules
 L1: Settings > Stuck rules
   L2: Table: Status · Stuck after (days) · Stuck reason · Next action. Plus a default row ("any other status") and a list of statuses that are never stuck.
+    L3: Each rule and the never-stuck list have an "Also called" field: comma-separated Aliases.
+      L4: A word can belong to one rule or the never-stuck list only. Saving a word claimed twice is refused with the clashing rule named.
     L3: Edit inline · Add rule · Reset to default
 Node 3: Column mapping
 L1: Settings > Column mapping → same form as Flow 1 / Node 2.2
+Node 5: Smart Upload
+L1: Settings > Smart Upload card
+  L2: Not installed: one line on what it does · size · "Download" → same progress bar as Flow 1 / Node 1.1
+  L2: Installed: On/Off switch · size on disk · "Uninstall"
+    L4: Off → matching uses the first three ways only. Uninstall deletes the model files.
 Node 4: Email templates
 L1: Email templates page (sidebar)
   L2: Manager summary (1 template) · Candidate emails (1 per Stuck reason)
@@ -239,6 +274,29 @@ L1: MCP tools (Flow 1 through Flow 4 logic, no UI)
 74. As the office manager, I want my agent to delete one upload or all uploads, so that I can clean up from chat.
 75. As the office manager, I want the open app to tell me when my agent changed the data, so that I'm never looking at stale results.
 76. As the office manager, I want the MCP server reachable only from my machine and not from websites, so that candidate data can't leak.
+77. As the office manager, I want an export with headers like "name" and "position" to upload with no mapping step, so that a file from another system doesn't stop me.
+78. As the office manager, I want case, spaces, underscores and plurals in headers ignored, so that "candidate_name" and "Candidate Name" are the same column.
+79. As the office manager, I want small typos in headers forgiven, so that "Hirng Manager" still works.
+80. As the office manager, I want the app to look at what's in a column when its header gives no clue, so that "Column 7" full of email addresses is read as Email.
+81. As the office manager, I want to be asked only about a required field the app still can't settle, so that I never confirm guesses it already got right.
+82. As the office manager, I want every answer the app decides remembered, so that next week's file matches exactly.
+83. As the office manager, I want everyday status words read as the Statuses my rules name, so that "Offer Extended" follows the Offer Sent rule.
+84. As the office manager, I want "Withdrawn" and "Declined" treated as final, so that closed applications never show as stuck.
+85. As the office manager, I want status words the app can't settle to keep using the default rule, so that they're still checked.
+86. As the office manager, I want to add, see and remove the words each rule is also called, so that I control how status words are read.
+87. As the office manager, I want a word claimed by two rules refused, so that a status never follows two rules.
+88. As the office manager, I want a built-in status word to stop applying when I delete its rule, so that removed rules stay removed.
+89. As the office manager, I want a quiet notification after an upload with a link to what was matched, so that I can check the guesses without an extra step.
+90. As the office manager, I want to reopen that report from the Upload history, so that I can check it later.
+91. As the office manager, I want columns the app doesn't use kept with each application, so that nothing in my file is thrown away.
+92. As the office manager, I want to click an application and see every field, including the other columns, so that I have the whole row in one place.
+93. As the office manager, I want the other columns in the Manager summary but never in a Candidate email, so that internal notes don't reach candidates.
+94. As the office manager, I want to be offered Smart Upload when the app opens until I install it or opt out, so that I find it without reading docs.
+95. As the office manager, I want to keep working while Smart Upload downloads, with its progress in a corner, so that a large download never blocks Monday.
+96. As the office manager, I want a stopped or failed download to leave nothing half-installed, so that the app never runs on a broken model.
+97. As the office manager, I want to turn Smart Upload off or uninstall it in Settings, so that I can free the space.
+98. As the office manager, I want Smart Upload to run on my computer with no network after the download, so that candidate data never leaves the machine.
+99. As a connected agent (MCP), I want an alias-style export to upload as "saved", so that automated runs don't stall on questions.
 
 ## Implementation Decisions
 
@@ -251,7 +309,9 @@ L1: MCP tools (Flow 1 through Flow 4 logic, no UI)
 
 **Modules** (deep modules, small interfaces)
 1. **File reader**: turns .csv or .xlsx (first sheet) into header + rows of raw strings. Excel date cells come out as serial numbers or ISO strings.
-2. **Column mapper**: matches headers to fields using the saved Column mapping (exact match ignoring case, then close match). Reports missing required fields.
+2. **Column mapper**: matches headers to fields in four ways, in order, each only for what the earlier ways left unsure: saved Column mapping and built-in Aliases (normalised: case, spaces, `_`, `-`, plurals); fuzzy spelling (1 edit for words of 4–7 letters, 2 for longer); cell clues (emails, dates, 0–100 numbers, repeated status words, repeated person names, mostly unique names); then the Smart Upload classifier if it is installed and on (applies at ≥70%). Clues never override a clear header match. Returns, per field, the header and how it was matched, the columns kept as extra details, and the required fields still unsure (missing or tied).
+2a. **Status reader**: resolves a Status as written to the Status a rule names: exact rule name → exact never-stuck word → saved "Also called" Aliases → built-in Aliases (only while their target exists) → Smart Upload (≥70%) → default rule. The Status as written is kept for display.
+2b. **Smart Upload classifier**: an optional local model (`@receptron/laya`, ONNX on CPU) behind a small interface: `classifyColumns(columns) → { field, confidence }[]` and `classifyStatuses(words) → { status, confidence }[]`. Loaded from the data folder only while an upload needs it, released a few minutes later. Installed all-or-nothing (temp folder → verify → move). Tests use the real model when installed locally and a stand-in with fixed answers otherwise; they never skip.
 3. **Date reader**: tries an ordered list of known formats: ISO; `D Mon YYYY`; `Mon D, YYYY`; `Month D YYYY`; optional time; Excel serial numbers; slash/dot dates. It works out DD/MM vs MM/DD from evidence across the whole column. If there is no evidence and no answer has been given, it returns the question. Unparseable values become an Unreadable date flag that keeps the raw text.
 4. **Normalizer**: drops rows identical in every field (and counts them). Keys Candidates by lowercased email, or by name when email is blank. Creates one Application per remaining row.
 5. **Stuck engine**: a pure function of (Applications, Settings, as-of date) → results. It resolves the manager, matches the rule (status ignoring case → default rule; never-stuck list short-circuits), computes Days stuck and Days overdue, sets flags and adds re-application notes. It's the only place stuck logic lives.
@@ -277,12 +337,18 @@ composeEmails(uploadId, request: { kind: "manager_summary"; manager?: string } |
   → Array<{ manager?: string; applicationId?: string; subject: string; body: string; eml: string }>
 getSettings() → Settings      saveSettings(patch) → Settings      resetSettings(section) → Settings
 lastChangedAt() → string
+getMatchReport(uploadId) → MatchReport          // what was matched, for the details dialog
+smartUploadStatus() → { state: "not_installed" | "downloading" | "installed"; on: boolean; progress?: number; sizeBytes?: number; offerHidden: boolean }
+installSmartUpload() · cancelSmartUpload() · uninstallSmartUpload() · setSmartUpload({ on?, offerHidden? })
 ```
+StuckResult also carries `statusRead` (the Status a rule names, when it differs from the Status as written) and `extra` (other columns).
 
 **Stored schema**
 - `uploads`: id, file_name, uploaded_at, as_of_date, date_format (DMY | MDY | null), rows_read, duplicates_dropped
 - `candidates`: id, name, email (unique when present)
-- `applications`: id, upload_id → uploads (cascade delete), candidate_id → candidates, row_number, job_title, hiring_manager_raw, status_raw, status_date_raw, status_date (ISO or null), assessment_score (or null)
+- `applications`: id, upload_id → uploads (cascade delete), candidate_id → candidates, row_number, job_title, hiring_manager_raw, status_raw, status_date_raw, status_date (ISO or null), assessment_score (or null), extra (JSON: other columns, header → value)
+- `uploads` also stores match_report (JSON: columns matched by another name, status words read by Alias, Smart Upload answers, number of other columns kept)
+- Settings: each Stuck rule has `alsoCalled: string[]`; the never-stuck list has its own Aliases; Smart Upload state (installed, on, "don't show again").
 - `settings`: key → JSON value (column_mapping, managers, stuck_rules, templates)
 - `meta`: schema_version, last_changed_at
 - Results are **never stored**. They're calculated on read from the current settings.
@@ -383,7 +449,12 @@ There's no tool for editing settings. "Organize" isn't a separate tool, because 
   - DD/MM evidence
   - Excel serial dates from .xlsx
   - unreadable and future dates are flagged
-  - renamed headers return needs_input for mapping, and the mapping is remembered next time
+  - alias, fuzzy and cell-clue headers save with no question, and the answers are remembered next time
+  - a file with no name-like column returns needs_input for Candidate name only; two equally likely columns return needs_input for that field only
+  - Smart Upload answers apply at ≥70% and count as unsure below (real model when installed, stand-in otherwise)
+  - "Offer Extended" follows Offer Sent, "Withdrawn" is never stuck, an unknown word uses the default rule, and deleting a rule turns off its built-in Aliases
+  - a word in two rules' "Also called" is refused on save
+  - other columns are stored per Application, returned by MCP and Copy details, included in the Manager summary and absent from Candidate emails
   - adding Electrician under Dana Wu moves the 5 applications to her straight away
   - a job under two managers leaves blank rows as "No hiring manager"
   - editing a threshold changes results for an existing upload
@@ -404,6 +475,7 @@ There's no tool for editing settings. "Organize" isn't a separate tool, because 
 - Editing settings through MCP.
 - Business-day or holiday calendars.
 - Browser folder picking for the MCP project connect (paths are pasted).
+- Headers in languages other than English, splitting one name column into first and last name, and multi-sheet .xlsx.
 - Bubbles view in v1 (it ships in v1.1). MCP is phase 2.
 
 ## Further Notes
@@ -412,4 +484,6 @@ There's no tool for editing settings. "Organize" isn't a separate tool, because 
 - **Confirm with the customer:** "Send Assessment" is read as "assessment sent, waiting on the candidate".
 - **Output format rationale for the customer:** an in-app dashboard (HTML) for triage plus prefilled email drafts per manager. The office manager stays in control of what gets sent, and there are no credentials to manage.
 - **Docs to write next, before any code:** GLOSSARY.md, ADR 0001 (SQLite via `node:sqlite`), DESIGN.md (60 white / 30 neutral / 10 accent, severity gradient tokens, components; antislop DURING, ui-ux-pro-max), EXPERIENCE.md (copy and layout per page, following the UX writing guide), and replacing `{Product}` with "Stuck Candidates" in the UX writing guide.
+- **Smart Upload** is the one feature that uses the network: once, to download the model from Hugging Face. After that it runs offline from the data folder. Its model runtime has only been checked on macOS.
+- **Reference test files:** the `test-*.csv` files in the docs reference folder were made by four models given only the field list, with no tools or context. They are extra reference files; no test depends on them.
 - **The sample export** in the docs reference folder is the golden test input and gets committed with the docs.
