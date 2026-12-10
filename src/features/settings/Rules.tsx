@@ -16,7 +16,7 @@ type EditableRule = StuckRule & { id: number };
 const editable = (settings: Settings) => settings.stuckRules.map((r, id) => ({ ...r, id }));
 
 // table-fixed splits space evenly; Next action holds the longest text, so it gets the rest.
-const COL_WIDTH = ["w-[20%]", "w-24", "w-[18%]", "", "w-24"];
+const COL_WIDTH = ["w-[19%]", "w-24", "w-[22%]", "", "w-24"];
 
 export function Rules({
   settings,
