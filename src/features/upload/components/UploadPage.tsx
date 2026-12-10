@@ -1,10 +1,10 @@
-import { toast } from "sonner";
+import { answerQuestion, clearProcessing, isRunning, startFile, useProcessing } from "../processing";
 import { MatchReportDialog } from "./MatchReportDialog";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { useCallback, useEffect, useId, useRef, useState, type DragEvent } from "react";
 import { UploadSimpleIcon as UploadSimple, XIcon as X } from "@phosphor-icons/react";
-import type { ColumnMapping, DateFormat, Question, UploadSummary } from "@/packages/core/types";
+import type { CollectAnswers, DateFormat, Question, UploadSummary } from "@/packages/core/types";
 import { AsOfDate } from "@/components/AsOfDate";
 import { ColumnMappingForm } from "@/components/ColumnMappingForm";
 import { api, ApiProblem } from "@/lib/api";
@@ -12,27 +12,13 @@ import { formatDate, plural } from "@/lib/format";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { AlertDialog, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, AlertDialogCancel } from "@/components/ui/alert-dialog";
 
-type Phase =
-  | { kind: "idle" }
-  | { kind: "reading"; file: File }
-  | { kind: "question"; file: File; questions: Question[]; answers: Answers }
-  | { kind: "saved"; upload: UploadSummary }
-  | { kind: "problem"; message: string };
-
-interface Answers {
-  dateFormat?: DateFormat;
-  columnMapping?: ColumnMapping;
-}
-
 const ACCEPTED = [".csv", ".xlsx"];
 
-function isAccepted(file: File) {
-  const name = file.name.toLowerCase();
-  return ACCEPTED.some((ext) => name.endsWith(ext));
-}
-
 export default function UploadPage() {
-  const [phase, setPhase] = useState<Phase>({ kind: "idle" });
+  const job = useProcessing()?.job;
+  const saved = job?.stage === "done" ? job.result.upload : undefined;
+  const [changed, setChanged] = useState<UploadSummary | null>(null);
+  const questionRef = useRef<HTMLDivElement>(null);
   const [reportUpload, setReportUpload] = useState<UploadSummary | null>(null);
   const [history, setHistory] = useState<UploadSummary[] | null>(null);
   const [historyProblem, setHistoryProblem] = useState<string | null>(null);
@@ -48,65 +34,30 @@ export default function UploadPage() {
 
   useEffect(() => {
     void loadHistory();
-  }, [loadHistory]);
+  }, [loadHistory, saved]);
 
-  const submit = useCallback(
-    async (file: File, answers?: Answers) => {
-      if (!isAccepted(file)) {
-        setPhase({ kind: "problem", message: "This file type isn't supported. Choose a .csv or .xlsx file." });
-        return;
-      }
-      setPhase({ kind: "reading", file });
-      try {
-        const result = await api.collectUpload(file, answers);
-        if (result.status === "needs_input") {
-          setPhase({ kind: "question", file, questions: result.questions, answers: answers ?? {} });
-        } else {
-          setPhase({ kind: "saved", upload: result.upload });
-          void loadHistory();
-          const report = await api.getMatchReport(result.upload.id).catch(() => null);
-          const matched = report?.statuses.filter(s => s.method !== "default").length ?? 0;
-          toast("Upload organized", {
-            description: !report ? undefined : report.columns.length || report.statuses.length || report.otherColumns.length
-              ? `We matched ${plural(report.columns.length, "column", "columns")} and ${plural(matched, "status word", "status words")}.`
-              : "Every column matched your saved names.",
-            action: {label: "See what changed", onClick: () => setReportUpload(result.upload)},
-          });
-        }
-      } catch (e) {
-        setPhase({
-          kind: "problem",
-          message: e instanceof ApiProblem ? e.message : "We couldn't read this file. Save it again as .csv or .xlsx and try again.",
-        });
-      }
-    },
-    [loadHistory],
-  );
-
+  useEffect(() => {
+    if (job?.stage === "needs_input") questionRef.current?.focus();
+  }, [job]);
   return (
     <div className="space-y-10">
       <section aria-labelledby="upload-heading" className="space-y-4">
         <h2 id="upload-heading" className="sr-only">
           Upload an export
         </h2>
-        {phase.kind === "question" ? (
-          <QuestionStep phase={phase} onAnswer={(answers) => submit(phase.file, answers)} onCancel={() => setPhase({ kind: "idle" })} />
-        ) : phase.kind === "saved" ? (
+        {job?.stage === "needs_input" ? (
+          <div ref={questionRef} id="upload-question" tabIndex={-1}>
+            <QuestionStep questions={job.result.questions} onAnswer={answerQuestion} onCancel={clearProcessing} />
+          </div>
+        ) : saved ? (
           <UploadSummaryPanel
-            upload={phase.upload}
-            onChanged={(u) => {
-              setPhase({ kind: "saved", upload: u });
-              void loadHistory();
-            }}
-            onAnother={() => setPhase({ kind: "idle" })}
+            upload={changed?.id === saved.id ? changed : saved}
+            onChanged={(upload) => { setChanged(upload); void loadHistory(); }}
+            onAnother={clearProcessing}
           />
         ) : (
-          <DropZone busy={phase.kind === "reading"} onFile={(f) => submit(f)} />
+          <DropZone busy={!!job && isRunning(job)} onFile={startFile} />
         )}
-        <div role="status" aria-live="polite" className="min-h-6">
-          {phase.kind === "reading" ? <p className="text-ink-muted">Reading your file…</p> : null}
-          {phase.kind === "problem" ? <p className="font-medium text-ink">{phase.message}</p> : null}
-        </div>
       </section>
       {reportUpload && <MatchReportDialog key={reportUpload.id} upload={reportUpload} close={() => setReportUpload(null)} />}
       <UploadHistory onReport={setReportUpload} history={history} problem={historyProblem} onRetry={loadHistory} onRemoved={loadHistory} />
@@ -121,7 +72,7 @@ function DropZone({ busy, onFile }: { busy: boolean; onFile: (f: File) => void }
     e.preventDefault();
     setOver(false);
     const file = e.dataTransfer.files[0];
-    if (file) onFile(file);
+    if (file && !busy) onFile(file);
   };
   return (
     <Label
@@ -150,7 +101,7 @@ function DropZone({ busy, onFile }: { busy: boolean; onFile: (f: File) => void }
         onChange={(e) => {
           const file = e.currentTarget.files?.[0];
           e.currentTarget.value = "";
-          if (file) onFile(file);
+          if (file && !busy) onFile(file);
         }}
       />
     </Label>
@@ -158,21 +109,21 @@ function DropZone({ busy, onFile }: { busy: boolean; onFile: (f: File) => void }
 }
 
 function QuestionStep({
-  phase,
+  questions,
   onAnswer,
   onCancel,
 }: {
-  phase: Extract<Phase, { kind: "question" }>;
-  onAnswer: (a: Answers) => void;
+  questions: Question[];
+  onAnswer: (a: CollectAnswers) => void;
   onCancel: () => void;
 }) {
-  const mapping = phase.questions.find((q) => q.kind === "column_mapping");
-  const date = phase.questions.find((q) => q.kind === "date_format");
+  const mapping = questions.find((q) => q.kind === "column_mapping");
+  const date = questions.find((q) => q.kind === "date_format");
   if (mapping && mapping.kind === "column_mapping") {
-    return <ColumnMappingForm initial={phase.answers.columnMapping} headers={mapping.headers} missing={mapping.unsure} onSave={(m) => onAnswer({ ...phase.answers, columnMapping: { ...phase.answers.columnMapping, ...m } })} onCancel={onCancel} />;
+    return <ColumnMappingForm headers={mapping.headers} missing={mapping.unsure} onSave={(m) => onAnswer({ columnMapping: m })} onCancel={onCancel} />;
   }
   if (date && date.kind === "date_format") {
-    return <DateFormatQuestion example={date.example} onPick={(f) => onAnswer({ ...phase.answers, dateFormat: f })} onCancel={onCancel} />;
+    return <DateFormatQuestion example={date.example} onPick={(f) => onAnswer({ dateFormat: f })} onCancel={onCancel} />;
   }
   return null;
 }

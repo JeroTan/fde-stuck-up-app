@@ -28,7 +28,7 @@ export default defineConfig({
     timeout: 60_000,
     env: {
       STUCK_DATA_DIR: E2E_DATA_DIR,
-      NODE_OPTIONS: [process.env.NODE_OPTIONS, "--import=" + pathToFileURL(resolve("e2e/fake-smart-upload.mjs")).href].filter(Boolean).join(" "),
+      NODE_OPTIONS: [process.env.NODE_OPTIONS, "--import=" + pathToFileURL(resolve("e2e/fake-smart-upload.mjs")).href, "--import=" + pathToFileURL(resolve("e2e/slow-workbook.mjs")).href].filter(Boolean).join(" "),
     },
   },
 });
