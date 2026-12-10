@@ -158,7 +158,7 @@ export interface ResultsFilter {
 
 export interface ResultsView {
   upload: UploadSummary;
-  /** Manager A–Z, NO_HIRING_MANAGER last. Groups with nothing stuck and nothing flagged are left out. */
+  /** Manager A–Z, NO_HIRING_MANAGER last. Groups contain at least one row matching the filter. */
   groups: ManagerGroup[];
 }
 

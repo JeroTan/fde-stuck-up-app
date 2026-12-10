@@ -136,7 +136,7 @@ export function results(
     else if (filter.includeOnTrack) group.onTrack.push(r);
   }
   const groups = [...managers.values()].filter(
-    (g) => g.stuck.length || g.actionNeeded.length,
+    (g) => g.stuck.length || g.actionNeeded.length || g.onTrack.length,
   );
   const rank = (a: StuckResult, b: StuckResult) =>
     b.daysOverdue! - a.daysOverdue! ||

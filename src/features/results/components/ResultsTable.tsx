@@ -83,7 +83,8 @@ const mobileLabel = "min-[900px]:sr-only text-label text-ink-muted mr-2";
 
 export function rowActions(r: StuckResult, handlers: RowHandlers): MenuAction[] {
   return [
-    { label: "Draft email to candidate", onSelect: () => handlers.draftCandidate(r) },
+    { label: "Draft email to candidate", onSelect: () => handlers.draftCandidate(r),
+      disabledReason: !r.flags.length && !r.reason ? "Not stuck yet" : undefined },
     { label: "Copy candidate details", onSelect: () => handlers.copyDetails(r) },
     { label: "Show in manager's list", onSelect: () => handlers.showInList(r) },
   ];

@@ -437,3 +437,15 @@ test("upload jobs keep the owners written in the sample after a fallback is assi
     hasRowsWithoutManager: false,
   });
 });
+
+test("a manager with only on-track applications appears when on-track rows are requested", async () => {
+  const upload = await collect({ csvText: [
+    "Candidate Name,Job Title,Status,Status Date,Hiring Manager",
+    "Ana Kim,Plumber,Offer Sent,11/29/2026,Lee Reed",
+    "Pia Lee,Plumber,Offer Sent,11/10/2026,Dana Wu",
+  ].join("\n") });
+  expect(services.getStuckResults(upload.id).groups.map((g) => g.manager)).toEqual(["Dana Wu"]);
+  const { groups } = services.getStuckResults(upload.id, { includeOnTrack: true });
+  expect(groups.map((g) => g.manager)).toEqual(["Dana Wu", "Lee Reed"]);
+  expect(groups[1]).toMatchObject({ stuck: [], actionNeeded: [], onTrack: [{ candidateName: "Ana Kim" }] });
+});

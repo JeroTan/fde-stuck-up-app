@@ -29,6 +29,7 @@
     "astro": "^7.4.14",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "d3-force": "3.0.0",
     "exceljs": "4.4.0",
     "papaparse": "5.7.1",
     "radix-ui": "^1.8.4",
@@ -42,6 +43,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@playwright/test": "^1.65.2",
+    "@types/d3-force": "3.0.10",
     "@types/node": "^26.6.11",
     "@types/papaparse": "5.5.2",
     "@types/react": "^19.3.3",
