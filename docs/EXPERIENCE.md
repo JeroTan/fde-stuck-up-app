@@ -40,13 +40,13 @@ The layout and every word on every screen. Visual tokens are in DESIGN.md, and b
 | Reading | Reading your file… (skeleton rows where the summary will appear) |
 | Wrong type | This file type isn't supported. Choose a .csv or .xlsx file. |
 | Empty file | We couldn't find any rows in this file. Check that it's the applicant export and try again. |
-| Missing required column | We couldn't find a column for Status. Match your columns to continue. → opens Column mapping |
+| Required column still unclear | We couldn't tell which column holds Status. Pick it to continue. → opens Column mapping for that field only |
 | Unreadable file | We couldn't read this file. Save it again as .csv or .xlsx and try again. |
 
-**Column mapping step** (only when a header is missing or renamed)
+**Column mapping step** (only when a required field is still unclear after matching)
 - **Title:** Match your columns
-- **Intro:** Your file's headers don't match what we expect. Pick the column that holds each field. We'll remember your choices.
-- **Rows:** Candidate name (required) · Email · Job title (required) · Hiring manager · Status (required) · Status date · Assessment score
+- **Intro:** We matched the rest of your columns. Pick the column for the field below. We'll remember your choice.
+- **Rows:** only the unclear required fields: Candidate name · Job title · Status
 - Each row is a dropdown labeled with the field name. The empty option reads "Not in this file".
 - **Inline message** on a required field left empty: Choose the column for Job title.
 - **Button:** **Save and continue**
@@ -68,11 +68,35 @@ The layout and every word on every screen. Visual tokens are in DESIGN.md, and b
   - **Helper text:** Days stuck are counted up to this date.
 - **Primary button:** **See stuck candidates**
 
+**"Upload organized" notification** (bottom right, after every upload that needed matching)
+- **Text:** **Upload organized** · We matched {N} columns and {M} status words. **See what changed**
+- When everything matched exactly: **Upload organized** · Every column matched your saved names.
+- Fades after 10 seconds; stays while the pointer is over it. **See what changed** opens the dialog below.
+
+**"How this file was read" dialog**
+- **Title:** How we read {file name}
+- **Section "Columns":** one line each, only for columns matched by another name: `name → Candidate name`. A model answer carries the tag **Smart Upload**.
+- **Section "Status words":** `Offer Extended → Offer Sent` · `Withdrawn → Never stuck`. Words with no match: `Screening → Any other status (7 days)`
+- **Section "Other columns":** Kept {N} other columns with each application: Notes, Source. You can see them in each application's details.
+- **Links:** **Change column matches** (Settings > Column mapping) · **Change status words** (Settings > Stuck rules)
+- **Button:** **Close**
+
 **Upload history**
 - **Heading:** Past uploads
-- **Row:** {file name} · uploaded {date} · as of {date} · {N} stuck · **Open** · **Remove**
+- **Row:** {file name} · uploaded {date} · as of {date} · {N} stuck · **Open** · **How this file was read** · **Remove**
 - **Remove dialog:** Remove this upload? Its applications will be deleted from this computer. → **Remove upload** · **Keep it**
 - **Empty:** No uploads yet. Your first export will show up here.
+
+**Smart Upload dialog** (opens when the app starts, until installed or hidden)
+- **Title:** Smart Upload
+- **Body:** Smart Upload reads unfamiliar column names and status words for you, so fewer uploads stop to ask. It runs on this computer. The download is about 1.7 GB.
+- **Checkbox:** Don't show this again
+- **Buttons:** **Download** · **Not now**
+- **Helper under the checkbox:** You can download it later in Settings.
+- **Downloading (in the dialog):** progress bar · Downloading Smart Upload… {received} of 1.7 GB · **Close** (download keeps going) · **Cancel download**
+- **Notification (bottom left, after closing the dialog):** Downloading Smart Upload · {percent}% · **Cancel**
+- **Done:** Smart Upload is ready. Your next upload will use it.
+- **Failed or stopped:** The download stopped, so nothing was installed. **Retry**
 
 ## Results
 
@@ -148,6 +172,14 @@ The chart's accessible name is `Bubble chart of 42 active applications, 23 stuck
 - **Items:** Draft email to candidate · Copy candidate details · Show in manager's list
 - **Copy candidate details** places this text on the clipboard: `Kai Lopez · kai.lopez@example.com · Office Assistant · Interview Scheduled since 10 Nov 2026 · 13 days overdue`
 - **Confirmation** (live region): Copied Kai Lopez's details
+- When the application has other columns, the copied text adds them after a line break: `Notes: Called twice · Source: LinkedIn`
+
+### Application details panel (click any application)
+- **Title:** {candidate name}
+- **Lines:** Email · Job title · Hiring manager · Status: {as written}, read as {Status} (the "read as" part only when they differ) · Status date · Days stuck · Days overdue · Stuck reason · Next action · Notes and flags
+- **Section:** Other columns from your file · one line each: `Notes: Called twice`
+  - **Empty:** Your file had no other columns.
+- **Close:** ✕ ("Close details") or Esc
 
 ## Email draft dialog
 
@@ -252,7 +284,7 @@ Thanks
 ## Settings
 
 **Title:** Settings
-**Tabs:** Managers and jobs · Stuck rules · Column mapping
+**Tabs:** Managers and jobs · Stuck rules · Column mapping · Smart Upload
 
 ### Managers and jobs
 - **Intro:** We use this only when a row has no hiring manager. If a job is listed under one manager, we fill it in. If it's under more than one, or none, it goes to No hiring manager.
@@ -267,13 +299,22 @@ Thanks
 - **Columns:** Status · Stuck after (days) · Stuck reason · Next action · Remove
 - **Default row label:** Any other status
 - **Never-stuck list:** Never stuck: Rejected, Hired · **Edit**
+- **Also called** (under each rule and under the never-stuck list): a field labeled "Also called" · helper: Other words your exports use for this status, separated by commas.
+  - Words saved from an upload show here like any other word and can be removed.
+  - **Validation:** "Offer" is already used by Offer Sent. Use each word once.
 - **Buttons:** **Add rule** · **Save rules** · **Reset to default**
 - **Validation:** Enter a number of days from 1 to 365. · This status already has a rule.
 - **Preview line:** under each rule, a threshold notch showing where today's applications in that status fall
 
 ### Column mapping
-- Same form as the upload step, with the title **Column mapping**.
+- Same form as the upload step, with the title **Column mapping**, showing every field.
 - **Intro:** We match these headers automatically. Change them if your export uses different names.
+
+### Smart Upload
+- **Not installed:** Smart Upload reads unfamiliar column names and status words for you. It runs on this computer. About 1.7 GB. · **Download** (same progress bar as the dialog)
+- **Installed:** switch labeled **Use Smart Upload** · Uses {size} on this computer. · **Uninstall**
+- **Uninstall dialog:** Uninstall Smart Upload? Uploads will still work with word matching. → **Uninstall** · **Keep it**
+- **Off:** Smart Upload is off. Uploads use word matching only.
 
 ## MCP (phase 2)
 
@@ -304,3 +345,6 @@ Thanks
 | Need action (UI label for Action needed) | error, invalid |
 | Remove | delete (in UI copy) |
 | Draft | generate, compose (in UI copy) |
+| Smart Upload | AI, model, Laya (in UI copy) |
+| Also called | alias, synonym (in UI copy) |
+| Other columns | extra details, metadata (in UI copy) |

@@ -13,7 +13,7 @@ The person responsible for an **Application** and the recipient of a **Manager s
 _Avoid_: Manager (alone), owner, recruiter
 
 **Candidate**:
-A person who applied, identified by their email address. One Candidate can have many **Applications**.
+A person who applied. Rows are linked to the same Candidate by email address, or by name when the export has no email. One Candidate can have many **Applications**.
 _Avoid_: Applicant, person, user
 
 ## Applications
@@ -39,7 +39,7 @@ The pipeline step an **Application** is in, as named in the export (for example,
 _Avoid_: Stage, state, phase
 
 **Final status**:
-A **Status** that can never be stuck: Rejected or Hired.
+A **Status** that can never be stuck: Rejected, Hired, or any **Alias** marked final.
 _Avoid_: Closed, terminal
 
 ## Uploads
@@ -55,6 +55,18 @@ _Avoid_: Today, report date, run date
 **Column mapping**:
 The saved match between the export's column headers and the fields the app reads.
 _Avoid_: Schema, template
+
+**Alias**:
+A word an export uses for one of the fields the app reads or for a **Status** a **Stuck rule** names. It points to that field or Status and never renames it.
+_Avoid_: Synonym, variant, mask, classification
+
+**Extra details**:
+The columns of an **Application**'s row that match no field the app reads. They're kept with the Application, not used to judge it.
+_Avoid_: Unused columns, metadata
+
+**Smart Upload**:
+The optional download that settles headers and status words the fixed **Aliases** can't. It runs on this computer only.
+_Avoid_: AI mode, Laya
 
 ## Stuckness
 
