@@ -24,6 +24,10 @@ For development: `npm run dev` (it also installs on first run). The app always u
 
 Your data is stored in `data/` on this computer and is never committed.
 
+## How to use it
+
+The [application manual](docs/application-manual.md) walks through a typical week: uploading the export, reading who is stuck and why, and sending each Hiring manager their email draft. It also covers Settings, connecting your AI agent and what to do when something doesn't work.
+
 ## How uploads are read
 
 We match your columns for you. We check names you've saved before, everyday names like `name`, `position` and `status date`, small typos, and what's in the cells. We only ask when Candidate name, Job title or Status is still unclear, and we remember your answer.
@@ -47,6 +51,7 @@ npm run test:e2e   # browser flow (Playwright; first run: npx playwright install
 
 ## Docs
 
+- `docs/application-manual.md`: how to use the app, step by step
 - `docs/SPEC.md`: what the app does, flows, rules, test seams
 - `GLOSSARY.md`: the words we use
 - `docs/DESIGN.md`: tokens and components
