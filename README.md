@@ -34,6 +34,10 @@ Columns we don't use stay with each application. You can see them in the applica
 
 Smart Upload is optional. It reads column names and status words our matching can't place. It's a one-time download of about 1.7 GB from Hugging Face, and after that it runs on this computer with no network connection. It uses about 2 GB of memory while it reads an upload. You can turn it off or uninstall it in Settings > Smart Upload. Its files stay in `data/`, which is never committed. We haven't tested Smart Upload on Windows yet.
 
+## What's next
+
+MCP is already here: your AI agent can upload exports and draft emails for you. Next comes using the app from your phone. After that: patterns across uploads, less work each week, looking after candidate data, an API for other companies, and HR management. See [docs/future-roadmap.md](docs/future-roadmap.md) for each phase.
+
 ## Checks
 
 ```sh
@@ -48,3 +52,4 @@ npm run test:e2e   # browser flow (Playwright; first run: npx playwright install
 - `docs/DESIGN.md`: tokens and components
 - `docs/EXPERIENCE.md`: copy and layout for every screen
 - `docs/adr/`: decisions worth remembering
+- `docs/future-roadmap.md`: what we plan to build next
